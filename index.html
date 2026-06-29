@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>猫屿咖啡 · Meow Isle Café</title>
+  <meta name="description" content="一家藏在巷口的猫主题咖啡馆，十二位常住喵星人，与你共度一段慢时光。" />
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    var h = location.hash;
+    if (h === '#profileCta' || h === '#cats' || h === '#coffee' || h === '#board') {
+      history.replaceState(null, '', location.pathname + location.search);
+      window.__scrollTarget = h;
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#home" class="brand" aria-label="猫屿咖啡首页">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M8 14 L12 6 L17 14 Z M23 14 L28 6 L32 14 Z" fill="currentColor"/>
+          <ellipse cx="20" cy="24" rx="13" ry="11" fill="currentColor"/>
+          <circle cx="15" cy="23" r="1.4" fill="#FAF6EE"/>
+          <circle cx="25" cy="23" r="1.4" fill="#FAF6EE"/>
+          <path d="M18 27 Q20 29 22 27" stroke="#FAF6EE" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="brand__text">
+          <span class="brand__name">猫屿咖啡</span>
+          <span class="brand__sub">Meow Isle · Est. 2021</span>
+        </div>
+      </a>
+
+      <nav class="nav__links" aria-label="主导航">
+        <a href="index.html" class="nav__link is-active">
+          <span class="nav__link-cn">首页</span>
+          <span class="nav__link-en">HOME</span>
+        </a>
+        <a href="#coffee" class="nav__link">
+          <span class="nav__link-cn">咖啡</span>
+          <span class="nav__link-en">COFFEE</span>
+        </a>
+        <a href="#cats" class="nav__link">
+          <span class="nav__link-cn">常驻喵</span>
+          <span class="nav__link-en">CATS</span>
+        </a>
+        <a href="#profileCta" class="nav__link" id="navProfile">
+          <span class="nav__link-cn">个人中心</span>
+          <span class="nav__link-en">ME</span>
+        </a>
+        <a href="#board" class="nav__link">
+          <span class="nav__link-cn">留言板</span>
+          <span class="nav__link-en">WALL</span>
+        </a>
+      </nav>
+
+      <a href="login.html" class="btn btn--primary nav__cta">
+        <svg class="nav__cta-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.7" fill="none"/>
+          <path d="M4 21 C4 16 8 14 12 14 C16 14 20 16 20 21" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+        </svg>
+        登录
+      </a>
+
+      <button class="nav__burger" id="navBurger" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 移动菜单 -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="index.html" class="m-link">
+      <span class="m-link-cn">首页</span>
+      <span class="m-link-en">HOME</span>
+    </a>
+    <a href="#coffee" class="m-link">
+      <span class="m-link-cn">咖啡</span>
+      <span class="m-link-en">COFFEE</span>
+    </a>
+    <a href="#cats" class="m-link">
+      <span class="m-link-cn">常驻喵</span>
+      <span class="m-link-en">CATS</span>
+    </a>
+    <a href="#profileCta" class="m-link">
+      <span class="m-link-cn">个人中心</span>
+      <span class="m-link-en">ME</span>
+    </a>
+    <a href="#board" class="m-link">
+      <span class="m-link-cn">留言板</span>
+      <span class="m-link-en">WALL</span>
+    </a>
+
+    <a href="login.html" class="btn btn--primary m-cta">登录 / 注册</a>
+  </div>
+
+  <!-- 顶部轮播 -->
+  <section class="carousel" id="home" aria-roledescription="carousel" aria-label="猫屿咖啡与猫咪">
+    <div class="carousel__track" data-carousel-track>
+      <div class="carousel__slide is-active" data-slide>
+        <div class="carousel__bg" style="--bg: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1800&q=80&auto=format&fit=crop')"></div>
+        <div class="carousel__veil"></div>
+        <div class="carousel__content">
+          <span class="carousel__kicker">01 · Today&apos;s Brew</span>
+          <h1 class="carousel__title">焦糖燕麦拿铁</h1>
+          <p class="carousel__lede">双份浓缩 · 现蒸燕麦奶 · 表层是焦糖酱的暖意。</p>
+          <div class="carousel__meta">
+            <span>★ 4.9</span><span>·</span><span>招牌 #01</span><span>·</span><span>¥ 32</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel__slide" data-slide>
+        <div class="carousel__bg" style="--bg: url('https://images.unsplash.com/photo-1574144611937-0df059b5ef3e?w=1800&q=80&auto=format&fit=crop'); background-position: center 22%;"></div>
+        <div class="carousel__veil"></div>
+        <div class="carousel__content">
+          <span class="carousel__kicker">02 · Meet the Cat</span>
+          <h1 class="carousel__title">焦糖 · 这里的灵魂</h1>
+          <p class="carousel__lede">2021 年春天被发现在永康路弄堂里的小橘猫，<br/>现在正躺在你手边打呼噜。</p>
+          <div class="carousel__meta">
+            <span>3 岁</span><span>·</span><span>橘猫 / 弟弟</span><span>·</span><span>粘人精</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel__slide" data-slide>
+        <div class="carousel__bg" style="--bg: url('https://images.unsplash.com/photo-1442550528053-c431ecb55509?w=1800&q=80&auto=format&fit=crop')"></div>
+        <div class="carousel__veil"></div>
+        <div class="carousel__content">
+          <span class="carousel__kicker">03 · Latte Art</span>
+          <h1 class="carousel__title">每一杯都是作品</h1>
+          <p class="carousel__lede">手作拉花 · 奶泡与咖啡的相遇，从不敷衍。</p>
+          <div class="carousel__meta">
+            <span>由 阿屿 手作</span><span>·</span><span>需等 5 分钟</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel__slide" data-slide>
+        <div class="carousel__bg" style="--bg: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1800&q=80&auto=format&fit=crop')"></div>
+        <div class="carousel__veil"></div>
+        <div class="carousel__content">
+          <span class="carousel__kicker">04 · The Space</span>
+          <h1 class="carousel__title">暖光 · 适合发呆的角落</h1>
+          <p class="carousel__lede">下午三点的阳光会落在第三张桌子上，<br/>你可以刚好把它留给你。</p>
+          <div class="carousel__meta">
+            <span>30 个座位</span><span>·</span><span>周一至周日 10:00 – 23:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel__slide" data-slide>
+        <div class="carousel__bg" style="--bg: url('https://images.unsplash.com/photo-1606214174585-fe31582dc6ee?w=1800&q=80&auto=format&fit=crop')"></div>
+        <div class="carousel__veil"></div>
+        <div class="carousel__content">
+          <span class="carousel__kicker">05 · Together</span>
+          <h1 class="carousel__title">它们也馋</h1>
+          <p class="carousel__lede">不过放心，主子们吃的是专属猫饭。<br/>你的那杯，放心喝。</p>
+          <div class="carousel__meta">
+            <span>12 只常驻喵</span><span>·</span><span>欢迎来撸</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel__arrow carousel__arrow--prev" data-carousel-prev aria-label="上一张">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="carousel__arrow carousel__arrow--next" data-carousel-next aria-label="下一张">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5 L16 12 L9 19" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="carousel__dots" data-carousel-dots role="tablist" aria-label="幻灯片导航">
+      <button class="carousel__dot is-active" data-dot="0" aria-label="第 1 张"></button>
+      <button class="carousel__dot" data-dot="1" aria-label="第 2 张"></button>
+      <button class="carousel__dot" data-dot="2" aria-label="第 3 张"></button>
+      <button class="carousel__dot" data-dot="3" aria-label="第 4 张"></button>
+      <button class="carousel__dot" data-dot="4" aria-label="第 5 张"></button>
+    </div>
+  </section>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero__bg">
+      <div class="hero__sun"></div>
+      <div class="hero__paw paw paw--1">🐾</div>
+      <div class="hero__paw paw paw--2">🐾</div>
+      <div class="hero__paw paw paw--3">🐾</div>
+    </div>
+
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow">
+          <span class="eyebrow__dot"></span>
+          上海 · 永康路 47 号
+        </span>
+        <h1 class="display">
+          一杯咖啡，<br/>
+          一段<span class="ink">毛茸茸的</span>慢时光。
+        </h1>
+        <p class="lede">
+          猫屿是一家藏在老弄堂里的咖啡馆。我们烘豆、做拉花，也收养了十二只性格各异的流浪猫。
+          来到这里，你可以撸猫、读书、发呆，或者只是单纯地，让一杯手冲带走今天剩下的疲惫。
+        </p>
+        <div class="hero__cta">
+          <a href="#coffee" class="btn btn--primary">看看今日咖啡 →</a>
+          <a href="#cats" class="btn btn--ghost">认识喵星人</a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="stat">
+            <span class="stat__num" data-count="12">0</span>
+            <span class="stat__label">常住喵星人</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-count="8">0</span>
+            <span class="stat__label">款手作甜点</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-count="3">0</span>
+            <span class="stat__label">座自烘焙产地</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__art" aria-hidden="true">
+        <!-- 咖啡杯 + 猫 -->
+        <div class="cup">
+          <div class="cup__steam">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="cup__saucer"></div>
+          <div class="cup__body">
+            <div class="cup__latte">
+              <!-- 拉花猫爪 -->
+              <svg viewBox="0 0 80 80" class="cup__latte-art">
+                <g fill="#FAF6EE">
+                  <ellipse cx="40" cy="44" rx="14" ry="10"/>
+                  <circle cx="30" cy="30" r="5"/>
+                  <circle cx="50" cy="30" r="5"/>
+                  <circle cx="22" cy="42" r="4"/>
+                  <circle cx="58" cy="42" r="4"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="cup__handle"></div>
+        </div>
+
+        <!-- 趴在杯边的猫 -->
+        <div class="peeking-cat">
+          <svg viewBox="0 0 200 140" class="peeking-cat__svg">
+            <!-- 身体 -->
+            <ellipse cx="100" cy="115" rx="80" ry="20" fill="#C97B5A"/>
+            <!-- 头 -->
+            <ellipse cx="100" cy="80" rx="55" ry="48" fill="#C97B5A"/>
+            <!-- 耳朵 -->
+            <path d="M55 50 L48 18 L80 40 Z" fill="#C97B5A"/>
+            <path d="M145 50 L152 18 L120 40 Z" fill="#C97B5A"/>
+            <path d="M58 42 L54 26 L73 40 Z" fill="#F4C2A1"/>
+            <path d="M142 42 L146 26 L127 40 Z" fill="#F4C2A1"/>
+            <!-- 眼睛 (闭着) -->
+            <path d="M75 78 Q82 84 89 78" stroke="#2A1A14" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M111 78 Q118 84 125 78" stroke="#2A1A14" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <!-- 鼻子 -->
+            <path d="M97 90 L103 90 L100 95 Z" fill="#2A1A14"/>
+            <!-- 嘴巴 -->
+            <path d="M100 95 Q96 100 92 97 M100 95 Q104 100 108 97" stroke="#2A1A14" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <!-- 胡须 -->
+            <path d="M70 92 L50 88 M70 95 L48 96 M130 92 L150 88 M130 95 L152 96" stroke="#2A1A14" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+            <!-- 脸颊粉 -->
+            <circle cx="68" cy="92" r="5" fill="#F4A8A0" opacity="0.5"/>
+            <circle cx="132" cy="92" r="5" fill="#F4A8A0" opacity="0.5"/>
+            <!-- 爪子 -->
+            <ellipse cx="60" cy="128" rx="14" ry="8" fill="#F4C2A1"/>
+            <ellipse cx="140" cy="128" rx="14" ry="8" fill="#F4C2A1"/>
+          </svg>
+        </div>
+
+        <!-- 漂浮小标签 -->
+        <div class="floating-tag tag--1">
+          <span class="tag__dot"></span> 今日推荐 · 耶加雪菲
+        </div>
+        <div class="floating-tag tag--2">
+          <span class="tag__dot tag__dot--green"></span> 焦糖已睡醒
+        </div>
+        <div class="floating-tag tag--3">
+          <span class="tag__dot tag__dot--pink"></span> 还有 3 个空位
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 特色区条 -->
+  <section class="ribbon">
+    <div class="container ribbon__inner">
+      <div class="ribbon__item">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M12 2 L13.5 8.5 L20 10 L13.5 11.5 L12 18 L10.5 11.5 L4 10 L10.5 8.5 Z" fill="currentColor"/></svg>
+        <span>自家烘焙 · 每周三新鲜出炉</span>
+      </div>
+      <div class="ribbon__item">
+        <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8 14 Q12 17 16 14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        <span>领养代替购买 · 已送出 23 只</span>
+      </div>
+      <div class="ribbon__item">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M6 8 L9 4 L12 8 L15 4 L18 8 L18 18 L6 18 Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>
+        <span>使用当季本地食材</span>
+      </div>
+      <div class="ribbon__item">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M3 12 L7 8 L11 12 L7 16 Z M13 12 L17 8 L21 12 L17 16 Z" fill="currentColor"/></svg>
+        <span>营业至深夜 11 点</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 限时秒杀 -->
+  <section class="seckill" id="seckill">
+    <div class="container">
+      <div class="seckill__panel">
+        <!-- 左侧：品牌区 + 倒计时 -->
+        <aside class="seckill__brand">
+          <div class="seckill__brand-bg"></div>
+          <div class="seckill__brand-content">
+            <div class="seckill__logo">
+              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+                <path d="M8 12 L11 5 L15 12 Z M21 12 L25 5 L28 12 Z" fill="currentColor"/>
+                <ellipse cx="18" cy="22" rx="11" ry="9" fill="currentColor"/>
+                <circle cx="14" cy="22" r="1.2" fill="#FFF3E0"/>
+                <circle cx="22" cy="22" r="1.2" fill="#FFF3E0"/>
+              </svg>
+              <span>猫屿秒杀</span>
+            </div>
+            <div class="seckill__slogan">Meow Flash · 每日特惠</div>
+            <div class="seckill__round" id="seckillRound">第 <strong id="seckillRoundNum">1</strong> 期</div>
+
+            <div class="seckill__timer">
+              <div class="seckill__timer-label">本场距结束</div>
+              <div class="seckill__timer-digits" id="seckillTimer">
+                <span class="seckill__digit"><b id="skH">01</b><i>:</i></span>
+                <span class="seckill__digit"><b id="skM">02</b><i>:</i></span>
+                <span class="seckill__digit"><b id="skS">15</b></span>
+              </div>
+              <div class="seckill__timer-meta">下一场 18:00 开抢</div>
+            </div>
+
+            <a href="coffee.html?cat=seckill" class="seckill__more">
+              全部秒杀
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3 L11 8 L5 13" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </aside>
+
+        <!-- 中间：商品列表 -->
+        <div class="seckill__list-viewport">
+          <div class="seckill__list" id="seckillList">
+            <!-- 由 JS 渲染 -->
+          </div>
+        </div>
+
+        <!-- 右侧：促销卡 -->
+        <aside class="seckill__promo" id="seckillPromo">
+          <!-- 由 JS 渲染 -->
+        </aside>
+
+        <!-- 左右翻页 -->
+        <button class="seckill__arrow seckill__arrow--prev" id="seckillPrev" aria-label="上一组">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="seckill__arrow seckill__arrow--next" id="seckillNext" aria-label="下一组">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 5 L16 12 L9 19" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 咖啡预览 -->
+  <section class="section coffee" id="coffee">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow eyebrow--center">01 · The Brew</span>
+        <h2 class="title">今日咖啡</h2>
+        <p class="subtitle">三款主理人最想推荐给客人的招牌咖啡。想知道更多咖啡的故事与完整菜单，请到咖啡专区。</p>
+      </div>
+
+      <div class="coffee__grid" id="coffeeGrid">
+        <!-- 由 JS 渲染（3 张预览 + 「查看全部」卡片） -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 猫咪预览 -->
+  <section class="section cats" id="cats">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow eyebrow--center">02 · The Residents</span>
+        <h2 class="title">常住喵档案</h2>
+        <p class="subtitle">店里有十二只性格各异的家伙，这里挑了三位最受欢迎的先认识一下。完整喵档案与日常，去常驻喵专区看看。</p>
+      </div>
+
+      <div class="cat-grid" id="catGrid">
+        <!-- 由 JS 渲染（3 张预览 + 「认识全部」卡片） -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 未登录 · 个人中心引导卡片 -->
+  <section class="section profile-cta" id="profileCta">
+    <div class="container">
+      <div class="profile-cta__card">
+        <!-- 左侧：标题 + 按钮 -->
+        <div class="profile-cta__left">
+          <span class="profile-cta__label">03 · 个人中心</span>
+          <h2 class="profile-cta__title">登录后，开启你的<span class="profile-cta__em">猫屿</span>专属。</h2>
+          <p class="profile-cta__desc">查看订单、收藏你喜欢的咖啡豆、给猫主子们留言。</p>
+          <a href="login.html" class="profile-cta__btn">
+            立即登录
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3 L11 8 L5 13" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <!-- 右侧：功能列表 -->
+        <div class="profile-cta__right">
+          <div class="profile-cta__item">
+            <span class="profile-cta__num">01</span>
+            <div class="profile-cta__item-body">
+              <h4>我的资料</h4>
+              <p>头像、昵称、地址、咖啡偏好。</p>
+            </div>
+          </div>
+          <div class="profile-cta__item">
+            <span class="profile-cta__num">02</span>
+            <div class="profile-cta__item-body">
+              <h4>我的订单</h4>
+              <p>查看历史订单、收藏喜欢的味道。</p>
+            </div>
+          </div>
+          <div class="profile-cta__item">
+            <span class="profile-cta__num">03</span>
+            <div class="profile-cta__item-body">
+              <h4>我的收藏</h4>
+              <p>把今天爱上的那杯，存进收藏夹。</p>
+            </div>
+          </div>
+        </div>
+        <!-- 装饰：光晕 -->
+        <div class="profile-cta__glow" aria-hidden="true"></div>
+        <!-- 装饰：漂浮猫爪 -->
+        <div class="profile-cta__paw profile-cta__paw--1" aria-hidden="true">🐾</div>
+        <div class="profile-cta__paw profile-cta__paw--2" aria-hidden="true">🐾</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 留言板 -->
+  <section class="section board" id="board">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <span class="eyebrow"><span class="eyebrow__dot"></span>猫屿留言板</span>
+        <h2 class="display">来过的人，都说了些什么。</h2>
+        <p class="lede">一杯咖啡的午后，一段和猫的相遇，或者只是窗外的光。留下你的猫屿印象。</p>
+      </div>
+
+      <!-- 其他人留言：社区精选 -->
+      <div class="board__module">
+        <div class="board__module-head">
+          <div class="board__module-title">
+            <span class="board__module-en">COMMUNITY · VOICES</span>
+            <h3 class="board__module-cn">大家的留言</h3>
+          </div>
+          <span class="board__module-count" id="mbOthersCount">0 条</span>
+        </div>
+        <div class="board__list" id="mbOthersList" data-board-list></div>
+        <div class="board__more" id="mbOthersMore" hidden>
+          <button type="button" class="btn btn--ghost" id="mbOthersMoreBtn">展开更多 ▾</button>
+        </div>
+      </div>
+
+      <!-- 提交表单：放在"大家的留言"下方 -->
+      <form class="mb-form" id="mbForm" autocomplete="off">
+        <div class="mb-form__head">
+          <span class="mb-form__en">MESSAGES / ADVICE</span>
+          <span class="mb-form__cn">留言板</span>
+        </div>
+        <div class="mb-form__row">
+          <label class="mb-form__field mb-form__field--name">
+            <span class="mb-form__label">昵称</span>
+            <input type="text" name="name" id="mbName" maxlength="20" placeholder="留下你的名字" readonly style="background:var(--paper-2, #f5f1ea);cursor:not-allowed;">
+          </label>
+          <label class="mb-form__field mb-form__field--icon">
+            <span class="mb-form__label">头像</span>
+            <div class="mb-form__icons" id="mbIcons">
+              <button type="button" class="mb-form__icon is-active" data-icon="🐱">🐱</button>
+              <button type="button" class="mb-form__icon" data-icon="🐶">🐶</button>
+              <button type="button" class="mb-form__icon" data-icon="🐰">🐰</button>
+              <button type="button" class="mb-form__icon" data-icon="🦊">🦊</button>
+              <button type="button" class="mb-form__icon" data-icon="🐼">🐼</button>
+              <button type="button" class="mb-form__icon" data-icon="🐨">🐨</button>
+              <button type="button" class="mb-form__icon" data-icon="🐯">🐯</button>
+              <button type="button" class="mb-form__icon" data-icon="🦁">🦁</button>
+            </div>
+          </label>
+        </div>
+        <label class="mb-form__field mb-form__field--msg">
+          <span class="mb-form__label">留言</span>
+          <textarea name="text" id="mbText" rows="4" maxlength="200" placeholder="说说你和猫屿的故事…（最多 200 字）" required></textarea>
+          <span class="mb-form__count"><b id="mbCount">0</b> / 200</span>
+        </label>
+        <div class="mb-form__foot">
+          <div class="mb-form__tools">
+            <label class="mb-form__upload" for="mbImage">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 16l-5-5-7 8"/></svg>
+              <span id="mbImageName">上传图片（可选）</span>
+              <input type="file" id="mbImage" accept="image/*" hidden>
+            </label>
+            <div class="mb-form__emoji">
+              <button type="button" class="mb-form__emoji-btn" id="mbEmojiBtn" aria-label="插入表情">☺ 表情</button>
+              <div class="mb-form__emoji-panel" id="mbEmojiPanel">
+                <button type="button">😀</button><button type="button">😆</button>
+                <button type="button">🥰</button><button type="button">😘</button>
+                <button type="button">😻</button><button type="button">😸</button>
+                <button type="button">😹</button><button type="button">😺</button>
+                <button type="button">🤗</button><button type="button">😋</button>
+                <button type="button">🤤</button><button type="button">😊</button>
+                <button type="button">😉</button><button type="button">😎</button>
+                <button type="button">🤩</button><button type="button">🥳</button>
+                <button type="button">😴</button><button type="button">🤔</button>
+                <button type="button">😂</button><button type="button">❤️</button>
+                <button type="button">💖</button><button type="button">☕</button>
+                <button type="button">🍰</button><button type="button">🐾</button>
+                <button type="button">✨</button><button type="button">🌸</button>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn--primary mb-form__submit">立即提交 →</button>
+        </div>
+        <div class="mb-form__preview" id="mbPreview" hidden>
+          <img id="mbPreviewImg" alt="预览">
+          <button type="button" class="mb-form__preview-x" id="mbPreviewX" aria-label="删除图片">×</button>
+        </div>
+      </form>
+
+      <!-- 个人留言：我的留言 -->
+      <div class="board__module board__module--mine" id="myMessages">
+        <div class="board__module-head">
+          <div class="board__module-title">
+            <span class="board__module-en">YOUR · MESSAGES</span>
+            <h3 class="board__module-cn">我的留言</h3>
+          </div>
+          <span class="board__module-count" id="mbMineCount">0 条</span>
+        </div>
+        <div class="board__list" id="mbMineList" data-board-list></div>
+        <div class="board__empty" id="mbMineEmpty">
+          <div class="board__empty-icon">✏️</div>
+          <p>还没有留言，从<strong>上方表单</strong>写下第一条 吧～</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="brand">
+          <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M8 14 L12 6 L17 14 Z M23 14 L28 6 L32 14 Z" fill="currentColor"/>
+            <ellipse cx="20" cy="24" rx="13" ry="11" fill="currentColor"/>
+            <circle cx="15" cy="23" r="1.4" fill="#FAF6EE"/>
+            <circle cx="25" cy="23" r="1.4" fill="#FAF6EE"/>
+            <path d="M18 27 Q20 29 22 27" stroke="#FAF6EE" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="brand__text">
+            <span class="brand__name">猫屿咖啡</span>
+            <span class="brand__sub">Meow Isle Café</span>
+          </div>
+        </div>
+        <p>一家以猫为名的咖啡馆，以咖啡为家的猫。© 2026 Meow Isle. All cats reserved.</p>
+      </div>
+
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4>逛逛</h4>
+          <a href="#coffee">豆单</a>
+          <a href="#cats">喵档案</a>
+          <a href="#board">留言板</a>
+        </div>
+        <div class="footer__col">
+          <h4>关注</h4>
+          <a href="#">小红书 @猫屿咖啡</a>
+          <a href="#">微博 @MeowIsle</a>
+          <a href="#">Instagram @meow.isle</a>
+        </div>
+        <div class="footer__col">
+          <h4>订阅</h4>
+          <p>每月一封，关于咖啡、关于猫的简讯。</p>
+          <form class="footer__form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='已订阅 ✓'; this.querySelector('input').value='';">
+            <input type="email" placeholder="你的邮箱" required />
+            <button type="submit">订阅</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom container">
+      <span>Designed with purrs in Shanghai.</span>
+      <span>本站为示例项目 · 图片来自 Unsplash 与自制插画</span>
+    </div>
+  </footer>
+
+  <!-- 猫咪详情弹窗 -->
+  <div class="modal" id="catModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="document">
+      <button class="modal__close" data-close aria-label="关闭">×</button>
+      <div class="modal__body" id="catModalBody"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="render.js"></script>
+  <script src="script.js"></script>
+  <script>
+    /* =========================================================
+       首页 · 猫屿秒杀
+       ========================================================= */
+    (function () {
+      const listEl  = document.getElementById('seckillList');
+      const promoEl = document.getElementById('seckillPromo');
+      if (!listEl || !promoEl) return;
+
+      /* ----- 选取 6 款参与秒杀（2 页 × 3） ----- */
+      // 数据来源于 data.js 的 SECKILL_ITEMS，与 coffee.html 共享同一份
+
+      /* ----- 渲染商品列表 ----- */
+      listEl.innerHTML = SECKILL_ITEMS.map((it, i) => {
+        const c   = it.coffee;
+        const d   = it.discount;
+        const fp  = it.flashPrice;
+        const stk = it.stock;
+        const pct = it.soldPct;
+        const locked = Seckill.hasBoughtThisPhase(it.productId);
+        return `
+          <a class="sk-item ${locked ? 'is-locked' : ''}" href="coffee.html?id=${it.productId}&fp=${fp}&d=${d}" style="--i:${i}">
+            <div class="sk-item__visual">${c.imageUrl ? `<img src="${c.imageUrl}" alt="${c.name}" style="width:100%;height:100%;object-fit:cover;border-radius:8px" />` : coffeeVisual(c.visual)}</div>
+            <div class="sk-item__body">
+              <h4 class="sk-item__name">${c.name}</h4>
+              <p class="sk-item__en">${c.en}</p>
+              <div class="sk-item__price">
+                <span class="sk-item__price-currency">¥</span>
+                <strong>${fp}</strong>
+                <s class="sk-item__price-origin">¥${c.price}</s>
+              </div>
+              <div class="sk-item__bar">
+                <div class="sk-item__bar-fill" style="width:${30 + (i * 11) % 60}%"></div>
+                <span class="sk-item__bar-text">已抢 ${pct}%</span>
+              </div>
+              <div class="sk-item__stock">仅剩 <b>${stk}</b> 件</div>
+            </div>
+            <div class="sk-item__tag" data-discount="${d}折">${d}折</div>
+            ${locked ? `<div class="sk-item__lock">⏳ 本场已抢</div>` : ''}
+          </a>
+        `;
+      }).join('');
+
+      /* ----- 渲染右侧促销卡 ----- */
+      promoEl.innerHTML = `
+        <div class="sk-promo__inner">
+          <div class="sk-promo__head">
+            <span class="sk-promo__pill">9.9 专区</span>
+            <span class="sk-promo__pill sk-promo__pill--alt">便宜包邮</span>
+          </div>
+          <div class="sk-promo__art" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="spk" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFE0B2"/>
+                  <stop offset="100%" stop-color="#FFAB66"/>
+                </linearGradient>
+              </defs>
+              <rect width="120" height="120" rx="14" fill="url(#spk)"/>
+              <!-- 咖啡杯 -->
+              <ellipse cx="60" cy="100" rx="32" ry="4" fill="#5C463A" opacity=".25"/>
+              <path d="M30 50 L30 90 Q60 102 90 90 L90 50 Z" fill="#FAF6EE" stroke="#8B5A2B" stroke-width="1.4"/>
+              <ellipse cx="60" cy="50" rx="30" ry="6" fill="#5C463A"/>
+              <ellipse cx="60" cy="50" rx="26" ry="3.5" fill="#3A2820"/>
+              <path d="M90 60 H96 a8 8 0 0 1 0 16 H90" fill="none" stroke="#FAF6EE" stroke-width="1.6"/>
+              <!-- 猫耳 -->
+              <path d="M44 32 L40 14 L54 28 Z" fill="#5C463A"/>
+              <path d="M76 32 L80 14 L66 28 Z" fill="#5C463A"/>
+              <!-- 闪电符号 -->
+              <path d="M62 60 L52 78 H60 L56 92 L70 72 H62 L66 60 Z" fill="#FF6B35"/>
+            </svg>
+          </div>
+          <div class="sk-promo__price">
+            <span class="sk-promo__price-currency">¥</span>
+            <strong>9.9</strong>
+          </div>
+          <p class="sk-promo__desc">今日 9.9 秒杀专区<br/>随便买 随便逛</p>
+          <a href="coffee.html?cat=seckill" class="sk-promo__cta">
+            立即抢购
+            <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      `;
+
+      /* ----- 翻页按钮（到边界后停住，不回弹） ----- */
+      let page = 0;
+      const prevBtn = document.getElementById('seckillPrev');
+      const nextBtn = document.getElementById('seckillNext');
+      const totalPages = 2; // 6 款 / 3 一页 = 2 页
+
+      function syncArrows() {
+        // 首页：左箭头置灰；末页：右箭头置灰
+        if (prevBtn) {
+          prevBtn.classList.toggle('is-disabled', page <= 0);
+          prevBtn.setAttribute('aria-disabled', page <= 0 ? 'true' : 'false');
+        }
+        if (nextBtn) {
+          nextBtn.classList.toggle('is-disabled', page >= totalPages - 1);
+          nextBtn.setAttribute('aria-disabled', page >= totalPages - 1 ? 'true' : 'false');
+        }
+      }
+
+      function gotoPage(p) {
+        // 钳制在 [0, totalPages-1] 范围内，不再循环
+        page = Math.max(0, Math.min(totalPages - 1, p));
+        const offset = page * 50;
+        listEl.style.transform = `translateX(-${offset}%)`;
+        // 触发进度条重新动画
+        listEl.querySelectorAll('.sk-item__bar-fill').forEach(b => {
+          const w = b.style.width;
+          b.style.width = '0%';
+          requestAnimationFrame(() => b.style.width = w);
+        });
+        syncArrows();
+      }
+      if (prevBtn) prevBtn.addEventListener('click', () => {
+        if (page > 0) gotoPage(page - 1);
+      });
+      if (nextBtn) nextBtn.addEventListener('click', () => {
+        if (page < totalPages - 1) gotoPage(page + 1);
+      });
+      syncArrows(); // 初始化状态（首屏时左箭头置灰）
+
+      /* ----- 倒计时（与 Seckill 阶段同步：每 3 小时切换） ----- */
+      const hEl = document.getElementById('skH');
+      const mEl = document.getElementById('skM');
+      const sEl = document.getElementById('skS');
+      const rEl = document.getElementById('seckillRoundNum');
+      const tLabel = document.querySelector('.seckill__timer-label');
+      let lastPhase = Seckill.phaseId();
+      function tick() {
+        // 跨阶段时复位商品列表到第一页
+        const cur = Seckill.phaseId();
+        if (cur !== lastPhase) {
+          lastPhase = cur;
+          gotoPage(0);
+          // 跨阶段后重新渲染列表（解锁状态）
+          if (typeof SECKILL_ITEMS !== 'undefined') {
+            listEl.innerHTML = SECKILL_ITEMS.map((it, i) => {
+              const c   = it.coffee;
+              const d   = it.discount;
+              const fp  = it.flashPrice;
+              const stk = it.stock;
+              const pct = it.soldPct;
+              const locked = Seckill.hasBoughtThisPhase(it.productId);
+              return `
+                <a class="sk-item ${locked ? 'is-locked' : ''}" href="coffee.html?id=${it.productId}&fp=${fp}&d=${d}" style="--i:${i}">
+                  <div class="sk-item__visual">${coffeeVisual(c.visual)}</div>
+                  <div class="sk-item__body">
+                    <h4 class="sk-item__name">${c.name}</h4>
+                    <p class="sk-item__en">${c.en}</p>
+                    <div class="sk-item__price">
+                      <span class="sk-item__price-currency">¥</span>
+                      <strong>${fp}</strong>
+                      <s class="sk-item__price-origin">¥${c.price}</s>
+                    </div>
+                    <div class="sk-item__bar">
+                      <div class="sk-item__bar-fill" style="width:${30 + (i * 11) % 60}%"></div>
+                      <span class="sk-item__bar-text">已抢 ${pct}%</span>
+                    </div>
+                    <div class="sk-item__stock">仅剩 <b>${stk}</b> 件</div>
+                  </div>
+                  <div class="sk-item__tag" data-discount="${d}折">${d}折</div>
+                  ${locked ? `<div class="sk-item__lock">⏳ 本场已抢</div>` : ''}
+                </a>
+              `;
+            }).join('');
+            listEl.querySelectorAll('.sk-item__visual svg').forEach(svg => {
+              svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+            });
+          }
+        }
+        // 期号（用 phaseId 偏移保证递增）
+        if (rEl) rEl.textContent = String(cur + 147);
+        if (tLabel) tLabel.textContent = Seckill.hasBoughtThisPhase() ? '本场已抢 · 距下场' : '本场距结束';
+        const ms = Seckill.msLeftInPhase();
+        const total = Math.floor(ms / 1000);
+        const h = String(Math.floor(total / 3600)).padStart(2, '0');
+        const m = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+        const s = String(total % 60).padStart(2, '0');
+        if (hEl) hEl.textContent = h;
+        if (mEl) mEl.textContent = m;
+        if (sEl) sEl.textContent = s;
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    /* ----- 锚点精确定位（等猫网格渲染完成后执行） ----- */
+    (function() {
+      var target = window.__scrollTarget;
+      if (!target) return;
+      delete window.__scrollTarget;
+      function doScroll() {
+        var el = document.getElementById(target.slice(1));
+        if (!el) return;
+        var nav = document.getElementById('nav');
+        var navH = nav ? nav.offsetHeight : 0;
+        var top = el.getBoundingClientRect().top + window.scrollY - navH;
+        var html = document.documentElement;
+        var prev = html.style.scrollBehavior;
+        html.style.scrollBehavior = 'auto';
+        window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+        html.style.scrollBehavior = prev;
+      }
+      var grid = document.getElementById('catGrid');
+      if (!grid || grid.children.length > 0) {
+        // 猫网格已渲染或无猫网格，等一次绘制即可
+        requestAnimationFrame(function() {
+          requestAnimationFrame(doScroll);
+        });
+      } else {
+        // 猫网格还未渲染，用 MutationObserver 等它完成
+        var obs = new MutationObserver(function() {
+          if (grid.children.length > 0) {
+            obs.disconnect();
+            requestAnimationFrame(function() {
+              requestAnimationFrame(doScroll);
+            });
+          }
+        });
+        obs.observe(grid, { childList: true });
+        // 兜底：500ms 后无论如何都滚动
+        setTimeout(function() {
+          obs.disconnect();
+          doScroll();
+        }, 500);
+      }
+    })();
+
+    /* ----- 滚动监听：留言板区域高亮留言板，其他位置高亮首页 ----- */
+    (function() {
+      var homeLink = document.querySelector('.nav__link[href="index.html"]');
+      var boardLink = document.querySelector('.nav__link[href="#board"]');
+      var boardSection = document.getElementById('board');
+      if (!homeLink || !boardLink || !boardSection) return;
+
+      var nav = document.getElementById('nav');
+      var navH = nav ? nav.offsetHeight : 80;
+      var ticking = false;
+
+      function updateActive() {
+        var boardTop = boardSection.getBoundingClientRect().top + window.scrollY;
+        var scrollPos = window.scrollY + navH + 100;
+
+        if (scrollPos >= boardTop) {
+          homeLink.classList.remove('is-active');
+          boardLink.classList.add('is-active');
+        } else {
+          homeLink.classList.add('is-active');
+          boardLink.classList.remove('is-active');
+        }
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          requestAnimationFrame(function() {
+            updateActive();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }
+
+      // 等页面完全加载（图片/字体等）后再初始化
+      if (document.readyState === 'complete') {
+        updateActive();
+      } else {
+        window.addEventListener('load', updateActive);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+
+    /* =========================================================
+       留言板 · 提交 / 渲染 / 持久化
+       ========================================================= */
+    (function () {
+      const form     = document.getElementById('mbForm');
+      const nameInp  = document.getElementById('mbName');
+      const textInp  = document.getElementById('mbText');
+      const countEl  = document.getElementById('mbCount');
+      const imageInp = document.getElementById('mbImage');
+      const imageNameEl = document.getElementById('mbImageName');
+      const preview    = document.getElementById('mbPreview');
+      const previewImg = document.getElementById('mbPreviewImg');
+      const previewX   = document.getElementById('mbPreviewX');
+      const emojiBtn   = document.getElementById('mbEmojiBtn');
+      const emojiPanel = document.getElementById('mbEmojiPanel');
+      const iconsEl    = document.getElementById('mbIcons');
+
+      const othersListEl  = document.getElementById('mbOthersList');
+      const othersCountEl = document.getElementById('mbOthersCount');
+      const othersMoreEl  = document.getElementById('mbOthersMore');
+      const othersMoreBtn = document.getElementById('mbOthersMoreBtn');
+
+      const mineListEl  = document.getElementById('mbMineList');
+      const mineCountEl = document.getElementById('mbMineCount');
+      const mineEmptyEl = document.getElementById('mbMineEmpty');
+
+      if (!form) return;
+
+      const STORE_KEY = 'meow_messages_v1';
+      const VOTE_KEY  = 'meow_msg_votes_v1';
+      const PAGE_SIZE = 6;
+      const MINE_KEY  = 'meow_user_name';  // 本机用户标识
+      const myMessagesEl = document.getElementById('myMessages');
+      let selectedIcon = '🐱';
+      let showAllOthers = false;
+      let pendingImage = '';
+
+      /* ----- 登录态：未登录时禁用"我的留言"区 + 表单所有交互 ----- */
+      function isLoggedIn() {
+        try { return !!localStorage.getItem('meow_user_name'); } catch (_) { return false; }
+      }
+      function applyLoginGate() {
+        if (myMessagesEl) myMessagesEl.hidden = !isLoggedIn();
+      }
+      applyLoginGate();
+
+      async function ensureLogin(actionHint) {
+        if (isLoggedIn()) return true;
+        var ok = await prettyConfirm({
+          eyebrow: 'PLEASE · LOG IN',
+          title: '请先登录后再操作',
+          message: (actionHint ? actionHint + '需要登录后才能使用～\n' : '') + '登录后会自动回到这个页面，继续刚才的操作。',
+          okText: '立即登录',
+          cancelText: '再逛逛'
+        });
+        if (!ok) return false;
+        var ret = encodeURIComponent(location.pathname.split('/').pop() + location.search + location.hash);
+        window.location.href = 'login.html?return=' + ret;
+        return false;
+      }
+
+      // 默认填入当前登录用户名（昵称不可自定义）
+      try {
+        const loginName = localStorage.getItem('meow_user_name') || '';
+        if (loginName) {
+          nameInp.value = loginName;
+          setCurrentUser(loginName);
+        }
+      } catch (_) {}
+
+      /* ----- 当前用户标识：取最近一条用户消息的昵称 ----- */
+      function getCurrentUser() {
+        try { return localStorage.getItem(MINE_KEY) || ''; }
+        catch (e) { return ''; }
+      }
+      function setCurrentUser(name) {
+        try { localStorage.setItem(MINE_KEY, name); } catch (e) {}
+      }
+
+      /* ----- 头像选择 ----- */
+      iconsEl.addEventListener('click', e => {
+        const btn = e.target.closest('.mb-form__icon');
+        if (!btn) return;
+        iconsEl.querySelectorAll('.mb-form__icon').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        selectedIcon = btn.dataset.icon;
+      });
+
+      /* ----- 字数统计 ----- */
+      textInp.addEventListener('input', () => {
+        countEl.textContent = textInp.value.length;
+      });
+
+      /* ----- 图片预览 ----- */
+      imageInp.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (file.size > 2 * 1024 * 1024) {
+          alert('图片需小于 2MB');
+          imageInp.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = ev => {
+          pendingImage = ev.target.result;
+          previewImg.src = pendingImage;
+          preview.hidden = false;
+          imageNameEl.textContent = file.name.length > 14 ? file.name.slice(0, 12) + '…' : file.name;
+        };
+        reader.readAsDataURL(file);
+      });
+      previewX.addEventListener('click', () => {
+        pendingImage = '';
+        preview.hidden = true;
+        imageInp.value = '';
+        imageNameEl.textContent = '上传图片（可选）';
+      });
+
+      /* ----- 表情面板 ----- */
+      emojiBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        emojiPanel.classList.toggle('is-open');
+      });
+      emojiPanel.addEventListener('click', e => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        const emoji = btn.textContent;
+        const start = textInp.selectionStart || 0;
+        const end = textInp.selectionEnd || 0;
+        const v = textInp.value;
+        textInp.value = v.slice(0, start) + emoji + v.slice(end);
+        textInp.focus();
+        textInp.selectionStart = textInp.selectionEnd = start + emoji.length;
+        textInp.dispatchEvent(new Event('input'));
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.mb-form__emoji')) emojiPanel.classList.remove('is-open');
+      });
+
+      /* ----- 数据存取 ----- */
+      function readAll() {
+        try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); }
+        catch (e) { return []; }
+      }
+      function writeAll(list) {
+        localStorage.setItem(STORE_KEY, JSON.stringify(list));
+      }
+
+      /* ----- 投票状态（点赞 / 差评） -----
+       * 持久化在 meow_msg_votes_v1：{ [msgId]: 'like' | 'dislike' }
+       * 总数 likes/dislikes 直接挂在消息对象上，并随投票写回 meow_messages_v1，刷新不丢。
+       */
+      function readVotes() {
+        try { return JSON.parse(localStorage.getItem(VOTE_KEY) || '{}'); }
+        catch (e) { return {}; }
+      }
+      function writeVotes(map) {
+        localStorage.setItem(VOTE_KEY, JSON.stringify(map));
+      }
+      function getVote(msgId) {
+        const map = readVotes();
+        return map[msgId] || '';
+      }
+      function castVote(msgId, kind) {
+        // kind: 'like' | 'dislike' | 'clear'
+        const all  = readAll();
+        const msg  = all.find(m => m.id === msgId);
+        if (!msg) return;
+        if (typeof msg.likes    !== 'number') msg.likes    = 0;
+        if (typeof msg.dislikes !== 'number') msg.dislikes = 0;
+        const map  = readVotes();
+        const prev = map[msgId] || '';
+
+        // 撤销原来的
+        if (prev === 'like')    msg.likes    = Math.max(0, msg.likes    - 1);
+        if (prev === 'dislike') msg.dislikes = Math.max(0, msg.dislikes - 1);
+
+        if (kind === 'clear' || prev === kind) {
+          // 再次点击同一按钮：取消
+          delete map[msgId];
+        } else {
+          // 切换 / 首次
+          if (kind === 'like')    msg.likes    += 1;
+          if (kind === 'dislike') msg.dislikes += 1;
+          map[msgId] = kind;
+        }
+        writeAll(all);
+        writeVotes(map);
+      }
+      function seedIfEmpty() {
+        if (readAll().length > 0) return;
+        const seeds = [
+          { name: '小林',     icon: '🐱', text: '第一次来就被焦糖缠住了，整整四十分钟趴在我腿上打呼噜。手冲瑰夏干净得让人想哭，店主还送了一块巴斯克。下次还来。', tag: '#焦糖 #瑰夏', days: 2 },
+          { name: 'Lina',     icon: '🦊', text: '永康路最爱的小店，没有之一。下午三点阳光会落在第三张桌子上。', days: 21 },
+          { name: '陈先生',   icon: '🐼', text: '雪团真的高冷，但咖啡不冷。提拉米苏好评。', days: 32 },
+          { name: 'Yuki',     icon: '🐰', text: '咖啡烘得很用心，外带杯也好看。可以循环使用那种。', days: 60 },
+          { name: '阿白',     icon: '🐶', text: '被柚子抓了一下，但奶酪巴斯克治愈了我。', days: 92 }
+        ];
+        const now = Date.now();
+        writeAll(seeds.map((s, i) => ({
+          id: 'seed-' + i,
+          name: s.name,
+          icon: s.icon,
+          text: s.text,
+          tag: s.tag || '',
+          image: '',
+          ts: now - s.days * 86400000
+        })));
+      }
+      seedIfEmpty();
+
+      /* ----- 时间格式化 ----- */
+      function timeAgo(ts) {
+        const diff = Date.now() - ts;
+        const s = Math.floor(diff / 1000);
+        if (s < 60)        return '刚刚';
+        if (s < 3600)      return Math.floor(s / 60) + ' 分钟前';
+        if (s < 86400)     return Math.floor(s / 3600) + ' 小时前';
+        const d = Math.floor(s / 86400);
+        if (d < 7)         return d + ' 天前';
+        if (d < 30)        return Math.floor(d / 7) + ' 周前';
+        if (d < 365)       return Math.floor(d / 30) + ' 个月前';
+        return Math.floor(d / 365) + ' 年前';
+      }
+
+      /* ----- 头像配色 ----- */
+      const AVATAR_COLORS = ['#C97B5A', '#7A8F6E', '#B8C4A8', '#C9A14A', '#8D4A2A', '#A0764E', '#5C7A6B', '#B96A5A'];
+      function colorOf(name) {
+        if (!name) return AVATAR_COLORS[0];
+        let h = 0;
+        for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) & 0xffff;
+        return AVATAR_COLORS[h % AVATAR_COLORS.length];
+      }
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
+      /* ----- 渲染卡片 ----- */
+      function cardHtml(m, isFeature, allowDelete) {
+        const likes    = typeof m.likes    === 'number' ? m.likes    : 0;
+        const dislikes = typeof m.dislikes === 'number' ? m.dislikes : 0;
+        const my       = getVote(m.id);
+        const likeOn    = my === 'like';
+        const dislikeOn = my === 'dislike';
+        return `
+          <article class="mb-card ${isFeature ? 'is-feature' : ''}" data-id="${escapeHtml(m.id)}">
+            <div class="mb-card__head">
+              <div class="mb-card__avatar" style="background: ${colorOf(m.name)}">${escapeHtml(m.icon || '🐱')}</div>
+              <div class="mb-card__meta">
+                <strong>${escapeHtml(m.name)}</strong>
+                <span>· ${timeAgo(m.ts)}</span>
+              </div>
+              ${allowDelete
+                ? `<button type="button" class="mb-card__del" data-del="${escapeHtml(m.id)}" aria-label="删除留言" title="删除这条留言">
+                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                       <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14"/>
+                     </svg>
+                   </button>`
+                : ''}
+            </div>
+            <p class="mb-card__text">${escapeHtml(m.text).replace(/\n/g, '<br>')}</p>
+            ${m.image ? `<div class="mb-card__img"><img src="${m.image}" alt="留言图片" loading="lazy"></div>` : ''}
+            ${m.tag   ? `<div class="mb-card__tag">${escapeHtml(m.tag)}</div>` : ''}
+            <div class="mb-card__vote">
+              <button type="button" class="mb-card__vbtn mb-card__vbtn--like ${likeOn ? 'is-on' : ''}" data-vote="like" data-id="${escapeHtml(m.id)}" aria-pressed="${likeOn}" title="点赞">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V21"/><path d="M3 21h4V11H3z"/><path d="M21 11h-7l1.5-5a2 2 0 0 0-2-2.3L11 7v14h8.5a2 2 0 0 0 2-1.6l1-6A2 2 0 0 0 21 11z"/></svg>
+                <span class="mb-card__vnum">${likes}</span>
+              </button>
+              <button type="button" class="mb-card__vbtn mb-card__vbtn--dislike ${dislikeOn ? 'is-on' : ''}" data-vote="dislike" data-id="${escapeHtml(m.id)}" aria-pressed="${dislikeOn}" title="差评">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 13V3"/><path d="M21 3h-4v10h4z"/><path d="M3 13h7l-1.5 5a2 2 0 0 0 2 2.3L13 17V3H4.5a2 2 0 0 0-2 1.6l-1 6A2 2 0 0 0 3 13z"/></svg>
+                <span class="mb-card__vnum">${dislikes}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }
+
+            /* ----- 划分"我的"vs"大家的" -----
+       * 规则：
+       *   - mine（我的留言）：所有 m- 前缀的（用户亲手提交）
+       *   - others（大家的留言）：所有 m- 前缀的也会镜像显示一份（带删除按钮，currentUser === m.name 时才显示）
+       *   - 系统种子留言（id 以 "seed-" 开头）只属于 others */
+      function splitMessages() {
+        const all = readAll().sort((a, b) => b.ts - a.ts);
+        const me = getCurrentUser();
+        const isMine = (m) => m.id && m.id.indexOf('m-') === 0;
+        const isOwnByName = (m) => me && m.name === me;
+        return {
+          mine:   all.filter(isMine),
+          // 已登录：自己的 m- 出现在"大家"（便于删除），避免与"我的"重复
+          // 未登录："我的留言"区被隐藏，所以 m- 留言必须在"大家"里也显示，否则用户看不到自己以前的留言
+          others: me ? all.filter(m => !isMine(m) || isOwnByName(m)) : all
+        };
+      }
+
+      /* ----- 渲染 ----- */
+      function render() {
+        const { mine, others } = splitMessages();
+
+        // 大家的留言
+        othersCountEl.textContent = others.length + ' 条';
+        if (others.length === 0) {
+          othersListEl.innerHTML = '';
+          othersMoreEl.hidden = true;
+        } else {
+          const me = getCurrentUser();
+          const show = showAllOthers ? others : others.slice(0, PAGE_SIZE);
+          othersListEl.innerHTML = show.map((m, i) => {
+            // 自己发的留言在"大家的"里也允许删除（仅当 name 匹配当前登录用户）
+            const canDel = me && m.name === me;
+            return cardHtml(m, i === 0 && !showAllOthers, canDel);
+          }).join('');
+          othersMoreEl.hidden = showAllOthers || others.length <= PAGE_SIZE;
+          othersMoreBtn.textContent = showAllOthers
+            ? '收起 ▴'
+            : `展开更多（${others.length - PAGE_SIZE}） ▾`;
+        }
+
+        // 我的留言
+        mineCountEl.textContent = mine.length + ' 条';
+        if (mine.length === 0) {
+          mineListEl.innerHTML = '';
+          mineEmptyEl.hidden = false;
+        } else {
+          mineEmptyEl.hidden = true;
+          mineListEl.innerHTML = mine.map(m => cardHtml(m, false, true)).join('');
+        }
+      }
+
+      /* ----- 美化版确认弹窗（替代原生 confirm） -----
+       * 用法：const ok = await prettyConfirm({ title, message, okText, cancelText, danger, eyebrow })
+       * 返回 true = 确认，false = 取消
+       */
+      function prettyConfirm(opts) {
+        return new Promise(resolve => {
+          const root      = document.getElementById('meowConfirm');
+          if (!root) { resolve(window.confirm(opts && opts.message || '')); return; }
+          const titleEl   = document.getElementById('meowConfirmTitle');
+          const msgEl     = document.getElementById('meowConfirmMsg');
+          const eyebrowEl = document.getElementById('meowConfirmEyebrow');
+          const okBtn     = document.getElementById('meowConfirmOk');
+          const okLabel   = document.getElementById('meowConfirmOkLabel');
+          const cancelBtn = document.getElementById('meowConfirmCancel');
+          const dangerMark= root.querySelector('.meow-confirm__icon-mark--danger');
+          const qMark     = root.querySelector('.meow-confirm__icon-mark--question');
+
+          titleEl.textContent   = (opts && opts.title)    || '确定要这样做吗？';
+          msgEl.textContent     = (opts && opts.message)  || '操作后无法撤销，请确认。';
+          eyebrowEl.textContent = (opts && opts.eyebrow)  || 'PLEASE · CONFIRM';
+          okLabel.textContent   = (opts && opts.okText)   || '确 定';
+          cancelBtn.querySelector('span').textContent = (opts && opts.cancelText) || '取 消';
+
+          // 视觉风格：danger 用感叹号，其它用问号
+          const isDanger = !!(opts && opts.danger);
+          root.classList.toggle('is-danger', isDanger);
+          if (dangerMark) dangerMark.style.display = isDanger ? '' : 'none';
+          if (qMark)      qMark.style.display      = isDanger ? 'none' : '';
+
+          // 重置离开态
+          root.classList.remove('is-leaving');
+          root.hidden = false;
+          root.setAttribute('aria-hidden', 'false');
+
+          // 焦点放到取消按钮（更安全：默认不是肯定操作）
+          setTimeout(() => cancelBtn.focus(), 0);
+
+          // 关闭函数
+          let done = false;
+          function close(result) {
+            if (done) return;
+            done = true;
+            document.removeEventListener('keydown', onKey);
+            root.classList.add('is-leaving');
+            setTimeout(() => {
+              root.hidden = true;
+              root.setAttribute('aria-hidden', 'true');
+              root.classList.remove('is-leaving');
+              okBtn.removeEventListener('click', onOk);
+              cancelBtn.removeEventListener('click', onCancel);
+              root.querySelector('.meow-confirm__shade').removeEventListener('click', onCancel);
+              resolve(result);
+            }, 220);
+          }
+          function onOk()     { close(true); }
+          function onCancel() { close(false); }
+          function onKey(e) {
+            if (e.key === 'Escape')     { e.preventDefault(); onCancel(); }
+            if (e.key === 'Enter')      { e.preventDefault(); onOk(); }
+          }
+
+          okBtn.addEventListener('click', onOk);
+          cancelBtn.addEventListener('click', onCancel);
+          root.querySelector('.meow-confirm__shade').addEventListener('click', onCancel);
+          document.addEventListener('keydown', onKey);
+        });
+      }
+
+      /* ----- 删除（"我的留言" + "大家的留言"里自己发的） ----- */
+      async function handleDeleteClick(e) {
+        const btn = e.target.closest('[data-del]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-del');
+        const card = btn.closest('.mb-card');
+        if (!card) return;
+        const msg = readAll().find(m => m.id === id);
+        if (!msg) return;
+        // 安全校验：只允许删除自己发的（name 匹配当前登录用户）
+        const me = getCurrentUser();
+        if (!me || msg.name !== me) return;
+
+        // 二次确认（带预览 · 自定义美化的确认弹窗）
+        const preview = (msg.text || '').slice(0, 24) + ((msg.text || '').length > 24 ? '…' : '');
+        const ok = await prettyConfirm({
+          eyebrow: 'DELETE · A MESSAGE',
+          title: '确定要删除这条留言吗？',
+          message: '删除后将无法恢复，留言会从大家的列表和我的列表中一起消失。\n\n"' + preview + '"',
+          okText: '删 除',
+          cancelText: '保 留',
+          danger: true
+        });
+        if (!ok) return;
+
+        // 飞走动画
+        card.classList.add('is-leaving');
+        setTimeout(() => {
+          const next = readAll().filter(m => m.id !== id);
+          writeAll(next);
+          render();
+          flashToast('已删除一条留言 🗑');
+        }, 280);
+      }
+      mineListEl.addEventListener('click', handleDeleteClick);
+      othersListEl.addEventListener('click', handleDeleteClick);
+
+      /* ----- 点赞 / 差评 ----- */
+      function handleVoteClick(e) {
+        const btn = e.target.closest('[data-vote]');
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const id   = btn.getAttribute('data-id');
+        const kind = btn.getAttribute('data-vote'); // 'like' | 'dislike'
+        if (!id || !kind) return;
+        castVote(id, kind);
+        render();
+        // 给新渲染出来的对应按钮一个 bump 动画
+        const sel = `.mb-card[data-id="${CSS.escape(id)}"] .mb-card__vbtn[data-vote="${kind}"]`;
+        const fresh = document.querySelector(sel);
+        if (fresh) {
+          fresh.classList.remove('is-bump');
+          // 强制重排后重启动画
+          // eslint-disable-next-line no-unused-expressions
+          fresh.offsetWidth;
+          fresh.classList.add('is-bump');
+        }
+      }
+      mineListEl.addEventListener('click', handleVoteClick);
+      othersListEl.addEventListener('click', handleVoteClick);
+
+      othersMoreBtn.addEventListener('click', () => {
+        showAllOthers = !showAllOthers;
+        render();
+      });
+
+      /* ----- 表单交互拦截：未登录时禁止输入/上传/选头像/表情/提交 ----- */
+      form.addEventListener('click', e => {
+        if (isLoggedIn()) return;
+        // 拦截所有交互元素（昵称输入、头像、留言、上传图片、表情、提交按钮）
+        if (e.target.closest('input, textarea, button, label, .mb-form__icon, .mb-form__emoji-btn, .mb-form__upload, .mb-form__submit, .mb-form__preview-x')) {
+          e.preventDefault();
+          e.stopPropagation();
+          ensureLogin('留言');
+        }
+      }, true);
+      // 拦截聚焦：未登录时让输入框拿不到焦点
+      [nameInp, textInp].forEach(inp => {
+        if (!inp) return;
+        inp.addEventListener('focus', e => {
+          if (isLoggedIn()) return;
+          e.preventDefault();
+          inp.blur();
+          ensureLogin('留言');
+        });
+      });
+
+      /* ----- 提交 ----- */
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (!await ensureLogin('提交留言')) return;
+        const name = nameInp.value.trim();
+        const text = textInp.value.trim();
+        if (!name) { nameInp.focus(); return; }
+        if (!text) { textInp.focus(); return; }
+        // 提取 # 标签
+        const tags = (text.match(/#[^\s#]+/g) || []).slice(0, 3);
+        const msg = {
+          id: 'm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          name: name.slice(0, 20),
+          icon: selectedIcon,
+          text: text,
+          tag: tags.join(' '),
+          image: pendingImage,
+          ts: Date.now()
+        };
+        const all = readAll();
+        all.push(msg);
+        writeAll(all);
+        setCurrentUser(name);
+        // 重置表单
+        form.reset();
+        // 昵称是当前登录用户，不随表单重置清空
+        try { nameInp.value = localStorage.getItem('meow_user_name') || ''; } catch (_) {}
+        countEl.textContent = '0';
+        preview.hidden = true;
+        pendingImage = '';
+        imageNameEl.textContent = '上传图片（可选）';
+        iconsEl.querySelectorAll('.mb-form__icon').forEach((b, idx) => {
+          b.classList.toggle('is-active', idx === 0);
+        });
+        selectedIcon = '🐱';
+        render();
+        // 滚动到我的留言
+        setTimeout(() => {
+          const first = mineListEl.querySelector('.mb-card');
+          if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+        flashToast('留言成功，已加入"我的留言" 🐾');
+      });
+
+      /* ----- 轻提示 ----- */
+      function flashToast(text) {
+        const t = document.createElement('div');
+        t.className = 'mb-toast';
+        t.textContent = text;
+        document.body.appendChild(t);
+        requestAnimationFrame(() => t.classList.add('is-show'));
+        setTimeout(() => {
+          t.classList.remove('is-show');
+          setTimeout(() => t.remove(), 300);
+        }, 1800);
+      }
+
+      render();
+
+      // 跨标签页同步：其它标签修改了留言或投票状态时重渲染
+      window.addEventListener('storage', e => {
+        if (e.key === STORE_KEY || e.key === VOTE_KEY) render();
+        // 昵称 / 登录态变了：同步刷新顶部"我的"区与昵称输入框
+        if (e.key === 'meow_user_name') {
+          try { nameInp.value = localStorage.getItem('meow_user_name') || ''; } catch (_) {}
+          applyLoginGate();
+          render();
+        }
+      });
+      // 回到前台时也刷一次（防 storage 事件漏触发）
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) { applyLoginGate(); render(); }
+      });
+    })();
+  </script>
+
+  <!-- 开发者登录欢迎弹窗（仅在开发者账号登录后显示一次） -->
+  <div class="dev-gate" id="devGate" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="devGateTitle">
+    <div class="dev-gate__shade"></div>
+    <div class="dev-gate__card" role="document">
+      <div class="dev-gate__halo" aria-hidden="true"></div>
+      <div class="dev-gate__art" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="92" height="92">
+          <defs>
+            <radialGradient id="devSun" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#FFF3DF"/>
+              <stop offset="60%" stop-color="#F3D8B5"/>
+              <stop offset="100%" stop-color="#E8C39E"/>
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="60" r="44" fill="url(#devSun)"/>
+          <!-- 猫耳朵 -->
+          <path d="M30 38 L36 18 L52 34 Z" fill="#2A1A14"/>
+          <path d="M90 38 L84 18 L68 34 Z" fill="#2A1A14"/>
+          <!-- 猫头 -->
+          <ellipse cx="60" cy="64" rx="32" ry="28" fill="#2A1A14"/>
+          <!-- 眼睛（眯眼） -->
+          <path d="M44 60 Q50 56 56 60" stroke="#FBF7F0" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M64 60 Q70 56 76 60" stroke="#FBF7F0" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <!-- 鼻子 & 嘴 -->
+          <path d="M58 70 L62 70 L60 73 Z" fill="#FBF7F0"/>
+          <path d="M60 73 Q56 77 53 75" stroke="#FBF7F0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M60 73 Q64 77 67 75" stroke="#FBF7F0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <!-- 胡须 -->
+          <path d="M34 68 L48 70 M34 74 L48 73" stroke="#FBF7F0" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+          <path d="M86 68 L72 70 M86 74 L72 73" stroke="#FBF7F0" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="dev-gate__eyebrow">DEV · WELCOME</div>
+      <h2 class="dev-gate__title" id="devGateTitle">开发者，你好呀 ☕</h2>
+      <p class="dev-gate__msg">
+        欢迎回到猫屿。已为你开启<em>开发者视角</em>，所有功能都可以自由调试，
+        <br/>希望你在这里，调试顺心、咖啡暖手、猫咪不挠线 🐾
+      </p>
+      <div class="dev-gate__divider" aria-hidden="true">
+        <span></span><em>·  慢慢来  ·</em><span></span>
+      </div>
+      <button type="button" class="dev-gate__btn" id="devGateBtn">
+        <span>好的，进入猫屿</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="dev-gate__foot">— Meow Isle Café · For Devs Only —</div>
+    </div>
+  </div>
+
+  <!-- 通用弹窗：欢迎 / 退出成功等轻提示（仅信息展示，自动消失或点击关闭） -->
+  <div class="meow-toast" id="meowToast" hidden aria-hidden="true" role="status" aria-live="polite">
+    <div class="meow-toast__shade"></div>
+    <div class="meow-toast__card" role="document">
+      <div class="meow-toast__halo" aria-hidden="true"></div>
+      <div class="meow-toast__art" id="meowToastArt" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="84" height="84">
+          <defs>
+            <radialGradient id="toastSun" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#FFF3DF"/>
+              <stop offset="60%" stop-color="#F3D8B5"/>
+              <stop offset="100%" stop-color="#E8C39E"/>
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="60" r="44" fill="url(#toastSun)"/>
+          <path d="M30 38 L36 18 L52 34 Z" fill="#2A1A14"/>
+          <path d="M90 38 L84 18 L68 34 Z" fill="#2A1A14"/>
+          <ellipse cx="60" cy="64" rx="32" ry="28" fill="#2A1A14"/>
+          <path d="M44 60 Q50 56 56 60" stroke="#FBF7F0" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M64 60 Q70 56 76 60" stroke="#FBF7F0" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M58 70 L62 70 L60 73 Z" fill="#FBF7F0"/>
+          <path d="M60 73 Q56 77 53 75" stroke="#FBF7F0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M60 73 Q64 77 67 75" stroke="#FBF7F0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M34 68 L48 70 M34 74 L48 73" stroke="#FBF7F0" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+          <path d="M86 68 L72 70 M86 74 L72 73" stroke="#FBF7F0" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="meow-toast__eyebrow" id="meowToastEyebrow">SEE YOU SOON</div>
+      <h2 class="meow-toast__title" id="meowToastTitle">已成功退出，期待下次见面 ☕</h2>
+      <p class="meow-toast__msg" id="meowToastMsg">
+        咖啡还在，猫猫还在，猫屿的窗一直为你留着。<br/>下次见面，再一起慢一点 🐾
+      </p>
+      <div class="meow-toast__divider" aria-hidden="true">
+        <span></span><em>·  喵呜  ·</em><span></span>
+      </div>
+      <div class="meow-toast__actions" data-role="actions">
+        <button type="button" class="meow-toast__btn" id="meowToastBtn">
+          <span id="meowToastBtnLabel">好 的</span>
+        </button>
+      </div>
+      <div class="meow-toast__foot">— Meow Isle Café · Always Here —</div>
+    </div>
+  </div>
+
+  <!-- 美化版确认弹窗（替代原生 confirm） -->
+  <div class="meow-confirm" id="meowConfirm" hidden aria-hidden="true" role="alertdialog" aria-modal="true" aria-labelledby="meowConfirmTitle" aria-describedby="meowConfirmMsg">
+    <div class="meow-confirm__shade"></div>
+    <div class="meow-confirm__card" role="document">
+      <div class="meow-confirm__halo" aria-hidden="true"></div>
+      <div class="meow-confirm__icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="46" height="46">
+          <defs>
+            <radialGradient id="confirmGlow" cx="50%" cy="40%" r="60%">
+              <stop offset="0%"  stop-color="#FFE3CF"/>
+              <stop offset="60%" stop-color="#F3C8A8"/>
+              <stop offset="100%" stop-color="#E8B089"/>
+            </radialGradient>
+          </defs>
+          <circle cx="32" cy="32" r="26" fill="url(#confirmGlow)"/>
+          <!-- 警示/问号视觉，根据 state 切换：default=danger -->
+          <g class="meow-confirm__icon-mark meow-confirm__icon-mark--danger">
+            <path d="M32 20 L32 36" stroke="#8D3B2A" stroke-width="3.4" stroke-linecap="round"/>
+            <circle cx="32" cy="43" r="2.2" fill="#8D3B2A"/>
+          </g>
+          <g class="meow-confirm__icon-mark meow-confirm__icon-mark--question" style="display:none">
+            <path d="M26 27 a6 6 0 0 1 12 0 c0 4 -6 4 -6 8" stroke="#7A4A2A" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <circle cx="32" cy="43" r="2.2" fill="#7A4A2A"/>
+          </g>
+        </svg>
+      </div>
+      <div class="meow-confirm__eyebrow" id="meowConfirmEyebrow">PLEASE · CONFIRM</div>
+      <h3 class="meow-confirm__title" id="meowConfirmTitle">确定要这样做吗？</h3>
+      <p class="meow-confirm__msg" id="meowConfirmMsg">操作后无法撤销，请确认。</p>
+      <div class="meow-confirm__actions">
+        <button type="button" class="meow-confirm__btn meow-confirm__btn--cancel" id="meowConfirmCancel">
+          <span>取 消</span>
+        </button>
+        <button type="button" class="meow-confirm__btn meow-confirm__btn--ok" id="meowConfirmOk">
+          <span id="meowConfirmOkLabel">确 定</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="meow-confirm__foot">— 请放心，操作只在本地生效 —</div>
+    </div>
+  </div>
+</body>
+</html>

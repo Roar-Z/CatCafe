@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>常驻喵 · 猫屿咖啡</title>
+		<meta
+			name="description"
+			content="猫屿咖啡的十二位常住喵星人档案：选择一只、选个时段，把这位小主子带回家陪一晚。"
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<!-- 顶部导航 -->
+		<header class="nav" id="nav">
+			<div class="nav__inner">
+				<a href="index.html" class="brand" aria-label="猫屿咖啡首页">
+					<svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+						<path
+							d="M8 14 L12 6 L17 14 Z M23 14 L28 6 L32 14 Z"
+							fill="currentColor"
+						/>
+						<ellipse cx="20" cy="24" rx="13" ry="11" fill="currentColor" />
+						<circle cx="15" cy="23" r="1.4" fill="#FAF6EE" />
+						<circle cx="25" cy="23" r="1.4" fill="#FAF6EE" />
+						<path
+							d="M18 27 Q20 29 22 27"
+							stroke="#FAF6EE"
+							stroke-width="1.2"
+							fill="none"
+							stroke-linecap="round"
+						/>
+					</svg>
+					<div class="brand__text">
+						<span class="brand__name">猫屿咖啡</span>
+						<span class="brand__sub">Meow Isle · Est. 2021</span>
+					</div>
+				</a>
+
+				<nav class="nav__links" aria-label="主导航">
+					<a href="index.html" class="nav__link">
+						<span class="nav__link-cn">首页</span>
+						<span class="nav__link-en">HOME</span>
+					</a>
+					<a href="index.html#coffee" class="nav__link">
+						<span class="nav__link-cn">咖啡</span>
+						<span class="nav__link-en">COFFEE</span>
+					</a>
+					<a href="cats.html" class="nav__link is-active">
+						<span class="nav__link-cn">常驻喵</span>
+						<span class="nav__link-en">CATS</span>
+					</a>
+					<a href="index.html#profileCta" class="nav__link" id="navProfile">
+						<span class="nav__link-cn">个人中心</span>
+						<span class="nav__link-en">ME</span>
+					</a>
+					<a href="index.html#board" class="nav__link">
+						<span class="nav__link-cn">留言板</span>
+						<span class="nav__link-en">WALL</span>
+					</a>
+				</nav>
+
+				<a href="login.html" class="btn btn--primary nav__cta">
+					<svg
+						class="nav__cta-icon"
+						viewBox="0 0 24 24"
+						width="14"
+						height="14"
+						aria-hidden="true"
+					>
+						<circle
+							cx="12"
+							cy="8"
+							r="4"
+							stroke="currentColor"
+							stroke-width="1.7"
+							fill="none"
+						/>
+						<path
+							d="M4 21 C4 16 8 14 12 14 C16 14 20 16 20 21"
+							stroke="currentColor"
+							stroke-width="1.7"
+							fill="none"
+							stroke-linecap="round"
+						/>
+					</svg>
+					登录
+				</a>
+
+				<button
+					class="nav__burger"
+					id="navBurger"
+					aria-label="打开菜单"
+					aria-expanded="false"
+				>
+					<span></span><span></span><span></span>
+				</button>
+			</div>
+		</header>
+
+		<!-- 移动菜单 -->
+		<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+			<a href="index.html" class="m-link">
+				<span class="m-link-cn">首页</span>
+				<span class="m-link-en">HOME</span>
+			</a>
+			<a href="coffee.html" class="m-link">
+				<span class="m-link-cn">咖啡</span>
+				<span class="m-link-en">COFFEE</span>
+			</a>
+			<a href="cats.html" class="m-link">
+				<span class="m-link-cn">常驻喵</span>
+				<span class="m-link-en">CATS</span>
+			</a>
+			<a href="index.html#profileCta" class="m-link">
+				<span class="m-link-cn">个人中心</span>
+				<span class="m-link-en">ME</span>
+			</a>
+			<a href="index.html#board" class="m-link">
+				<span class="m-link-cn">留言板</span>
+				<span class="m-link-en">WALL</span>
+			</a>
+
+			<a href="login.html" class="btn btn--primary m-cta">登录 / 注册</a>
+		</div>
+
+		<!-- 页面 Hero -->
+		<section class="page-hero page-hero--sm">
+			<div class="page-hero__bg">
+				<div class="page-hero__paw paw paw--1">🐾</div>
+				<div class="page-hero__paw paw paw--2">🐾</div>
+				<div class="page-hero__paw paw paw--3">🐾</div>
+			</div>
+			<div class="container">
+				<span class="eyebrow eyebrow--center"
+					>12 只常驻喵 · Choose Your Buddy</span
+				>
+				<h1 class="page-hero__title page-hero__title--sm">
+					挑一位小主子，<br />约个时段来陪坐
+				</h1>
+				<p class="page-hero__lede">
+					点击左侧任一只猫咪，右侧会出现它的详细介绍和预约时段。
+				</p>
+			</div>
+		</section>
+
+		<!-- 主区：左侧列表 + 右侧详情 -->
+		<section class="section section--tight cats-detail">
+			<div class="container cats-detail__inner">
+				<!-- 左侧：12 只猫的列表 -->
+				<aside class="cats-list" id="catsList" aria-label="常驻喵列表">
+					<!-- 由 JS 渲染 -->
+				</aside>
+
+				<!-- 右侧：选中猫的详情 + 预约 -->
+				<div class="cats-product" id="catsProduct">
+					<!-- 由 JS 渲染 -->
+				</div>
+			</div>
+		</section>
+
+		<!-- 预约成功提示框 -->
+		<div
+			class="modal modal--success"
+			id="successModal"
+			aria-hidden="true"
+			role="dialog"
+			aria-modal="true"
+		>
+			<div class="modal__backdrop" data-close></div>
+			<div class="modal__panel modal__panel--success" role="document">
+				<button class="modal__close" data-close aria-label="关闭">×</button>
+				<div class="success">
+					<div class="success__icon">✓</div>
+					<h3>预约成功</h3>
+					<p>
+						已成功预约 <strong id="successCatName">—</strong>，<br />请到「<a
+							href="profile.html"
+							>个人中心</a
+						>」查看详情。
+					</p>
+					<div class="success__meta" id="successMeta"></div>
+					<div class="success__actions">
+						<a href="profile.html" class="btn btn--primary">查看我的预约</a>
+						<button class="btn btn--ghost" data-close>继续逛逛</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Footer -->
+		<footer class="footer">
+			<div class="container footer__inner">
+				<div class="footer__brand">
+					<div class="brand">
+						<svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+							<path
+								d="M8 14 L12 6 L17 14 Z M23 14 L28 6 L32 14 Z"
+								fill="currentColor"
+							/>
+							<ellipse cx="20" cy="24" rx="13" ry="11" fill="currentColor" />
+							<circle cx="15" cy="23" r="1.4" fill="#FAF6EE" />
+							<circle cx="25" cy="23" r="1.4" fill="#FAF6EE" />
+							<path
+								d="M18 27 Q20 29 22 27"
+								stroke="#FAF6EE"
+								stroke-width="1.2"
+								fill="none"
+								stroke-linecap="round"
+							/>
+						</svg>
+						<div class="brand__text">
+							<span class="brand__name">猫屿咖啡</span>
+							<span class="brand__sub">Meow Isle Café</span>
+						</div>
+					</div>
+					<p>
+						一家以猫为名的咖啡馆，以咖啡为家的猫。© 2026 Meow Isle. All cats
+						reserved.
+					</p>
+				</div>
+
+				<div class="footer__cols">
+					<div class="footer__col">
+						<h4>逛逛</h4>
+						<a href="coffee.html">豆单</a>
+						<a href="cats.html">喵档案</a>
+						<a href="index.html#board">留言板</a>
+					</div>
+					<div class="footer__col">
+						<h4>关注</h4>
+						<a href="#">小红书 @猫屿咖啡</a>
+						<a href="#">微博 @MeowIsle</a>
+						<a href="#">Instagram @meow.isle</a>
+					</div>
+					<div class="footer__col">
+						<h4>订阅</h4>
+						<p>每月一封，关于咖啡、关于猫的简讯。</p>
+						<form
+							class="footer__form"
+							onsubmit="
+								event.preventDefault();
+								this.querySelector('button').textContent = '已订阅 ✓';
+								this.querySelector('input').value = '';
+							"
+						>
+							<input type="email" placeholder="你的邮箱" required />
+							<button type="submit">订阅</button>
+						</form>
+					</div>
+				</div>
+			</div>
+			<div class="footer__bottom container">
+				<span>Designed with purrs in Shanghai.</span>
+				<span>本站为示例项目 · 图片来自 Unsplash 与自制插画</span>
+			</div>
+		</footer>
+
+		<script src="data.js"></script>
+		<script src="render.js"></script>
+		<script>
+			/* ----- 公共工具：登录校验 + 美化确认弹窗 ----- */
+			function isLoggedIn() {
+				try { return !!localStorage.getItem("meow_user_name"); } catch (_) { return false; }
+			}
+			function currentUser() {
+				try { return localStorage.getItem("meow_user_name") || ""; } catch (_) { return ""; }
+			}
+			/* 美化版 confirm：替代 window.confirm，Promise<boolean> */
+			function prettyConfirm(opts) {
+				return new Promise(function (resolve) {
+					var root = document.getElementById("meowConfirm");
+					if (!root) { resolve(window.confirm((opts && opts.message) || "")); return; }
+					var titleEl = document.getElementById("meowConfirmTitle");
+					var msgEl = document.getElementById("meowConfirmMsg");
+					var eyebrowEl = document.getElementById("meowConfirmEyebrow");
+					var okBtn = document.getElementById("meowConfirmOk");
+					var okLabel = document.getElementById("meowConfirmOkLabel");
+					var cancelBtn = document.getElementById("meowConfirmCancel");
+					titleEl.textContent = (opts && opts.title) || "确定要这样做吗？";
+					msgEl.textContent = (opts && opts.message) || "操作后无法撤销，请确认。";
+					eyebrowEl.textContent = (opts && opts.eyebrow) || "PLEASE · CONFIRM";
+					okLabel.textContent = (opts && opts.okText) || "确 定";
+					var cancelSpan = cancelBtn.querySelector("span");
+					if (cancelSpan) cancelSpan.textContent = (opts && opts.cancelText) || "取 消";
+					root.classList.remove("is-leaving");
+					root.hidden = false;
+					root.setAttribute("aria-hidden", "false");
+					setTimeout(function () { cancelBtn.focus(); }, 0);
+					var done = false;
+					function close(result) {
+						if (done) return;
+						done = true;
+						document.removeEventListener("keydown", onKey);
+						root.classList.add("is-leaving");
+						setTimeout(function () {
+							root.hidden = true;
+							root.setAttribute("aria-hidden", "true");
+							root.classList.remove("is-leaving");
+							okBtn.removeEventListener("click", onOk);
+							cancelBtn.removeEventListener("click", onCancel);
+							var shade = root.querySelector(".meow-confirm__shade");
+							if (shade) shade.removeEventListener("click", onCancel);
+							resolve(result);
+						}, 220);
+					}
+					function onOk() { close(true); }
+					function onCancel() { close(false); }
+					function onKey(e) {
+						if (e.key === "Escape") { e.preventDefault(); onCancel(); }
+						if (e.key === "Enter")  { e.preventDefault(); onOk(); }
+					}
+					okBtn.addEventListener("click", onOk);
+					cancelBtn.addEventListener("click", onCancel);
+					var shade = root.querySelector(".meow-confirm__shade");
+					if (shade) shade.addEventListener("click", onCancel);
+					document.addEventListener("keydown", onKey);
+				});
+			}
+			/* 登录拦截：未登录 → 弹美化确认；点确定 → 跳登录页（带 returnUrl） */
+			async function ensureLogin(actionHint) {
+				if (isLoggedIn()) return true;
+				var ok = await prettyConfirm({
+					eyebrow: "PLEASE · LOG IN",
+					title: "请先登录后再操作",
+					message: (actionHint ? actionHint + "需要登录后才能使用～\n" : "") + "登录后会自动回到这个页面，继续刚才的操作。",
+					okText: "立即登录",
+					cancelText: "再逛逛"
+				});
+				if (!ok) return false;
+				var ret = encodeURIComponent(location.pathname.split("/").pop() + location.search + location.hash);
+				window.location.href = "login.html?return=" + ret;
+				return false;
+			}
+
+			/* Cats 页面 · 主从布局 */
+			(function () {
+				const listEl = document.getElementById("catsList");
+				const prodEl = document.getElementById("catsProduct");
+				const succEl = document.getElementById("successModal");
+				const succName = document.getElementById("successCatName");
+				const succMeta = document.getElementById("successMeta");
+
+				/* 性格标签：与后端 personality 字段对应 */
+				const PERSONALITY_LABEL = {
+					cuddly: "粘人精",
+					cool: "高冷派",
+					playful: "小调皮",
+					shy: "慢热型",
+				};
+
+				/* 预约时段选项（按图片启发设计） */
+				const PERIODS = [
+					{ id: "duo", label: "双人位" },
+					{ id: "quiet", label: "安静包间" },
+					{ id: "solo", label: "单人位" },
+					{ id: "win", label: "靠窗位" },
+				];
+
+				/* 时间段（每天可选） */
+				const TIME_SLOTS = [
+					"10:00",
+					"11:30",
+					"14:00",
+					"15:30",
+					"17:00",
+					"19:00",
+					"20:30",
+					"22:00",
+				];
+
+				/* 判断时间段是否已过 */
+				function isTimePast(timeStr) {
+					const now = new Date();
+					const [h, m] = timeStr.split(":").map(Number);
+					return (
+						now.getHours() > h ||
+						(now.getHours() === h && now.getMinutes() >= m)
+					);
+				}
+
+				/* 今天是否所有时段都已过 */
+				function isAllPastToday() {
+					return TIME_SLOTS.every((t) => isTimePast(t));
+				}
+
+				/* 距离明天 0 点的毫秒数 */
+				function msUntilTomorrow() {
+					const now = new Date();
+					const tomorrow = new Date(
+						now.getFullYear(),
+						now.getMonth(),
+						now.getDate() + 1,
+						0,
+						0,
+						5,
+						0,
+					);
+					return tomorrow.getTime() - now.getTime();
+				}
+
+				/* 状态：当前选中的猫 id（默认 1） */
+				let currentId = 1;
+				let periodId = "duo";
+				let timeSlot = (() => {
+					// 默认选"今天最近的未来时间"；如果今天全过，落到明天第一个
+					const now = new Date();
+					const future = TIME_SLOTS.find((t) => !isTimePast(t));
+					return future || TIME_SLOTS[0];
+				})();
+
+				/* 计算"最近可约"提示：今天/明天 + 时刻 */
+				function getNextSlotLabel() {
+					if (isAllPastToday())
+						return `猫猫下班啦，明天 ${TIME_SLOTS[0]} 再来 🐾`;
+					const future = TIME_SLOTS.find((t) => !isTimePast(t));
+					if (future) return `今天 ${future}`;
+					return `明天 ${TIME_SLOTS[0]}`;
+				}
+
+				/* 后端猫咪数据 */
+				let catsData = [];
+
+				/* 默认猫咪数据（后端不可用时回退） */
+				const DEFAULT_CATS = [
+					{
+						id: 1,
+						name: "焦糖",
+						en: "Caramel",
+						breed: "中华田园猫 · 橘",
+						age: "4岁",
+						weight: "5.2kg",
+						personality: "cuddly",
+						personalityLabel: "粘人精",
+						desc: "店里的元老，第一只被收留的猫。喜欢跳上客人腿上打呼噜。",
+						detail:
+							"焦糖是主理人 2021 年在弄堂纸箱里捡到的。那时它才巴掌大，浑身脏兮兮的，但一看到人就拼命蹭过来。如今已是店里最受欢迎的迎宾猫，每天蹲在门口迎接每一位客人，偶尔还会偷喝客人杯里的奶泡。",
+						imageUrl: "images/cat1.jpg",
+					},
+					{
+						id: 2,
+						name: "芝麻",
+						en: "Sesame",
+						breed: "英短 · 蓝白",
+						age: "3岁",
+						weight: "4.8kg",
+						personality: "cool",
+						personalityLabel: "高冷派",
+						desc: "永远在窗台上安静晒太阳，看人来人往，不轻易让人摸。",
+						detail:
+							"芝麻刚来时全身戒备，会在角落躲一整天。现在他学会了「选择性营业」——只有常客摸他才会发出呼噜声，新客请勿强行撸猫。",
+						imageUrl: "images/cat2.jpg",
+					},
+					{
+						id: 3,
+						name: "泡芙",
+						en: "Puff",
+						breed: "美短 · 烟色双色",
+						age: "2岁",
+						weight: "3.6kg",
+						personality: "playful",
+						personalityLabel: "小调皮",
+						desc: "永远在冲刺的白色小马达，凌晨 3 点跑酷是日常。",
+						detail:
+							"泡芙是店里最年轻的住户。喜欢追逐一切会动的东西——逗猫棒、激光笔、你的鞋带。她会在你喝咖啡时突然冲过来，建议不要把杯子放在桌边。",
+						imageUrl: "images/cat3.jpg",
+					},
+					{
+						id: 4,
+						name: "奶盖",
+						en: "Cream",
+						breed: "奶牛猫",
+						age: "2岁",
+						weight: "4.0kg",
+						personality: "cuddly",
+						personalityLabel: "小甜蜜",
+						desc: "一只行走的「抱抱」请求，喜欢被抱起来，呼噜声震动整条街。",
+						detail:
+							"奶盖是店里的人气王。如果你坐着办公超过 10 分钟，她大概率会跳上你的键盘请求互动。请注意照看你的咖啡杯。",
+						imageUrl: "images/cat4.jpg",
+					},
+					{
+						id: 5,
+						name: "摩卡",
+						en: "Mocha",
+						breed: "海豹重点色",
+						age: "3岁",
+						weight: "4.5kg",
+						personality: "shy",
+						personalityLabel: "粘人精",
+						desc: "见生人会躲，但一旦认定你，会偷偷用脑袋蹭你的手。",
+						detail:
+							"摩卡需要 3-5 次到访才会开始信任你。建议在角落安静坐一会儿，等她自己走过来。一旦她认定了你，就是最忠诚的小伙伴。",
+						imageUrl: "images/cat5.jpg",
+					},
+					{
+						id: 6,
+						name: "曲奇",
+						en: "Cookie",
+						breed: "美短 · 银虎斑",
+						age: "2.5岁",
+						weight: "5.5kg",
+						personality: "playful",
+						personalityLabel: "小调皮",
+						desc: "不折不扣的吃货，闻到食物的味道就会立刻出现。",
+						detail:
+							"曲奇有一个神奇的技能——能在三秒内判断出你手里拿的是不是食物。如果是，她会立刻从店里的任何角落飞奔而来，坐得端端正正，用最无辜的眼神看着你。如果不是，她头也不回地走掉，仿佛刚才什么都没发生。",
+						imageUrl: "images/cat6.jpg",
+					},
+					{
+						id: 7,
+						name: "炭炭",
+						en: "Charcoal",
+						breed: "中华田园 · 黑",
+						age: "5岁",
+						weight: "5.8kg",
+						personality: "cool",
+						personalityLabel: "高冷派",
+						desc: "黑到看不见脸的稳重大叔，凌晨 2 点在空店里巡视是他的工作。",
+						detail:
+							"炭炭是店里的「保安」。白天睡觉，夜里巡视。传说他见过店里每一个秘密。",
+						imageUrl: "images/cat7.jpg",
+					},
+					{
+						id: 8,
+						name: "三花",
+						en: "Tricolor",
+						breed: "三花猫",
+						age: "3岁",
+						weight: "4.2kg",
+						personality: "playful",
+						personalityLabel: "小调皮",
+						desc: "会自己开门、开水龙头的小妖精，每天都在试探新事物的极限。",
+						detail:
+							"三花是店里唯一一只掌握了「开门」技能的猫。请不要在袋子里放食物，也请关好厕所门。",
+						imageUrl: "images/cat8.jpg",
+					},
+					{
+						id: 9,
+						name: "豆沙",
+						en: "Bean Paste",
+						breed: "蓝白 · 英短",
+						age: "4岁",
+						weight: "4.6kg",
+						personality: "cuddly",
+						personalityLabel: "粘人精",
+						desc: "呼噜声能震碎咖啡杯的小胖子，饭点准时出现在厨房门口。",
+						detail:
+							"豆沙是店里的「闹钟」。每天 17:30 准时在厨房门口喵喵叫，提醒大家他还没吃晚饭。",
+						imageUrl: "images/cat9.jpg",
+					},
+					{
+						id: 10,
+						name: "布丁",
+						en: "Pudding",
+						breed: "橘白 · 矮脚",
+						age: "2岁",
+						weight: "3.4kg",
+						personality: "playful",
+						personalityLabel: "小调皮",
+						desc: "短腿跑起来像一颗布丁滚过地板，撞到东西是日常。",
+						detail:
+							"布丁的腿只有 5cm，跑起来非常喜感。经常跳不上沙发，会用眼神求助。",
+						imageUrl: "images/cat10.jpg",
+					},
+					{
+						id: 11,
+						name: "月饼",
+						en: "Mooncake",
+						breed: "玳瑁猫",
+						age: "6岁",
+						weight: "4.4kg",
+						personality: "cool",
+						personalityLabel: "高冷派",
+						desc: "店里的资深女皇，只允许被特定的人摸头。",
+						detail:
+							"月饼是店里资历最深的猫之一。性格独立，有自己的专属休息区。请尊重她不要强。",
+						imageUrl: "images/cat11.jpg",
+					},
+					{
+						id: 12,
+						name: "抹茶",
+						en: "Matcha",
+						breed: "虎斑 · 美短",
+						age: "2岁",
+						weight: "4.0kg",
+						personality: "shy",
+						personalityLabel: "慢热型",
+						desc: "一只听到零食袋声音就会从任何角落出现的小绿茶。",
+						detail:
+							"抹茶平时不容易见到，但只要听到「嘎吱」声（零食袋），3 秒内会从任何地方出现。",
+						imageUrl: "images/cat12.jpg",
+					},
+				];
+
+				/* 从后端获取猫咪列表，失败则使用默认数据 */
+				async function fetchCats() {
+					const controller = new AbortController();
+					const timeoutId = setTimeout(() => controller.abort(), 500); // 500ms超时
+
+					try {
+						const res = await fetch("http://localhost:8080/api/cat/list", {
+							method: "GET",
+							headers: { "Content-Type": "application/json" },
+							signal: controller.signal,
+						});
+						clearTimeout(timeoutId);
+
+						if (!res.ok) throw new Error("网络错误");
+						const data = await res.json();
+
+						if (data.code !== 0 && data.code !== 200)
+							throw new Error(data.message || "请求失败");
+
+						if (Array.isArray(data.data)) {
+							catsData = data.data;
+							return true;
+						}
+					} catch (err) {
+						clearTimeout(timeoutId);
+						console.warn("后端不可用，使用默认猫咪数据:", err.message);
+					}
+					// 回退到默认数据
+					catsData = DEFAULT_CATS;
+
+					// 显示服务器不可用提示
+					showServerUnavailableNotice();
+					return false;
+				}
+
+				/* 显示服务器不可用提示 */
+				function showServerUnavailableNotice() {
+					const noticeEl = document.createElement("div");
+					noticeEl.id = "serverNotice";
+					noticeEl.className = "server-notice";
+					noticeEl.innerHTML = `
+          <div class="server-notice__icon">️</div>
+          <div class="server-notice__content">
+            <strong>后端服务器连接失败</strong>
+            <p>当前使用本地模拟数据展示，共 12 只猫咪信息。</p>
+            <p>如需使用真实数据，请启动后端服务后刷新页面。</p>
+          </div>
+          <button class="server-notice__close" onclick="this.parentElement.remove()" aria-label="关闭">×</button>
+        `;
+
+					// 插入到 page-hero 后面
+					const hero = document.querySelector(".page-hero");
+					if (hero) {
+						hero.insertAdjacentElement("afterend", noticeEl);
+					}
+				}
+
+				/* 渲染左侧猫咪列表 */
+				function renderList() {
+					if (catsData.length === 0) {
+						listEl.innerHTML =
+							'<div class="cats-list__empty">暂无猫咪信息</div>';
+						return;
+					}
+
+					listEl.innerHTML = catsData
+						.map(
+							(cat, i) => `
+          <button class="cats-list__item ${Number(cat.id) === Number(currentId) ? "is-active" : ""}" data-id="${cat.id}" type="button">
+            <div class="cats-list__portrait"><img src="${cat.imageUrl || ""}?v=9" alt="${cat.name}" loading="lazy" onerror="this.onerror=null;this.src='images/cat-placeholder.svg';" /></div>
+            <div class="cats-list__meta">
+              <strong>${cat.name}</strong>
+              <span>${cat.en} · ${cat.breed.split("·")[1] ? cat.breed.split("·")[1].trim() : cat.breed}</span>
+              <em class="cats-list__tag">${cat.personalityLabel || PERSONALITY_LABEL[cat.personality] || ""}</em>
+            </div>
+          </button>
+        `,
+						)
+						.join("");
+
+					listEl.querySelectorAll(".cats-list__item").forEach((btn) => {
+						btn.addEventListener("click", () => {
+							currentId = parseInt(btn.dataset.id, 10);
+							renderList();
+							renderProduct();
+							// 移动端：滚动到详情
+							if (window.innerWidth < 960) {
+								prodEl.scrollIntoView({ behavior: "smooth", block: "start" });
+							}
+						});
+					});
+				}
+
+				/* 渲染右侧详情 */
+				function renderProduct() {
+					if (catsData.length === 0) return;
+					// currentId 现在是数字 id；用 find 而非下标访问，避免 id 不连续时错位
+					const cat = catsData.find(c => Number(c.id) === Number(currentId)) || catsData[0];
+					currentId = cat ? Number(cat.id) : 1;
+					// 按猫咪品种的市场价换算（5 元以下）—— 越贵越稀有，撸猫价越高
+					const breed = cat.breed || "";
+					let basePrice;
+					if (
+						breed.includes("美短") ||
+						breed.includes("海豹") ||
+						breed.includes("银") ||
+						breed.includes("金渐层") ||
+						breed.includes("布偶")
+					)
+						basePrice = 4; // 市场价 ¥3000-8000+
+					else if (
+						breed.includes("英短") ||
+						breed.includes("蓝白") ||
+						breed.includes("矮脚")
+					)
+						basePrice = 3; // 市场价 ¥2000-5000
+					else if (
+						breed.includes("玳瑁") ||
+						breed.includes("三花") ||
+						breed.includes("紫白") ||
+						breed.includes("橘白")
+					)
+						basePrice = 2; // 市场价 ¥500-2000
+					else basePrice = 1; // 田园/橘/黑/奶牛（¥100-500 领养价）
+					const tags = ["包确认", "24h 内可约", "可改期", "免费取消"];
+
+					prodEl.innerHTML = `
+          <!-- 左侧：大图 + 猫档案（折叠） + 寄语（折叠） -->
+          <div class="gallery">
+            <div class="gallery__main" id="galleryMain">
+              <img src="${cat.imageUrl || ""}?v=9" alt="${cat.name}" onerror="this.onerror=null;this.src='images/cat-placeholder.svg';" />
+            </div>
+            <div class="cat-card" data-collapse>
+              <button class="cat-card__head" type="button" aria-expanded="false">
+                <span class="cat-card__head-left">
+                  <span class="cat-card__icon">🐾</span>
+                  <span class="cat-card__title">关于${cat.name}的小档案</span>
+                </span>
+                <span class="cat-card__caret" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 4 L6 8 L10 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+              <div class="cat-card__body">
+                <div class="cat-card__inner">
+                  <ul class="cat-card__list">
+                    <li><span>品种</span><strong>${cat.breed}</strong></li>
+                    <li><span>年龄</span><strong>${cat.age}</strong></li>
+                    <li><span>体重</span><strong>${cat.weight}</strong></li>
+                    <li><span>性格</span><strong>${PERSONALITY_LABEL[cat.personality]}</strong></li>
+                  </ul>
+                  <div class="cat-card__tags">
+                    ${tags.map((t) => `<span class="cat-card__tag">${t}</span>`).join("")}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="cat-story is-open" data-collapse>
+              <button class="cat-story__head" type="button" aria-expanded="true">
+                <span class="cat-story__head-left">
+                  <span class="cat-story__paw">🐾</span>
+                  <span class="cat-story__title">店主寄语</span>
+                </span>
+                <span class="cat-story__caret" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 4 L6 8 L10 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+              <div class="cat-story__body">
+                <div class="cat-story__inner">
+                  <p class="cat-story__text">${cat.detail}</p>
+                  <div class="cat-story__meta">— 主理人手记 · 2026 春</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧：详情 + 表单 -->
+          <div class="product">
+            <h1 class="product__name">${cat.name} <em>${cat.en}</em></h1>
+            <div class="product__sub">${cat.breed} · ${cat.age} · ${cat.weight}</div>
+
+            <div class="product__price">
+              <div class="product__price-row">
+                <span class="product__price-label">投喂价</span>
+                <span class="product__price-now">¥ ${basePrice.toFixed(2)}</span>
+              </div>
+              <div class="product__price-meta">累计 ${1000 + currentId * 47} 位客人预约过</div>
+            </div>
+
+            <p class="product__desc">${cat.desc}</p>
+
+            <div class="product__period">
+              <div class="product__row">
+                <span class="product__row-label">预约位置</span>
+              </div>
+              <div class="product__chips" id="periodChips">
+                ${PERIODS.map(
+									(p) => `
+                  <button class="product__chip ${p.id === periodId ? "is-active" : ""}" data-period="${p.id}" type="button">${p.label}</button>
+                `,
+								).join("")}
+              </div>
+            </div>
+
+            <div class="product__time ${isAllPastToday() ? "is-closed" : ""}" id="timeWrap">
+              <div class="product__row">
+                <span class="product__row-label">到店时间</span>
+                <span class="product__row-hint">${isAllPastToday() ? "猫猫下班啦 · 明天再来 🐾" : "最近可约 · " + getNextSlotLabel()}</span>
+              </div>
+              ${isAllPastToday() ? '<div class="product__closed-tip">⏰ 今天的可预约时段已结束，请明天 0 点后再来下单。</div>' : ""}
+              <div class="product__slots" id="timeSlots">
+                ${(() => {
+									const slots = TIME_SLOTS.map((t) => ({
+										time: t,
+										past: isTimePast(t),
+									}));
+									const allPast = slots.every((s) => s.past);
+									return slots
+										.map((s) => {
+											// 全天都过了 → 全部标为 past（灰度不可点）；否则按各自时间判断
+											const isPast = allPast ? true : s.past;
+											return `<button class="product__slot ${s.time === timeSlot && !isPast ? "is-active" : ""} ${isPast ? "is-past" : ""}" data-time="${s.time}" type="button" ${isPast ? "disabled" : ""}>${s.time}</button>`;
+										})
+										.join("");
+								})()}
+              </div>
+            </div>
+
+            <div class="product__actions">
+              <button class="btn btn--primary product__cta ${isAllPastToday() ? "is-disabled" : ""}" id="addToCart" type="button" ${isAllPastToday() ? 'disabled aria-disabled="true"' : ""}>
+                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M19 4H5a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                立即预约
+              </button>
+              <button class="btn btn--ghost product__cta" id="favBtn" type="button" aria-label="收藏">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 19 C-2 11 5 3 12 8 C19 3 26 11 12 19 Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>
+                收藏
+              </button>
+            </div>
+          </div>
+        `;
+
+					// 绑定交互
+					bindProductEvents();
+					// 更新收藏按钮状态
+					if (typeof updateFavBtn === 'function') updateFavBtn();
+				}
+
+				function bindProductEvents() {
+					// 时段 chip
+					const chipWrap = document.getElementById("periodChips");
+					chipWrap.querySelectorAll(".product__chip").forEach((c) => {
+						c.addEventListener("click", () => {
+							chipWrap
+								.querySelectorAll(".product__chip")
+								.forEach((x) => x.classList.remove("is-active"));
+							c.classList.add("is-active");
+							periodId = c.dataset.period;
+						});
+					});
+
+					// 时间段
+					const slotWrap = document.getElementById("timeSlots");
+					slotWrap
+						.querySelectorAll(".product__slot:not(.is-past)")
+						.forEach((s) => {
+							s.addEventListener("click", () => {
+								slotWrap
+									.querySelectorAll(".product__slot")
+									.forEach((x) => x.classList.remove("is-active"));
+								s.classList.add("is-active");
+								timeSlot = s.dataset.time;
+							});
+						});
+
+					// 折叠卡片（猫档案 / 店主寄语）— 手风琴：保证总有一个展开
+					prodEl
+						.querySelectorAll(
+							"[data-collapse] .cat-card__head, [data-collapse] .cat-story__head",
+						)
+						.forEach((btn) => {
+							btn.addEventListener("click", () => {
+								const card = btn.closest("[data-collapse]");
+								const willOpen = !card.classList.contains("is-open");
+								const siblings = Array.from(
+									prodEl.querySelectorAll("[data-collapse]"),
+								);
+								// 先关闭所有
+								siblings.forEach((c) => {
+									c.classList.remove("is-open");
+									const head = c.querySelector(
+										".cat-card__head, .cat-story__head",
+									);
+									if (head) head.setAttribute("aria-expanded", "false");
+								});
+								// 点击已展开的 → 关闭它，并自动展开兄弟；否则展开当前
+								if (willOpen) {
+									card.classList.add("is-open");
+									btn.setAttribute("aria-expanded", "true");
+								} else {
+									const other = siblings.find((c) => c !== card);
+									if (other) {
+										other.classList.add("is-open");
+										const otherHead = other.querySelector(
+											".cat-card__head, .cat-story__head",
+										);
+										if (otherHead)
+											otherHead.setAttribute("aria-expanded", "true");
+									}
+								}
+							});
+						});
+
+					// 收藏（按登录用户隔离；未登录 → 空）
+					function favsStorageKey() {
+						try { return localStorage.getItem("meow_user_name") ? "meow_favs_" + localStorage.getItem("meow_user_name") : ""; }
+						catch (_) { return ""; }
+					}
+					function getCatFavs() {
+						const key = favsStorageKey();
+						if (!key) return { coffee: [], cat: [] };
+						try {
+							if (!localStorage.getItem(key)) {
+								const legacy = localStorage.getItem("meow_favs");
+								if (legacy) {
+									localStorage.setItem(key, legacy);
+									localStorage.removeItem("meow_favs");
+								}
+							}
+							return JSON.parse(localStorage.getItem(key) || '{"coffee":[],"cat":[]}');
+						} catch (_) { return { coffee: [], cat: [] }; }
+					}
+					function saveCatFavs(f) {
+						const key = favsStorageKey();
+						if (!key) return;
+						try { localStorage.setItem(key, JSON.stringify(f)); } catch (_) {}
+						try {
+							const me = localStorage.getItem("meow_user_name") || "";
+							if (me) {
+								window.dispatchEvent(new StorageEvent("storage", { key: "meow_favs_" + me, newValue: JSON.stringify(f) }));
+								localStorage.setItem("__meow_favs_ping_" + me, String(Date.now()));
+								localStorage.removeItem("__meow_favs_ping_" + me);
+							}
+						} catch (_) {}
+					}
+					function updateFavBtn() {
+						const btn = document.getElementById("favBtn");
+						const favs = getCatFavs();
+						const isFav = favs.cat.includes(currentId);
+						btn.classList.toggle("is-on", isFav);
+						btn.innerHTML = isFav
+							? '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 19 C-2 11 5 3 12 8 C19 3 26 11 12 19 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>取消收藏'
+							: '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 19 C-2 11 5 3 12 8 C19 3 26 11 12 19 Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>收藏';
+					}
+					document.getElementById("favBtn").addEventListener("click", async () => {
+					if (!await ensureLogin("收藏猫咪")) return;
+					const favs = getCatFavs();
+					const idx = favs.cat.indexOf(currentId);
+					if (idx >= 0) {
+						favs.cat.splice(idx, 1);
+					} else {
+						favs.cat.push(currentId);
+					}
+					saveCatFavs(favs);
+					updateFavBtn();
+				});
+
+					// 监听其他页面（个人中心）取消收藏
+					window.addEventListener('storage', (e) => {
+						const me = (() => { try { return localStorage.getItem('meow_user_name') || ''; } catch (_) { return ''; } })();
+						// 兼容旧版 meow_favs 同步 + 新的 meow_favs_<username> 同步
+						if (e.key === 'meow_favs' || (me && e.key === 'meow_favs_' + me)) updateFavBtn();
+					});
+
+					// 预约 → 加入购物车 + 成功弹窗
+					document.getElementById("addToCart").addEventListener("click", async () => {
+					// 未登录 → 美化确认弹窗 + 跳登录
+					if (!await ensureLogin("预约猫咪")) return;
+					// 今天所有时段都已过 → 不允许下单
+					if (isAllPastToday()) {
+						showToast("🌙", "猫猫们都去睡觉啦～请明天 0 点后再来预约哦。");
+						return;
+					}
+						// 猫门槛：购物车必须有至少一杯咖啡（kind === 'coffee'）
+						let cart = [];
+						try {
+							cart = JSON.parse(localStorage.getItem("meow_cart") || "[]");
+						} catch (_) {}
+						const hasCoffee =
+							Array.isArray(cart) && cart.some((x) => x && x.kind === "coffee");
+						if (!hasCoffee) {
+						const ok = await prettyConfirm({
+							eyebrow: "TIP · COFFEE FIRST",
+							title: "想撸猫得先点一杯本店咖啡哦～",
+							message: "我们是一只只咖啡搭子养成的小猫咪～\n点一杯喜欢的咖啡，再来撸猫吧！",
+							okText: "去点一杯",
+							cancelText: "再想想"
+						});
+						if (ok) window.location.href = "coffee.html";
+						return;
+					}
+						const cat = catsData.find(c => Number(c.id) === Number(currentId)) || catsData[0];
+						const period = PERIODS.find((p) => p.id === periodId);
+						const today = new Date();
+						const y = today.getFullYear();
+						const m = String(today.getMonth() + 1).padStart(2, "0");
+						const d = String(today.getDate()).padStart(2, "0");
+
+						// 将猫咪预约加入购物车
+						const catKey = `cat-${currentId}-${y}${m}${d}-${timeSlot}-${periodId}`;
+						const existCat = cart.find(x => x.key === catKey);
+						if (!existCat) {
+							cart.push({
+								key: catKey,
+								kind: 'cat',
+								productId: currentId,
+								name: cat.name + ' · ' + (cat.en || ''),
+								sub: `${period.label} · ${y}/${m}/${d} ${timeSlot}`,
+								price: 1,
+								qty: 1,
+								imageUrl: cat.imageUrl || ''
+							});
+							localStorage.setItem("meow_cart", JSON.stringify(cart));
+							// 显示 toast 提示
+							const toast = document.createElement('div');
+							toast.style.cssText = 'position:fixed;top:100px;left:50%;transform:translateX(-50%);background:rgba(45,35,25,.92);color:#fff;padding:10px 24px;border-radius:8px;font-size:14px;z-index:9999;animation:fadeInOut 2s ease forwards;';
+							toast.textContent = `✓ 已预约 ${cat.name}，可在个人中心购物车查看`;
+							document.body.appendChild(toast);
+							setTimeout(() => toast.remove(), 2200);
+						} else {
+							// 已存在，提示用户
+							const toast = document.createElement('div');
+							toast.style.cssText = 'position:fixed;top:100px;left:50%;transform:translateX(-50%);background:rgba(45,35,25,.92);color:#fff;padding:10px 24px;border-radius:8px;font-size:14px;z-index:9999;animation:fadeInOut 2s ease forwards;';
+							toast.textContent = `⚠ ${cat.name} 该时段已预约过`;
+							document.body.appendChild(toast);
+							setTimeout(() => toast.remove(), 2200);
+						}
+
+						succName.textContent = cat.name;
+						succMeta.innerHTML = `
+            <div><span>时段</span><strong>${period.label}</strong></div>
+            <div><span>到店</span><strong>${y}/${m}/${d} ${timeSlot}</strong></div>
+          `;
+						succEl.classList.add("is-open");
+						succEl.setAttribute("aria-hidden", "false");
+						document.body.style.overflow = "hidden";
+					});
+				}
+
+				// 关闭成功弹窗
+				succEl.querySelectorAll("[data-close]").forEach((el) => {
+					el.addEventListener("click", () => {
+						succEl.classList.remove("is-open");
+						succEl.setAttribute("aria-hidden", "true");
+						document.body.style.overflow = "";
+					});
+				});
+				document.addEventListener("keydown", (e) => {
+					if (e.key === "Escape" && succEl.classList.contains("is-open")) {
+						succEl.classList.remove("is-open");
+						succEl.setAttribute("aria-hidden", "true");
+						document.body.style.overflow = "";
+					}
+				});
+
+				// 初始：从后端获取数据后渲染
+				(async function init() {
+					await fetchCats();
+					// 无论后端是否可用，都渲染数据（后端失败时使用 DEFAULT_CATS）
+					renderList();
+					renderProduct();
+					// 跨天自动刷新：到明天 0 点整重新加载页面，让"今天已闭店"自动失效
+					setTimeout(() => {
+						// 二次校验：到 0 点后再判断一次，避免 0 点之前误触发
+						const now = new Date();
+						if (now.getHours() === 0) {
+							location.reload();
+						} else {
+							// 还没到 0 点（极少情况，例如跨过 setTimeout 漂移），重设一个
+							init();
+						}
+					}, msUntilTomorrow());
+				})();
+			})();
+
+			/* 导航 */
+			const nav = $("#nav");
+			window.addEventListener(
+				"scroll",
+				() => {
+					nav.classList.toggle("is-scrolled", window.scrollY > 30);
+				},
+				{ passive: true },
+			);
+
+			const burger = $("#navBurger");
+			const mobileMenu = $("#mobileMenu");
+			burger.addEventListener("click", () => {
+				const open = mobileMenu.classList.toggle("is-open");
+				burger.classList.toggle("is-open", open);
+				burger.setAttribute("aria-expanded", open);
+				mobileMenu.setAttribute("aria-hidden", !open);
+			});
+			$$(".mobile-menu a").forEach((a) =>
+				a.addEventListener("click", () => {
+					mobileMenu.classList.remove("is-open");
+					burger.classList.remove("is-open");
+				}),
+			);
+
+			const navDropdowns = $$(".nav__links [data-dropdown]");
+			navDropdowns.forEach((item) => {
+				const btn = $(".nav__link--btn", item);
+				if (!btn) return;
+				btn.addEventListener("click", (e) => {
+					e.preventDefault();
+					const isOpen = item.classList.toggle("is-open");
+					btn.setAttribute("aria-expanded", isOpen);
+					navDropdowns.forEach((other) => {
+						if (other !== item) {
+							other.classList.remove("is-open");
+							const ob = $(".nav__link--btn", other);
+							if (ob) ob.setAttribute("aria-expanded", "false");
+						}
+					});
+				});
+			});
+			document.addEventListener("click", (e) => {
+				if (!e.target.closest(".nav__item")) {
+					navDropdowns.forEach((item) => {
+						item.classList.remove("is-open");
+						const b = $(".nav__link--btn", item);
+						if (b) b.setAttribute("aria-expanded", "false");
+					});
+				}
+			});
+			$$(".mobile-menu [data-dropdown]").forEach((group) => {
+				const btn = $(".m-link--btn", group);
+				if (!btn) return;
+				btn.addEventListener("click", () => {
+					const isOpen = group.classList.toggle("is-open");
+					btn.setAttribute("aria-expanded", isOpen);
+				});
+			});
+		</script>
+
+	<!-- 美化版确认弹窗（替代原生 confirm）· 与 index.html 共用同一套设计语言 -->
+	<div class="meow-confirm" id="meowConfirm" hidden aria-hidden="true" role="alertdialog" aria-modal="true" aria-labelledby="meowConfirmTitle" aria-describedby="meowConfirmMsg">
+		<div class="meow-confirm__shade"></div>
+		<div class="meow-confirm__card" role="document">
+			<div class="meow-confirm__halo" aria-hidden="true"></div>
+			<div class="meow-confirm__icon" aria-hidden="true">
+				<svg viewBox="0 0 64 64" width="46" height="46">
+					<defs>
+						<radialGradient id="confirmGlowCats" cx="50%" cy="40%" r="60%">
+							<stop offset="0%"  stop-color="#FFE3CF"/>
+							<stop offset="60%" stop-color="#F3C8A8"/>
+							<stop offset="100%" stop-color="#E8B089"/>
+						</radialGradient>
+					</defs>
+					<circle cx="32" cy="32" r="26" fill="url(#confirmGlowCats)"/>
+					<g class="meow-confirm__icon-mark meow-confirm__icon-mark--question">
+						<path d="M26 27 a6 6 0 0 1 12 0 c0 4 -6 4 -6 8" stroke="#7A4A2A" stroke-width="3" stroke-linecap="round" fill="none"/>
+						<circle cx="32" cy="43" r="2.2" fill="#7A4A2A"/>
+					</g>
+				</svg>
+			</div>
+			<div class="meow-confirm__eyebrow" id="meowConfirmEyebrow">PLEASE · LOG IN</div>
+			<h3 class="meow-confirm__title" id="meowConfirmTitle">请先登录后再操作</h3>
+			<p class="meow-confirm__msg" id="meowConfirmMsg">登录后即可继续当前操作～</p>
+			<div class="meow-confirm__actions">
+				<button type="button" class="meow-confirm__btn meow-confirm__btn--cancel" id="meowConfirmCancel">
+					<span>再逛逛</span>
+				</button>
+				<button type="button" class="meow-confirm__btn meow-confirm__btn--ok" id="meowConfirmOk">
+					<span id="meowConfirmOkLabel">立即登录</span>
+					<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+						<path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+					</svg>
+				</button>
+			</div>
+			<div class="meow-confirm__foot">— 新用户也可以直接注册一个账号 —</div>
+		</div>
+	</div>
+	</body>
+</html>

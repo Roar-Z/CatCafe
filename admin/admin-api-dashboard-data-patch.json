@@ -1,0 +1,145 @@
+{
+  "_说明": "★ 数据概览 /api/admin/dashboard/stats 的 data 完整结构补丁 ★",
+  "_用途": "1) 替换主文档中错误的 DashboardStats schema；2) 给该接口补上完整 data 字段示例，方便后端照着写、前端照着读。",
+  "_合并位置": {
+    "schemas_to_replace": [
+      {
+        "find": "DashboardStats",
+        "replace_with": "见本文件 components.schemas.DashboardStats"
+      },
+      {
+        "find": "DashboardKpi",
+        "replace_with": "见本文件 components.schemas.DashboardKpi"
+      },
+      {
+        "find": "DashboardOrderItem",
+        "replace_with": "见本文件 components.schemas.DashboardOrderItem"
+      },
+      {
+        "find": "DashboardCatItem",
+        "replace_with": "见本文件 components.schemas.DashboardCatItem"
+      }
+    ],
+    "path_response_to_update": {
+      "path": "/api/admin/dashboard/stats",
+      "method": "get",
+      "replace_responses_200_with": "见本文件 paths./api/admin/dashboard/stats.get.responses.200"
+    }
+  },
+
+  "components": {
+    "schemas": {
+      "DashboardKpi": {
+        "type": "object",
+        "description": "首页 4 个 KPI 卡片",
+        "required": [
+          "todayOrders", "todayOrdersTrend",
+          "todayRevenue", "todayRevenueTrend",
+          "residentCats", "residentCatsNote",
+          "adoptions", "adoptionsTrend"
+        ],
+        "properties": {
+          "todayOrders":      { "type": "integer", "example": 128,    "description": "今日订单数" },
+          "todayOrdersTrend": { "type": "string",  "example": "+12%",  "description": "环比文案" },
+          "todayRevenue":     { "type": "number",  "example": 4680,    "description": "今日营收（元）" },
+          "todayRevenueTrend":{ "type": "string",  "example": "+8.5%", "description": "环比文案" },
+          "residentCats":     { "type": "integer", "example": 12,      "description": "常驻猫咪数" },
+          "residentCatsNote": { "type": "string",  "example": "全部健康", "description": "常驻猫咪的备注" },
+          "adoptions":        { "type": "integer", "example": 23,      "description": "成功领养数" },
+          "adoptionsTrend":   { "type": "string",  "example": "本月 +2", "description": "领养趋势文案" }
+        }
+      },
+      "DashboardOrderItem": {
+        "type": "object",
+        "description": "最近订单行（精简字段）",
+        "properties": {
+          "id":          { "type": "string",  "example": "20260623001" },
+          "product":     { "type": "string",  "example": "猫咪咖啡拿铁" },
+          "amount":      { "type": "number",  "example": 32.0 },
+          "statusClass": {
+            "type": "string",
+            "enum": ["making", "progress", "done", "cancelled"],
+            "example": "making"
+          },
+          "statusText": {
+            "type": "string",
+            "enum": ["待制作", "制作中", "进行中", "已完成", "已取消"],
+            "example": "待制作"
+          }
+        }
+      },
+      "DashboardCatItem": {
+        "type": "object",
+        "description": "猫咪状态行（精简字段）",
+        "properties": {
+          "id":     { "type": "integer", "example": 1 },
+          "name":   { "type": "string",  "example": "焦糖" },
+          "breed":  { "type": "string",  "example": "中华田园猫·暖" },
+          "health": { "type": "string",  "example": "健康" },
+          "palette": {
+            "type": "object",
+            "description": "前端用于渲染头像底色",
+            "properties": {
+              "fur": { "type": "string", "example": "#E6B07C" }
+            }
+          }
+        }
+      },
+      "DashboardStats": {
+        "type": "object",
+        "description": "数据概览页完整 data 结构",
+        "required": ["kpi", "recentOrders", "catStatus"],
+        "properties": {
+          "kpi":          { "$ref": "#/components/schemas/DashboardKpi" },
+          "recentOrders": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/DashboardOrderItem" }
+          },
+          "catStatus": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/DashboardCatItem" }
+          }
+        }
+      }
+    }
+  },
+
+  "_请求参数": {
+    "_说明": "date 是数字（天数），不是日期字符串",
+    "date":       { "type": "integer", "default": 1,  "enum": [1, 7, 14, 30], "description": "KPI 统计窗口的天数" },
+    "recentDays": { "type": "integer", "default": 14, "enum": [1, 7, 14, 30], "description": "最近订单的天数" },
+    "catLimit":   { "type": "integer", "default": 6,  "description": "猫咪状态卡片数量" }
+  },
+
+  "_data_字段_实际返回示例_直接给后端用": {
+    "code": 0,
+    "msg": "ok",
+    "data": {
+      "kpi": {
+        "todayOrders": 128,
+        "todayOrdersTrend": "+12%",
+        "todayRevenue": 4680,
+        "todayRevenueTrend": "+8.5%",
+        "residentCats": 12,
+        "residentCatsNote": "全部健康",
+        "adoptions": 23,
+        "adoptionsTrend": "本月 +2"
+      },
+      "recentOrders": [
+        { "id": "20260623001", "product": "猫咪咖啡拿铁", "amount": 32.0,  "statusClass": "making",   "statusText": "待制作" },
+        { "id": "20260623002", "product": "耶加雪菲·手冲", "amount": 84.0,  "statusClass": "progress", "statusText": "进行中" },
+        { "id": "20260623003", "product": "猫爪棉花可可",  "amount": 28.0,  "statusClass": "done",     "statusText": "已完成" },
+        { "id": "20260623004", "product": "焦糖海盐拿铁",  "amount": 36.0,  "statusClass": "making",   "statusText": "待制作" },
+        { "id": "20260623005", "product": "德馨·巴拿马",    "amount": 156.0, "statusClass": "progress", "statusText": "进行中" }
+      ],
+      "catStatus": [
+        { "id": 1, "name": "焦糖", "breed": "中华田园猫·暖", "health": "健康", "palette": { "fur": "#E6B07C" } },
+        { "id": 2, "name": "拿铁", "breed": "英短·蓝猫",     "health": "健康", "palette": { "fur": "#8A9BAE" } },
+        { "id": 3, "name": "雪球", "breed": "中华田园猫·白", "health": "健康", "palette": { "fur": "#F2F2F2" } },
+        { "id": 4, "name": "伯爵", "breed": "暹罗·重点色",   "health": "健康", "palette": { "fur": "#5A4633" } },
+        { "id": 5, "name": "奶盖", "breed": "布偶·双色",     "health": "健康", "palette": { "fur": "#D9C2A6" } },
+        { "id": 6, "name": "曲奇", "breed": "美短·起司",     "health": "健康", "palette": { "fur": "#B58A56" } }
+      ]
+    }
+  }
+}

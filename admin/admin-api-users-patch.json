@@ -1,0 +1,148 @@
+{
+  "_说明": "把本文件中的 components.schemas.User 加进主文档 components.schemas；tags 数组末尾追加 10-用户管理；paths 对象合并 _新接口。每个 # 标注的键都是目标位置。",
+  "components": {
+    "schemas": {
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "username": { "type": "string", "example": "小明" },
+          "phone": { "type": "string", "example": "13800000000" },
+          "email": { "type": "string", "example": "xiaoming@qq.com" },
+          "avatar": { "type": "string", "example": "https://cdn.meowisle.com/user/1.jpg" },
+          "status": {
+            "type": "string",
+            "enum": ["active", "banned"],
+            "description": "active=正常，banned=已封禁"
+          },
+          "registerAt": { "type": "string", "format": "date-time" },
+          "lastLoginAt": { "type": "string", "format": "date-time" },
+          "orderCount": { "type": "integer", "example": 12, "description": "累计订单数" },
+          "totalSpent": { "type": "number", "example": 568.5, "description": "累计消费金额" }
+        }
+      }
+    }
+  },
+  "tags_to_append": [
+    { "name": "10-用户管理", "description": "前台用户的增删改查、封禁/解封" }
+  ],
+  "paths_to_merge": {
+    "/api/admin/users": {
+      "get": {
+        "tags": ["10-用户管理"],
+        "summary": "用户列表（分页）",
+        "parameters": [
+          { "name": "status",  "in": "query", "schema": { "type": "string", "enum": ["active", "banned"] } },
+          { "name": "keyword", "in": "query", "schema": { "type": "string" }, "description": "用户名/手机号/邮箱模糊搜索" },
+          { "name": "page",     "in": "query", "schema": { "type": "integer", "default": 1 } },
+          { "name": "pageSize", "in": "query", "schema": { "type": "integer", "default": 10 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "list": [ { "$ref": "#/components/schemas/User" } ],
+                    "total": 268
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["10-用户管理"],
+        "summary": "新增用户",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["username"],
+                "properties": {
+                  "username": { "type": "string" },
+                  "phone":    { "type": "string" },
+                  "email":    { "type": "string" },
+                  "password": { "type": "string", "minLength": 6, "description": "不传则后端生成默认密码" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+    "/api/admin/users/{id}": {
+      "get": {
+        "tags": ["10-用户管理"],
+        "summary": "用户详情",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "example": { "code": 0, "data": { "$ref": "#/components/schemas/User" } }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["10-用户管理"],
+        "summary": "更新用户",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": { "type": "string" },
+                  "phone":    { "type": "string" },
+                  "email":    { "type": "string" },
+                  "avatar":   { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      },
+      "delete": {
+        "tags": ["10-用户管理"],
+        "summary": "删除用户",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+    "/api/admin/users/{id}/status": {
+      "patch": {
+        "tags": ["10-用户管理"],
+        "summary": "切换用户状态（封禁 / 解封）",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["status"],
+                "properties": {
+                  "status": { "type": "string", "enum": ["active", "banned"] }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      }
+    }
+  }
+}

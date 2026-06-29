@@ -1,0 +1,972 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "猫岛咖啡 - 管理员后台 API",
+    "description": "本接口文档覆盖后台所有模块：认证、数据概览、猫咪、订单、菜单、留言、轮播图、个人中心。\n\n## 通用约定\n- 基础地址：`http://localhost:8080`\n- 所有接口（除登录外）需在 Header 中携带 `Authorization: Bearer <token>`\n- 业务码：成功 `code=0`；失败 `code≠0`，`msg` 为错误描述\n- 时间格式：`yyyy-MM-dd'T'HH:mm:ss`\n- 分页参数：`page`（从 1 开始）、`pageSize`（默认 10）\n\n## 统一响应结构\n```json\n{\n  \"code\": 0,\n  \"msg\": \"ok\",\n  \"data\": { ... }\n}\n```\n",
+    "version": "1.0.0",
+    "contact": {
+      "name": "CatCafe Backend"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "本地开发"
+    }
+  ],
+  "tags": [
+    { "name": "01-认证", "description": "管理员登录、登出" },
+    { "name": "02-数据概览", "description": "首页统计与最近订单" },
+    { "name": "03-猫咪管理", "description": "猫咪档案的增删改查" },
+    { "name": "04-订单管理", "description": "订单列表与状态推进" },
+    { "name": "05-菜单管理", "description": "商品上下架与维护" },
+    { "name": "06-留言管理", "description": "顾客留言审核与删除" },
+    { "name": "07-轮播图管理", "description": "首页轮播图配置" },
+    { "name": "08-文件上传", "description": "图片上传（OSS 直传）" },
+    { "name": "09-个人中心", "description": "管理员资料与密码" },
+    { "name": "10-用户管理", "description": "前台用户的增删改查、封禁/解封" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "登录返回的 JWT"
+      }
+    },
+    "schemas": {
+      "R": {
+        "type": "object",
+        "properties": {
+          "code": { "type": "integer", "example": 0 },
+          "msg": { "type": "string", "example": "ok" },
+          "data": { "type": "object" }
+        }
+      },
+      "PageQuery": {
+        "type": "object",
+        "properties": {
+          "page": { "type": "integer", "default": 1, "minimum": 1 },
+          "pageSize": { "type": "integer", "default": 10, "maximum": 100 }
+        }
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "username": { "type": "string", "example": "小明" },
+          "phone": { "type": "string", "example": "13800000000" },
+          "email": { "type": "string", "example": "xiaoming@qq.com" },
+          "avatar": { "type": "string", "example": "https://cdn.meowisle.com/user/1.jpg" },
+          "status": {
+            "type": "string",
+            "enum": ["active", "banned"],
+            "description": "active=正常，banned=已封禁"
+          },
+          "registerAt": { "type": "string", "format": "date-time" },
+          "lastLoginAt": { "type": "string", "format": "date-time" },
+          "orderCount": { "type": "integer", "example": 12, "description": "累计订单数" },
+          "totalSpent": { "type": "number", "example": 568.5, "description": "累计消费金额" }
+        }
+      },
+      "Admin": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "username": { "type": "string", "example": "admin" },
+          "realName": { "type": "string", "example": "阿屿" },
+          "role": { "type": "string", "enum": ["超级管理员", "管理员"], "example": "超级管理员" },
+          "avatar": { "type": "string", "example": "https://cdn.meowisle.com/admin/1.jpg" },
+          "email": { "type": "string", "example": "admin@meowisle.com" },
+          "phone": { "type": "string", "example": "13800000000" },
+          "status": { "type": "integer", "enum": [0, 1], "description": "1=启用 0=停用" },
+          "lastLoginAt": { "type": "string", "format": "date-time" },
+          "lastLoginIp": { "type": "string", "example": "127.0.0.1" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Cat": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string", "example": "焦糖" },
+          "en": { "type": "string", "example": "Caramel" },
+          "breed": { "type": "string", "example": "中华田园猫" },
+          "age": { "type": "string", "example": "1岁" },
+          "weight": { "type": "string", "example": "3.2kg" },
+          "tags": { "type": "array", "items": { "type": "string" }, "example": ["粘人", "活泼"] },
+          "gender": { "type": "string", "enum": ["公", "母"] },
+          "status": { "type": "string", "enum": ["健康", "待领养", "已领养", "生病"], "example": "健康" },
+          "avatar": { "type": "string" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Order": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "example": "20260601001" },
+          "product": { "type": "string", "example": "猫咪咖啡拿铁" },
+          "qty": { "type": "integer", "example": 1 },
+          "amount": { "type": "number", "example": 32.0 },
+          "status": {
+            "type": "string",
+            "enum": ["待制作", "制作中", "配送中", "已完成", "已取消"],
+            "example": "待制作"
+          },
+          "userId": { "type": "integer" },
+          "userName": { "type": "string" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Menu": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string", "example": "拿铁" },
+          "en": { "type": "string", "example": "Latte" },
+          "category": {
+            "type": "string",
+            "enum": ["coffee", "sweet", "meal", "drink"],
+            "example": "coffee"
+          },
+          "price": { "type": "number", "example": 28.0 },
+          "sales": { "type": "integer", "example": 126 },
+          "likes": { "type": "integer", "example": 58 },
+          "cover": { "type": "string" },
+          "enabled": { "type": "boolean", "example": true }
+        }
+      },
+      "Board": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "userId": { "type": "integer" },
+          "userName": { "type": "string", "example": "小明" },
+          "avatar": { "type": "string" },
+          "content": { "type": "string", "example": "咖啡很好喝！" },
+          "images": { "type": "array", "items": { "type": "string" } },
+          "likes": { "type": "integer" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Banner": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "title": { "type": "string", "example": "春日限时·樱花拿铁" },
+          "subtitle": { "type": "string", "example": "LIMITED · 3.20 - 4.30" },
+          "image": { "type": "string", "description": "OSS 完整 URL" },
+          "sort": { "type": "integer", "example": 1, "description": "业务排序号，越小越靠前" },
+          "enabled": { "type": "boolean", "example": true },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "DashboardKpi": {
+        "type": "object",
+        "description": "首页 4 个 KPI 卡片",
+        "required": [
+          "todayOrders", "todayOrdersTrend",
+          "todayRevenue", "todayRevenueTrend",
+          "residentCats", "residentCatsNote",
+          "adoptions", "adoptionsTrend"
+        ],
+        "properties": {
+          "todayOrders":      { "type": "integer", "example": 128,    "description": "今日订单数" },
+          "todayOrdersTrend": { "type": "string",  "example": "+12%",  "description": "环比文案（前端的三角箭头 + 文案）" },
+          "todayRevenue":     { "type": "number",  "example": 4680,    "description": "今日营收（元）" },
+          "todayRevenueTrend":{ "type": "string",  "example": "+8.5%", "description": "环比文案" },
+          "residentCats":     { "type": "integer", "example": 12,      "description": "常驻猫咪数" },
+          "residentCatsNote": { "type": "string",  "example": "全部健康", "description": "常驻猫咪的备注（圆点+文字样式）" },
+          "adoptions":        { "type": "integer", "example": 23,      "description": "成功领养数" },
+          "adoptionsTrend":   { "type": "string",  "example": "本月 +2", "description": "领养趋势文案" }
+        }
+      },
+      "DashboardOrderItem": {
+        "type": "object",
+        "description": "最近订单行（取自 Order，精简字段）",
+        "properties": {
+          "id":          { "type": "string",  "example": "20260623001" },
+          "product":     { "type": "string",  "example": "猫咪咖啡拿铁" },
+          "amount":      { "type": "number",  "example": 32.0 },
+          "statusClass": {
+            "type": "string",
+            "enum": ["making", "progress", "done", "cancelled"],
+            "example": "making",
+            "description": "前端 status-tag 的修饰 class（对应 CSS .status-tag--xxx）"
+          },
+          "statusText": {
+            "type": "string",
+            "enum": ["待制作", "制作中", "进行中", "已完成", "已取消"],
+            "example": "待制作"
+          }
+        }
+      },
+      "DashboardCatItem": {
+        "type": "object",
+        "description": "猫咪状态行（取自 Cat，精简字段）",
+        "properties": {
+          "id":     { "type": "integer", "example": 1 },
+          "name":   { "type": "string",  "example": "焦糖" },
+          "breed":  { "type": "string",  "example": "中华田园猫·暖" },
+          "health": { "type": "string",  "example": "健康", "description": "猫咪健康状态文字" },
+          "palette": {
+            "type": "object",
+            "description": "前端用于渲染头像底色，fur 是毛色十六进制色值",
+            "properties": {
+              "fur": { "type": "string", "example": "#E6B07C" }
+            }
+          }
+        }
+      },
+      "DashboardStats": {
+        "type": "object",
+        "description": "数据概览页完整 data 结构",
+        "required": ["kpi", "recentOrders", "catStatus"],
+        "properties": {
+          "kpi":          { "$ref": "#/components/schemas/DashboardKpi" },
+          "recentOrders": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/DashboardOrderItem" }
+          },
+          "catStatus": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/DashboardCatItem" }
+          }
+        },
+        "example": {
+          "kpi": {
+            "todayOrders": 128,
+            "todayOrdersTrend": "+12%",
+            "todayRevenue": 4680,
+            "todayRevenueTrend": "+8.5%",
+            "residentCats": 12,
+            "residentCatsNote": "全部健康",
+            "adoptions": 23,
+            "adoptionsTrend": "本月 +2"
+          },
+          "recentOrders": [
+            { "id": "20260623001", "product": "猫咪咖啡拿铁", "amount": 32.0,  "statusClass": "making",   "statusText": "待制作" },
+            { "id": "20260623002", "product": "耶加雪菲·手冲", "amount": 84.0,  "statusClass": "progress", "statusText": "进行中" },
+            { "id": "20260623003", "product": "猫爪棉花可可",  "amount": 28.0,  "statusClass": "done",     "statusText": "已完成" },
+            { "id": "20260623004", "product": "焦糖海盐拿铁",  "amount": 36.0,  "statusClass": "making",   "statusText": "待制作" },
+            { "id": "20260623005", "product": "德馨·巴拿马",    "amount": 156.0, "statusClass": "progress", "statusText": "进行中" }
+          ],
+          "catStatus": [
+            { "id": 1, "name": "焦糖", "breed": "中华田园猫·暖", "health": "健康", "palette": { "fur": "#E6B07C" } },
+            { "id": 2, "name": "拿铁", "breed": "英短·蓝猫",     "health": "健康", "palette": { "fur": "#8A9BAE" } },
+            { "id": 3, "name": "雪球", "breed": "中华田园猫·白", "health": "健康", "palette": { "fur": "#F2F2F2" } },
+            { "id": 4, "name": "伯爵", "breed": "暹罗·重点色",   "health": "健康", "palette": { "fur": "#5A4633" } },
+            { "id": 5, "name": "奶盖", "breed": "布偶·双色",     "health": "健康", "palette": { "fur": "#D9C2A6" } },
+            { "id": 6, "name": "曲奇", "breed": "美短·起司",     "health": "健康", "palette": { "fur": "#B58A56" } }
+          ]
+        }
+      }
+    }
+  },
+  "security": [{ "Bearer": [] }],
+  "paths": {
+    "/api/admin/auth/login": {
+      "post": {
+        "tags": ["01-认证"],
+        "summary": "管理员登录",
+        "description": "用户名密码登录，返回 JWT 与管理员基本信息",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["username", "password"],
+                "properties": {
+                  "username": { "type": "string", "example": "admin" },
+                  "password": { "type": "string", "example": "123456" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "登录成功",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/R" },
+                "example": {
+                  "code": 0,
+                  "msg": "ok",
+                  "data": {
+                    "token": "eyJhbGciOiJIUzI1NiJ9...",
+                    "admin": { "$ref": "#/components/schemas/Admin" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/auth/logout": {
+      "post": {
+        "tags": ["01-认证"],
+        "summary": "退出登录",
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+
+    "/api/admin/dashboard/stats": {
+      "get": {
+        "tags": ["02-数据概览"],
+        "summary": "获取数据概览统计",
+        "description": "用于首页数据卡片 + 最近订单 + 猫咪状态。`date` 是 KPI 统计窗口的天数（不是具体日期，例：1=仅今天、14=最近14天），不传时默认 1；`recentDays` 控制最近订单的时间范围，KPI 卡片也按此窗口算",
+        "parameters": [
+          { "name": "date", "in": "query", "schema": { "type": "integer", "default": 1, "enum": [1, 7, 14, 30] }, "description": "KPI 统计窗口的天数（数字）" },
+          { "name": "recentDays", "in": "query", "schema": { "type": "integer", "default": 14, "enum": [1, 7, 14, 30] }, "description": "最近订单的天数" },
+          { "name": "catLimit", "in": "query", "schema": { "type": "integer", "default": 6 }, "description": "猫咪状态展示数量" }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/R" },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "$ref": "#/components/schemas/DashboardStats" }
+                      }
+                    }
+                  ]
+                },
+                "example": {
+                  "code": 0,
+                  "msg": "ok",
+                  "data": {
+                    "kpi": {
+                      "todayOrders": 128,
+                      "todayOrdersTrend": "+12%",
+                      "todayRevenue": 4680,
+                      "todayRevenueTrend": "+8.5%",
+                      "residentCats": 12,
+                      "residentCatsNote": "全部健康",
+                      "adoptions": 23,
+                      "adoptionsTrend": "本月 +2"
+                    },
+                    "recentOrders": [
+                      { "id": "20260623001", "product": "猫咪咖啡拿铁", "amount": 32.0,  "statusClass": "making",   "statusText": "待制作" },
+                      { "id": "20260623002", "product": "耶加雪菲·手冲", "amount": 84.0,  "statusClass": "progress", "statusText": "进行中" },
+                      { "id": "20260623003", "product": "猫爪棉花可可",  "amount": 28.0,  "statusClass": "done",     "statusText": "已完成" },
+                      { "id": "20260623004", "product": "焦糖海盐拿铁",  "amount": 36.0,  "statusClass": "making",   "statusText": "待制作" },
+                      { "id": "20260623005", "product": "德馨·巴拿马",    "amount": 156.0, "statusClass": "progress", "statusText": "进行中" }
+                    ],
+                    "catStatus": [
+                      { "id": 1, "name": "焦糖", "breed": "中华田园猫·暖", "health": "健康", "palette": { "fur": "#E6B07C" } },
+                      { "id": 2, "name": "拿铁", "breed": "英短·蓝猫",     "health": "健康", "palette": { "fur": "#8A9BAE" } },
+                      { "id": 3, "name": "雪球", "breed": "中华田园猫·白", "health": "健康", "palette": { "fur": "#F2F2F2" } },
+                      { "id": 4, "name": "伯爵", "breed": "暹罗·重点色",   "health": "健康", "palette": { "fur": "#5A4633" } },
+                      { "id": 5, "name": "奶盖", "breed": "布偶·双色",     "health": "健康", "palette": { "fur": "#D9C2A6" } },
+                      { "id": 6, "name": "曲奇", "breed": "美短·起司",     "health": "健康", "palette": { "fur": "#B58A56" } }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/api/admin/cats": {
+      "get": {
+        "tags": ["03-猫咪管理"],
+        "summary": "猫咪列表",
+        "parameters": [
+          { "name": "keyword", "in": "query", "schema": { "type": "string" }, "description": "按名称/品种模糊搜索" },
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["健康", "待领养", "已领养", "生病"] } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "default": 1 } },
+          { "name": "pageSize", "in": "query", "schema": { "type": "integer", "default": 10 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/R" },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "list": [ { "$ref": "#/components/schemas/Cat" } ],
+                    "total": 28
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["03-猫咪管理"],
+        "summary": "新增猫咪",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Cat" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+    "/api/admin/cats/{id}": {
+      "get": {
+        "tags": ["03-猫咪管理"],
+        "summary": "猫咪详情",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "成功" } }
+      },
+      "put": {
+        "tags": ["03-猫咪管理"],
+        "summary": "更新猫咪",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Cat" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      },
+      "delete": {
+        "tags": ["03-猫咪管理"],
+        "summary": "删除猫咪",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+    "/api/admin/cats/{id}/status": {
+      "patch": {
+        "tags": ["03-猫咪管理"],
+        "summary": "切换猫咪状态（健康/待领养/已领养/生病）",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": { "status": { "type": "string", "enum": ["健康", "待领养", "已领养", "生病"] } }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+
+    "/api/admin/orders": {
+      "get": {
+        "tags": ["04-订单管理"],
+        "summary": "订单列表",
+        "parameters": [
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["待制作", "制作中", "配送中", "已完成", "已取消"] } },
+          { "name": "keyword", "in": "query", "schema": { "type": "string" }, "description": "订单号模糊搜索" },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "default": 1 } },
+          { "name": "pageSize", "in": "query", "schema": { "type": "integer", "default": 10 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "list": [ { "$ref": "#/components/schemas/Order" } ],
+                    "total": 128
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/orders/{id}": {
+      "get": {
+        "tags": ["04-订单管理"],
+        "summary": "订单详情",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+    "/api/admin/orders/{id}/status": {
+      "patch": {
+        "tags": ["04-订单管理"],
+        "summary": "推进订单状态（待制作→制作中→配送中→已完成；或取消）",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": { "status": { "type": "string", "enum": ["待制作", "制作中", "配送中", "已完成", "已取消"] } }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+
+    "/api/admin/menu": {
+      "get": {
+        "tags": ["05-菜单管理"],
+        "summary": "菜单列表",
+        "parameters": [
+          { "name": "category", "in": "query", "schema": { "type": "string", "enum": ["coffee", "sweet", "meal", "drink"] } },
+          { "name": "keyword", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "example": {
+              "code": 0,
+              "data": {
+                "list": [ { "$ref": "#/components/schemas/Menu" } ],
+                "total": 36
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["05-菜单管理"],
+        "summary": "新增菜单项",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/Menu" } }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+    "/api/admin/menu/{id}": {
+      "put": {
+        "tags": ["05-菜单管理"],
+        "summary": "更新菜单项",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/Menu" } }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      },
+      "delete": {
+        "tags": ["05-菜单管理"],
+        "summary": "下架菜单项",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+
+    "/api/admin/boards": {
+      "get": {
+        "tags": ["06-留言管理"],
+        "summary": "留言列表",
+        "parameters": [
+          { "name": "keyword", "in": "query", "schema": { "type": "string" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "default": 1 } },
+          { "name": "pageSize", "in": "query", "schema": { "type": "integer", "default": 10 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "example": {
+              "code": 0,
+              "data": {
+                "list": [ { "$ref": "#/components/schemas/Board" } ],
+                "total": 89
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/boards/{id}": {
+      "get": {
+        "tags": ["06-留言管理"],
+        "summary": "留言详情",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "成功" } }
+      },
+      "delete": {
+        "tags": ["06-留言管理"],
+        "summary": "删除留言",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+
+    "/api/admin/banners": {
+      "get": {
+        "tags": ["07-轮播图管理"],
+        "summary": "轮播图列表",
+        "parameters": [
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["all", "enabled", "disabled"] } },
+          { "name": "keyword", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "example": {
+              "code": 0,
+              "data": {
+                "list": [ { "$ref": "#/components/schemas/Banner" } ],
+                "total": 4
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["07-轮播图管理"],
+        "summary": "新增轮播图",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["title", "image", "sort"],
+                "properties": {
+                  "title": { "type": "string" },
+                  "subtitle": { "type": "string" },
+                  "image": { "type": "string", "description": "OSS URL（先调 /banner/upload 拿到）" },
+                  "sort": { "type": "integer" },
+                  "enabled": { "type": "boolean", "default": true }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+    "/api/admin/banners/{id}": {
+      "put": {
+        "tags": ["07-轮播图管理"],
+        "summary": "更新轮播图",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": { "type": "string" },
+                  "subtitle": { "type": "string" },
+                  "image": { "type": "string" },
+                  "sort": { "type": "integer" },
+                  "enabled": { "type": "boolean" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      },
+      "delete": {
+        "tags": ["07-轮播图管理"],
+        "summary": "删除轮播图",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+    "/api/admin/banners/{id}/status": {
+      "patch": {
+        "tags": ["07-轮播图管理"],
+        "summary": "切换轮播图启用/禁用",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": { "enabled": { "type": "boolean" } }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+
+    "/api/admin/banner/upload": {
+      "post": {
+        "tags": ["08-文件上传"],
+        "summary": "上传轮播图图片",
+        "description": "后端接收 multipart 后转存到 OSS `banners/sort-{sort}/` 目录，返回完整 URL。前端把这个 URL 填到 banner.image 字段，再调 POST/PUT /api/admin/banners",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["file", "sort"],
+                "properties": {
+                  "file": { "type": "string", "format": "binary", "description": "图片二进制" },
+                  "sort": { "type": "integer", "description": "业务排序号" },
+                  "bannerId": { "type": "integer", "description": "编辑时传，新增时为空" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "url": "https://bucket.oss-cn-hangzhou.aliyuncs.com/banners/sort-3/20260623_abc123.jpg"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/profile/avatar": {
+      "post": {
+        "tags": ["08-文件上传"],
+        "summary": "上传管理员头像",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": { "type": "string", "format": "binary" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": 0,
+                  "data": { "url": "https://cdn.meowisle.com/admin/avatar/1_20260623.jpg" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/api/admin/profile": {
+      "get": {
+        "tags": ["09-个人中心"],
+        "summary": "获取当前管理员信息",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": 0,
+                  "data": { "$ref": "#/components/schemas/Admin" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["09-个人中心"],
+        "summary": "更新个人资料",
+        "description": "multipart 表单，可只带需要改的字段；带 avatar 文件时一并替换头像",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "realName": { "type": "string" },
+                  "email": { "type": "string" },
+                  "phone": { "type": "string" },
+                  "avatar": { "type": "string", "format": "binary", "description": "可选，头像文件" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+    "/api/admin/password": {
+      "put": {
+        "tags": ["09-个人中心"],
+        "summary": "修改密码",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["oldPassword", "newPassword"],
+                "properties": {
+                  "oldPassword": { "type": "string" },
+                  "newPassword": { "type": "string", "minLength": 6 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "成功，前端提示用户重新登录" },
+          "400": { "description": "原密码错误" }
+        }
+      }
+    },
+
+    "/api/admin/users": {
+      "get": {
+        "tags": ["10-用户管理"],
+        "summary": "用户列表（分页）",
+        "parameters": [
+          { "name": "status",  "in": "query", "schema": { "type": "string", "enum": ["active", "banned"] } },
+          { "name": "keyword", "in": "query", "schema": { "type": "string" }, "description": "用户名/手机号/邮箱模糊搜索" },
+          { "name": "page",     "in": "query", "schema": { "type": "integer", "default": 1 } },
+          { "name": "pageSize", "in": "query", "schema": { "type": "integer", "default": 10 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "list": [ { "$ref": "#/components/schemas/User" } ],
+                    "total": 268
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["10-用户管理"],
+        "summary": "新增用户",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["username"],
+                "properties": {
+                  "username": { "type": "string" },
+                  "phone":    { "type": "string" },
+                  "email":    { "type": "string" },
+                  "password": { "type": "string", "minLength": 6, "description": "不传则后端生成默认密码" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+    "/api/admin/users/{id}": {
+      "get": {
+        "tags": ["10-用户管理"],
+        "summary": "用户详情",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "example": { "code": 0, "data": { "$ref": "#/components/schemas/User" } }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["10-用户管理"],
+        "summary": "更新用户",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": { "type": "string" },
+                  "phone":    { "type": "string" },
+                  "email":    { "type": "string" },
+                  "avatar":   { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      },
+      "delete": {
+        "tags": ["10-用户管理"],
+        "summary": "删除用户",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "成功" } }
+      }
+    },
+    "/api/admin/users/{id}/status": {
+      "patch": {
+        "tags": ["10-用户管理"],
+        "summary": "切换用户状态（封禁 / 解封）",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["status"],
+                "properties": {
+                  "status": { "type": "string", "enum": ["active", "banned"] }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      }
+    }
+  }
+}

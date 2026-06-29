@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人中心 · 猫屿咖啡</title>
+  <meta name="description" content="猫屿咖啡会员中心：查看我的订单、收藏的咖啡和喵、座位预约、账号设置。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="brand" aria-label="猫屿咖啡首页">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M8 14 L12 6 L17 14 Z M23 14 L28 6 L32 14 Z" fill="currentColor"/>
+          <ellipse cx="20" cy="24" rx="13" ry="11" fill="currentColor"/>
+          <circle cx="15" cy="23" r="1.4" fill="#FAF6EE"/>
+          <circle cx="25" cy="23" r="1.4" fill="#FAF6EE"/>
+          <path d="M18 27 Q20 29 22 27" stroke="#FAF6EE" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="brand__text">
+          <span class="brand__name">猫屿咖啡</span>
+          <span class="brand__sub">Meow Isle · Est. 2021</span>
+        </div>
+      </a>
+
+      <nav class="nav__links" aria-label="主导航">
+        <a href="index.html" class="nav__link">
+          <span class="nav__link-cn">首页</span>
+          <span class="nav__link-en">HOME</span>
+        </a>
+        <a href="index.html#coffee" class="nav__link">
+          <span class="nav__link-cn">咖啡</span>
+          <span class="nav__link-en">COFFEE</span>
+        </a>
+        <a href="index.html#cats" class="nav__link">
+          <span class="nav__link-cn">常驻喵</span>
+          <span class="nav__link-en">CATS</span>
+        </a>
+        <a href="profile.html" class="nav__link is-active" id="navProfile">
+          <span class="nav__link-cn">个人中心</span>
+          <span class="nav__link-en">ME</span>
+        </a>
+        <a href="index.html#board" class="nav__link">
+          <span class="nav__link-cn">留言板</span>
+          <span class="nav__link-en">WALL</span>
+        </a>
+      </nav>
+
+      <a href="login.html" class="btn btn--primary nav__cta">
+        <svg class="nav__cta-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.7" fill="none"/>
+          <path d="M4 21 C4 16 8 14 12 14 C16 14 20 16 20 21" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+        </svg>
+        登录
+      </a>
+
+      <button class="nav__burger" id="navBurger" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 移动菜单 -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="index.html" class="m-link">
+      <span class="m-link-cn">首页</span>
+      <span class="m-link-en">HOME</span>
+    </a>
+    <a href="coffee.html" class="m-link">
+      <span class="m-link-cn">咖啡</span>
+      <span class="m-link-en">COFFEE</span>
+    </a>
+    <a href="cats.html" class="m-link">
+      <span class="m-link-cn">常驻喵</span>
+      <span class="m-link-en">CATS</span>
+    </a>
+    <a href="profile.html" class="m-link">
+      <span class="m-link-cn">个人中心</span>
+      <span class="m-link-en">ME</span>
+    </a>
+    <a href="index.html#board" class="m-link">
+      <span class="m-link-cn">留言板</span>
+      <span class="m-link-en">WALL</span>
+    </a>
+
+    <a href="login.html" class="btn btn--primary m-cta">登录 / 注册</a>
+  </div>
+
+  <!-- 页面 Hero -->
+  <section class="page-hero page-hero--profile">
+    <div class="container profile-hero">
+      <div class="profile-hero__avatar" data-profile-avatar></div>
+      <div class="profile-hero__info">
+        <span class="eyebrow">个人中心 · Meow Isle Member</span>
+        <h1 class="page-hero__title page-hero__title--sm">你好，<em data-profile-name></em></h1>
+        <p class="profile-hero__meta" id="profileMeta">已加入 287 天 · 累计 <em id="metaVisitCount">0</em> 次到访 · 金牌会员</p>
+        <div class="profile-hero__stats">
+          <div><strong id="statVisitCount">0</strong><span>到访次数</span></div>
+          <div><strong id="statFavCat">0</strong><span>收藏猫咪</span></div>
+          <div><strong>¥ 1,860</strong><span>累计消费</span></div>
+          <div><strong>4.9</strong><span>我的评分</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab + 内容 -->
+  <section class="section profile">
+    <div class="container">
+      <div class="profile__tabs" role="tablist" aria-label="个人中心">
+        <button class="profile__tab is-active" role="tab" data-tab="orders">
+          <svg viewBox="0 0 24 24" width="18" height="18"><rect x="5" y="4" width="14" height="16" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M8 8 H16 M8 12 H16 M8 16 H13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".7"/></svg>
+          我的订单
+        </button>
+        <button class="profile__tab" role="tab" data-tab="cart">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 4 H5 L7 16 H19 L21 7 H7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>
+          购物车
+          <span class="profile__badge" id="cartBadge">0</span>
+        </button>
+        <button class="profile__tab" role="tab" data-tab="favorites">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 19 C-2 11 5 3 12 8 C19 3 26 11 12 19 Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>
+          我的收藏
+        </button>
+        <button class="profile__tab" role="tab" data-tab="seats">
+          <svg viewBox="0 0 24 24" width="18" height="18"><rect x="4" y="6" width="16" height="14" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M4 10 H20 M8 4 V8 M16 4 V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          座位预约
+        </button>
+        <button class="profile__tab" role="tab" data-tab="settings">
+          <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M19.4 15 a1.7 1.7 0 0 0 .3 1.8 l.1.1 a2 2 0 1 1-2.8 2.8 l-.1-.1 a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5 V21 a2 2 0 1 1-4 0 v-.1 a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3 l-.1.1 a2 2 0 1 1-2.8-2.8 l.1-.1 a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1 H3 a2 2 0 1 1 0-4 h.1 a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8 l-.1-.1 a2 2 0 1 1 2.8-2.8 l.1.1 a1.7 1.7 0 0 0 1.8.3 h.1 a1.7 1.7 0 0 0 1-1.5 V3 a2 2 0 1 1 4 0 v.1 a1.7 1.7 0 0 0 1 1.5 a1.7 1.7 0 0 0 1.8-.3 l.1-.1 a2 2 0 1 1 2.8 2.8 l-.1.1 a1.7 1.7 0 0 0-.3 1.8 v.1 a1.7 1.7 0 0 0 1.5 1 H21 a2 2 0 1 1 0 4 h-.1 a1.7 1.7 0 0 0-1.5 1 Z" stroke="currentColor" stroke-width="1.2" fill="none" opacity=".6"/></svg>
+          账号设置
+        </button>
+        <button type="button" class="profile__tabs-handle" id="profileTabsHandle" aria-label="拖动查看更多标签" title="左右拖动"></button>
+      </div>
+
+      <div class="profile__panels">
+        <!-- 我的订单 -->
+        <div class="profile__panel is-active" data-panel="orders">
+          <div class="profile__panel-head">
+            <h3>我的订单</h3>
+            <div class="profile__filters" id="orderFilters">
+              <button class="pill is-active" data-order-filter="all">全部</button>
+              <button class="pill" data-order-filter="processing">进行中</button>
+              <button class="pill" data-order-filter="completed">已完成</button>
+              <button class="pill" data-order-filter="refunded">已退款</button>
+            </div>
+          </div>
+
+          <div class="orders" id="ordersList"></div>
+        </div>
+
+        <!-- 购物车 -->
+        <div class="profile__panel" data-panel="cart">
+          <div class="profile__panel-head">
+            <h3>购物车</h3>
+            <div class="profile__filters">
+              <button class="pill is-active" data-cart-filter="all">全部 <span class="pill__count" id="cartCountAll">0</span></button>
+              <button class="pill" data-cart-filter="cat">猫咪预约 <span class="pill__count" id="cartCountCat">0</span></button>
+              <button class="pill" data-cart-filter="coffee">咖啡豆单 <span class="pill__count" id="cartCountCoffee">0</span></button>
+            </div>
+          </div>
+
+          <div class="cart">
+            <!-- 左：商品列表 -->
+            <div class="cart__list" id="cartList">
+              <!-- 由 JS 渲染 -->
+            </div>
+
+            <!-- 右：结算栏 -->
+            <aside class="cart__summary" id="cartSummary">
+              <!-- 由 JS 渲染 -->
+            </aside>
+          </div>
+        </div>
+
+        <!-- 我的收藏 -->
+        <div class="profile__panel" data-panel="favorites">
+          <div class="profile__panel-head">
+            <h3>我的收藏</h3>
+            <div class="profile__filters" id="favFilters">
+              <button class="pill is-active" data-fav-filter="all">全部 <span class="pill__count" id="favCountAll">0</span></button>
+              <button class="pill" data-fav-filter="coffee">咖啡 <span class="pill__count" id="favCountCoffee">0</span></button>
+              <button class="pill" data-fav-filter="cat">猫咪 <span class="pill__count" id="favCountCat">0</span></button>
+            </div>
+          </div>
+
+          <div id="favContent"></div>
+        </div>
+
+        <!-- 座位预约 -->
+        <div class="profile__panel" data-panel="seats">
+          <div class="profile__panel-head">
+            <h3>座位预约</h3>
+          </div>
+
+          <div class="seats" id="seatsList">
+            <div class="cart__empty">
+              <div class="cart__empty-icon">📍</div>
+              <h4>暂无座位预约</h4>
+              <p>去 <a href="cats.html">常驻喵</a> 预约猫咪时会自动为您安排座位。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 账号设置 -->
+        <div class="profile__panel" data-panel="settings">
+          <div class="profile__panel-head">
+            <h3>账号设置</h3>
+          </div>
+
+          <form class="settings" data-profile-form>
+            <div class="settings__row">
+              <div class="settings__avatar" data-profile-avatar></div>
+              <div>
+                <strong data-profile-name></strong>
+                <p>头像自动以「<span data-profile-avatar-text></span>」字呈现 ·
+                  <a href="#" id="changeAvatarBtn" class="settings__change-avatar">更换头像</a>
+                  <input type="file" id="avatarFileInput" accept="image/*" hidden />
+                </p>
+              </div>
+            </div>
+
+            <div class="settings__grid">
+              <label class="field">
+                <span>用户名</span>
+                <input type="text" value="" data-profile-username-input readonly title="用户名不可修改" />
+              </label>
+              <label class="field">
+                <span>昵称</span>
+                <input type="text" value="" data-profile-nick-input maxlength="20" />
+              </label>
+              <label class="field">
+                <span>手机号</span>
+                <input type="tel" value="138 0013 8000" data-profile-phone-input maxlength="20" />
+              </label>
+              <label class="field">
+                <span>邮箱</span>
+                <input type="email" value="ayu@meowisle.com" data-profile-email-input maxlength="60" />
+              </label>
+              <label class="field field--full">
+                <span>个性签名</span>
+                <textarea rows="2" data-profile-bio-input maxlength="60">焦糖的专属人类。</textarea>
+              </label>
+            </div>
+
+            <div class="settings__block">
+              <h4>通知偏好</h4>
+              <div class="settings__toggle">
+                <label><input type="checkbox" data-profile-notif="newCoffee" checked /> 新咖啡上架邮件</label>
+                <label><input type="checkbox" data-profile-notif="seat" checked /> 座位预约提醒</label>
+                <label><input type="checkbox" data-profile-notif="weekly" /> 猫屿周报（每周五）</label>
+              </div>
+            </div>
+
+            <div class="settings__block">
+              <h4>头像图床</h4>
+              <p class="settings__hint">默认走 sm.ms 免费匿名上传（同一 IP 5 张/5 分钟）。如需更高额度，可在 <a href="https://api.imgbb.com/" target="_blank" rel="noopener">imgbb.com</a> 注册并粘贴 API Key，启用 imgbb 图床。</p>
+              <div class="settings__toggle">
+                <label class="field field--full">
+                  <span>imgbb API Key（留空则用 sm.ms）</span>
+                  <input type="text" data-profile-imgbb-key maxlength="64" placeholder="例如：1a2b3c4d5e6f..." autocomplete="off" />
+                </label>
+              </div>
+              <div class="settings__security" style="margin-top:14px;">
+                <button type="button" class="btn btn--ghost" data-profile-reset-avatar>重置为默认头像</button>
+              </div>
+            </div>
+
+            <div class="settings__block">
+              <h4>安全</h4>
+              <div class="settings__security">
+                <a href="#" class="btn btn--ghost">修改密码</a>
+                <a href="#" class="btn btn--ghost">绑定微信</a>
+                <a href="#" class="btn btn--ghost">登录设备管理</a>
+              </div>
+            </div>
+
+            <div class="settings__actions">
+              <button type="submit" class="btn btn--primary" data-profile-save>保存修改</button>
+              <button type="button" class="btn btn--ghost" data-profile-logout>退出登录</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="brand">
+          <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M8 14 L12 6 L17 14 Z M23 14 L28 6 L32 14 Z" fill="currentColor"/>
+            <ellipse cx="20" cy="24" rx="13" ry="11" fill="currentColor"/>
+            <circle cx="15" cy="23" r="1.4" fill="#FAF6EE"/>
+            <circle cx="25" cy="23" r="1.4" fill="#FAF6EE"/>
+            <path d="M18 27 Q20 29 22 27" stroke="#FAF6EE" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="brand__text">
+            <span class="brand__name">猫屿咖啡</span>
+            <span class="brand__sub">Meow Isle Café</span>
+          </div>
+        </div>
+        <p>一家以猫为名的咖啡馆，以咖啡为家的猫。© 2026 Meow Isle. All cats reserved.</p>
+      </div>
+
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4>逛逛</h4>
+          <a href="coffee.html">豆单</a>
+          <a href="cats.html">喵档案</a>
+          <a href="index.html#board">留言板</a>
+        </div>
+        <div class="footer__col">
+          <h4>关注</h4>
+          <a href="#">小红书 @猫屿咖啡</a>
+          <a href="#">微博 @MeowIsle</a>
+          <a href="#">Instagram @meow.isle</a>
+        </div>
+        <div class="footer__col">
+          <h4>订阅</h4>
+          <p>每月一封，关于咖啡、关于猫的简讯。</p>
+          <form class="footer__form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='已订阅 ✓'; this.querySelector('input').value='';">
+            <input type="email" placeholder="你的邮箱" required />
+            <button type="submit">订阅</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom container">
+      <span>Designed with purrs in Shanghai.</span>
+      <span>本站为示例项目 · 图片来自 Unsplash 与自制插画</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="render.js"></script>
+  <script>
+    /* Profile 页面 */
+    (function () {
+      // Tab 切换
+      $$('.profile__tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          $$('.profile__tab').forEach(t => t.classList.remove('is-active'));
+          $$('.profile__panel').forEach(p => p.classList.remove('is-active'));
+          tab.classList.add('is-active');
+          const target = $('[data-panel="' + tab.dataset.tab + '"]');
+          if (target) target.classList.add('is-active');
+        });
+      });
+
+      /* ----- Tabs 横向滚动 + 自定义拖动把手 -----
+       * 浏览器原生滚动条在窄屏 / 字号放大时会从右侧挤出来一块"看起来像 bug"的条，
+       * 已经被 CSS 隐藏了。改用：1) 右侧奶咖渐隐遮罩暗示"还能拖"；
+       * 2) 末端一个奶咖色圆点+虚线圆环的小把手，按住可横向拖动标签栏。
+       */
+      (function initTabsDrag() {
+        const wrap = document.querySelector('.profile__tabs');
+        const handle = document.getElementById('profileTabsHandle');
+        if (!wrap || !handle) return;
+
+        // 溢出判断：内容超出 → 显示把手 + 渐隐；否则隐藏
+        function syncHandle() {
+          const overflow = wrap.scrollWidth - wrap.clientWidth - wrap.scrollLeft > 4;
+          handle.hidden = !overflow && wrap.scrollLeft <= 2;
+          // 滚到最右时把手也隐藏（避免视觉"被遮住"的错觉）
+          const atEnd = wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 4;
+          handle.hidden = handle.hidden || (atEnd && wrap.scrollLeft > 4);
+        }
+        syncHandle();
+        wrap.addEventListener('scroll', syncHandle, { passive: true });
+        window.addEventListener('resize', syncHandle);
+
+        // 鼠标按住把手 → 拖动滚动（横向）
+        let isDown = false, startX = 0, startScroll = 0;
+        function onDown(e) {
+          isDown = true;
+          startX = (e.touches ? e.touches[0].clientX : e.clientX);
+          startScroll = wrap.scrollLeft;
+          handle.classList.add('is-dragging');
+          e.preventDefault();
+        }
+        function onMove(e) {
+          if (!isDown) return;
+          const x = (e.touches ? e.touches[0].clientX : e.clientX);
+          const dx = x - startX;
+          wrap.scrollLeft = startScroll - dx;
+        }
+        function onUp() {
+          if (!isDown) return;
+          isDown = false;
+          handle.classList.remove('is-dragging');
+        }
+        handle.addEventListener('mousedown', onDown);
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onUp);
+        handle.addEventListener('touchstart', onDown, { passive: false });
+        document.addEventListener('touchmove', onMove, { passive: true });
+        document.addEventListener('touchend', onUp);
+
+        // 在整个 tabs 区域上也可以用滚轮横向（按住 Shift 也可走原生横向）
+        wrap.addEventListener('wheel', (e) => {
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            wrap.scrollLeft += e.deltaY;
+          }
+        }, { passive: true });
+      })();
+
+      // 页面加载时根据 URL hash 自动切到收藏 tab（#favCoffee / #favCat）
+      if (location.hash === '#favCoffee' || location.hash === '#favCat') {
+        $$('.profile__tab').forEach(t => t.classList.toggle('is-active', t.dataset.tab === 'favorites'));
+        $$('.profile__panel').forEach(p => p.classList.toggle('is-active', p.dataset.panel === 'favorites'));
+        const favPanel = $('[data-panel="favorites"]');
+        if (favPanel) favPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // 收藏模块 · 动态渲染（来自 localStorage）
+      (function initFavorites() {
+        const contentEl = document.getElementById('favContent');
+        const filtersEl = document.getElementById('favFilters');
+        if (!contentEl) return;
+
+        let filter = 'all';
+
+        // 收藏按登录用户隔离；未登录 → 空（与 coffee.html / cats.html 一致）
+        function favsStorageKey() {
+          try { return localStorage.getItem('meow_user_name') ? 'meow_favs_' + localStorage.getItem('meow_user_name') : ''; }
+          catch (_) { return ''; }
+        }
+        function getFavs() {
+          const key = favsStorageKey();
+          if (!key) return { coffee: [], cat: [] };
+          try {
+            // 一次性迁移：旧版全局 meow_favs → 当前用户桶
+            if (!localStorage.getItem(key)) {
+              const legacy = localStorage.getItem('meow_favs');
+              if (legacy) {
+                localStorage.setItem(key, legacy);
+                localStorage.removeItem('meow_favs');
+              }
+            }
+            const raw = JSON.parse(localStorage.getItem(key) || '{"coffee":[],"cat":[]}');
+            // 数据迁移：旧的 cat 收藏是数组 index 数字，转成 name 字符串（精准匹配）
+            if (Array.isArray(raw.cat) && raw.cat.some(v => typeof v !== 'string')) {
+              raw.cat = raw.cat.map(id => {
+                if (typeof id === 'string') return id;
+                const idx = +id;
+                const cat = CATS[idx];
+                return cat ? cat.name : String(id);
+              });
+              raw.cat = [...new Set(raw.cat)];
+              try { localStorage.setItem(key, JSON.stringify(raw)); } catch (_) {}
+            }
+            return raw;
+          } catch (_) { return { coffee: [], cat: [] }; }
+        }
+        function saveFavs(f) {
+          const key = favsStorageKey();
+          if (!key) return;
+          try { localStorage.setItem(key, JSON.stringify(f)); } catch (_) {}
+          // 跨页同步
+          try {
+            const me = localStorage.getItem('meow_user_name') || '';
+            if (me) {
+              localStorage.setItem('__meow_favs_ping_' + me, String(Date.now()));
+              localStorage.removeItem('__meow_favs_ping_' + me);
+            }
+          } catch (_) {}
+        }
+
+        function visibleFavs() {
+          const favs = getFavs();
+          if (filter === 'all') return { coffee: favs.coffee, cat: favs.cat };
+          if (filter === 'coffee') return { coffee: favs.coffee, cat: [] };
+          if (filter === 'cat') return { coffee: [], cat: favs.cat };
+          return favs;
+        }
+
+        function renderFavs() {
+          const favs = visibleFavs();
+          const allFavs = getFavs();
+          const total = allFavs.coffee.length + allFavs.cat.length;
+
+          // 更新计数
+          document.getElementById('favCountAll').textContent = total;
+          document.getElementById('favCountCoffee').textContent = allFavs.coffee.length;
+          document.getElementById('favCountCat').textContent = allFavs.cat.length;
+          // 同步更新 profile hero 顶部"收藏猫咪"统计数字
+          const statEl = document.getElementById('statFavCat');
+          if (statEl) statEl.textContent = allFavs.cat.length;
+
+          if (total === 0) {
+            contentEl.innerHTML = `
+              <div class="cart__empty">
+                <div class="cart__empty-icon">❤️</div>
+                <h4>还没有收藏哦</h4>
+                <p>去 <a href="coffee.html">咖啡菜单</a> 或 <a href="cats.html">常驻喵</a> 点击 ❤️ 收藏喜欢的咖啡和猫咪吧～</p>
+              </div>
+            `;
+            return;
+          }
+
+          let html = '';
+
+          // 收藏的猫咪
+          if (favs.cat.length > 0) {
+            html += '<h4 class="profile__sub">收藏的猫咪</h4><div class="cat-grid">';
+            html += favs.cat.map(id => {
+              // 兼容两种 ID：优先按 name 找（旧数据可能是 index）
+              const cat = CATS.find(c => c.name === id) || CATS[+id] || CATS[id];
+              if (!cat) return '';
+              return `
+                <button class="cat-card" data-cat-id="${id}">
+                  <div class="cat-card__portrait"><img src="${cat.imageUrl || ''}" alt="${cat.name}" loading="lazy" onerror="this.onerror=null;this.src='images/cat-placeholder.svg';" /></div>
+                  <h3 class="cat-card__name">${cat.name}</h3>
+                  <div class="cat-card__breed">${cat.en} · ${cat.breed}</div>
+                  <div class="cat-card__tags">
+                    ${cat.pTags.map(t => `<span class="cat-card__tag">${t}</span>`).join('')}
+                  </div>
+                  <p class="cat-card__desc">${cat.desc}</p>
+                  <span class="fav-remove" data-fav-remove-cat="${id}" role="button" aria-label="取消收藏">
+                    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 4 L12 12 M12 4 L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    取消收藏
+                  </span>
+                </button>
+              `;
+            }).join('');
+            html += '</div>';
+          }
+
+          // 收藏的咖啡
+          if (favs.coffee.length > 0) {
+            html += '<h4 class="profile__sub">收藏的咖啡</h4><div class="coffee__grid">';
+            html += favs.coffee.map(id => {
+              const c = COFFEES[id] || {};
+              const imgUrl = c.imageUrl || c.image || '';
+              return `
+                <article class="coffee-card">
+                  <div class="coffee-card__visual">
+                    ${c.tag ? `<span class="coffee-card__tag">${c.tag}</span>` : ''}
+                    ${imgUrl
+                      ? `<img class="coffee-card__img" src="${imgUrl}" alt="${c.name || ''}" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="coffee-card__svg" style="display:none">${coffeeVisual(c.visual || 'latte')}</div>`
+                      : `<div class="coffee-card__svg">${coffeeVisual(c.visual || 'latte')}</div>`
+                    }
+                    <span class="fav-remove" data-fav-remove-coffee="${id}" role="button" aria-label="取消收藏">
+                      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 4 L12 12 M12 4 L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                      取消收藏
+                    </span>
+                  </div>
+                  <div class="coffee-card__row">
+                    <h3 class="coffee-card__name">${c.name || '未知'} <em>${c.nameEn || ''}</em></h3>
+                    <span class="coffee-card__price">¥ ${c.price || 0}</span>
+                  </div>
+                  <p class="coffee-card__desc">${c.desc || ''}</p>
+                </article>
+              `;
+            }).join('');
+            html += '</div>';
+          }
+
+          contentEl.innerHTML = html;
+
+          // 绑定猫咪卡片点击
+          contentEl.querySelectorAll('.cat-card[data-cat-id]').forEach(card => {
+            card.addEventListener('click', (e) => {
+              if (e.target.closest('.fav-remove')) return;
+              const catId = +card.dataset.catId;
+              if (typeof openCatModal === 'function') openCatModal(catId);
+            });
+          });
+
+          // 取消收藏按钮
+          contentEl.querySelectorAll('.fav-remove').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              const catId = btn.dataset.favRemoveCat;
+              const coffeeId = btn.dataset.favRemoveCoffee;
+              const f = getFavs();
+              if (catId !== undefined) {
+                f.cat = f.cat.filter(x => +x !== +catId);
+              }
+              if (coffeeId !== undefined) {
+                f.coffee = f.coffee.filter(x => +x !== +coffeeId);
+              }
+              saveFavs(f);
+              renderFavs();
+            });
+          });
+        }
+
+        // 过滤按钮
+        if (filtersEl) {
+          filtersEl.querySelectorAll('[data-fav-filter]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              filtersEl.querySelectorAll('[data-fav-filter]').forEach(b => b.classList.remove('is-active'));
+              btn.classList.add('is-active');
+              filter = btn.dataset.favFilter;
+              renderFavs();
+            });
+          });
+        }
+
+        // 支持通过 URL hash 直接跳转到对应收藏分类（#favCoffee / #favCat）
+        if (location.hash === '#favCoffee' || location.hash === '#favCat') {
+          const target = location.hash === '#favCoffee' ? 'coffee' : 'cat';
+          if (filtersEl) {
+            filtersEl.querySelectorAll('[data-fav-filter]').forEach(b => {
+              b.classList.toggle('is-active', b.dataset.favFilter === target);
+            });
+          }
+          filter = target;
+          renderFavs();
+        }
+
+        renderFavs();
+
+        // 页面加载时同步 hero 区域的统计数据
+        (function updateHeroStats() {
+          const vc = parseInt(localStorage.getItem('meow_login_count') || '0', 10) || 0;
+          const statVisit = document.getElementById('statVisitCount');
+          const metaVisit = document.getElementById('metaVisitCount');
+          const statFavCat = document.getElementById('statFavCat');
+          if (statVisit) statVisit.textContent = vc;
+          if (metaVisit) metaVisit.textContent = vc;
+          if (statFavCat) {
+            const f = getFavs();
+            statFavCat.textContent = f.cat.length;
+          }
+        })();
+
+        // 兜底轮询：每 800ms 检查一次 localStorage，发现变化立刻重渲染
+        let lastFavsSnapshot = JSON.stringify(getFavs());
+        let lastLoginCount = localStorage.getItem('meow_login_count') || '0';
+
+        // 监听 localStorage 变化，跨页面（cats.html / coffee.html）收藏后自动更新统计
+        window.addEventListener('storage', (e) => {
+          const me = (() => { try { return localStorage.getItem('meow_user_name') || ''; } catch (_) { return ''; } })();
+          // 兼容旧版 meow_favs 同步 + 新的 meow_favs_<username> 同步
+          if (e.key === 'meow_favs' || (me && e.key === 'meow_favs_' + me) || (me && e.key === '__meow_favs_ping_' + me)) {
+            lastFavsSnapshot = JSON.stringify(getFavs());
+            renderFavs();
+          }
+        });
+        // 同一页面内 localStorage 变化也要刷新
+        window.addEventListener('meow_favs_updated', () => renderFavs());
+        // 切回 profile 标签页时重新读取（storage 事件在同 tab 不触发，visibilitychange 补位）
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) renderFavs();
+        });
+        window.addEventListener('pageshow', () => renderFavs());
+
+        setInterval(() => {
+          const cur = JSON.stringify(getFavs());
+          if (cur !== lastFavsSnapshot) {
+            lastFavsSnapshot = cur;
+            renderFavs();
+          }
+          const lc = localStorage.getItem('meow_login_count') || '0';
+          if (lc !== lastLoginCount) {
+            lastLoginCount = lc;
+            const v = parseInt(lc, 10) || 0;
+            const sv = document.getElementById('statVisitCount');
+            const mv = document.getElementById('metaVisitCount');
+            if (sv) sv.textContent = v;
+            if (mv) mv.textContent = v;
+          }
+        }, 800);
+      })();
+
+      // 购物车（纯本地数据：来自 coffee.html 加咖啡 + cats.html 预约猫咪）
+      (function initCart () {
+        const listEl    = document.getElementById('cartList');
+        const sumEl     = document.getElementById('cartSummary');
+        const badgeEl   = document.getElementById('cartBadge');
+        if (!listEl || !sumEl) return;
+
+        // 从 localStorage 读取购物车数据
+        const savedCart = JSON.parse(localStorage.getItem('meow_cart') || '[]');
+        const fromLs = savedCart.map(x => {
+          if (x.kind === 'coffee') {
+            const c = COFFEES[x.productId] || {};
+            return {
+              id: x.key,
+              kind: 'coffee',
+              productId: x.productId,
+              name: x.name,
+              sub: x.sub,
+              price: x.price,
+              qty: x.qty,
+              visual: c.visual || 'latte'
+            };
+          } else if (x.kind === 'cat') {
+            return {
+              id: x.key,
+              kind: 'cat',
+              productId: x.productId,
+              name: x.name,
+              sub: x.sub,
+              price: x.price,
+              qty: x.qty,
+              imageUrl: x.imageUrl || ''
+            };
+          }
+          return x;
+        });
+
+        const state = {
+          filter: 'all',
+          items: fromLs
+        };
+
+        function visibleItems() {
+          if (state.filter === 'all')   return state.items;
+          if (state.filter === 'cat')   return state.items.filter(x => x.kind === 'cat');
+          if (state.filter === 'coffee')return state.items.filter(x => x.kind === 'coffee');
+          return state.items;
+        }
+
+        function thumbOf(item) {
+          if (item.kind === 'cat') {
+            return `<div class="cart__thumb cart__thumb--cat"><img src="${item.imageUrl || ''}" alt="${item.name}" onerror="this.onerror=null;this.src='images/cat-placeholder.svg';" /></div>`;
+          }
+          return `<div class="cart__thumb cart__thumb--${item.visual || 'latte'}">${coffeeVisual(item.visual || 'latte')}</div>`;
+        }
+
+        function renderList() {
+          const items = visibleItems();
+          if (items.length === 0) {
+            listEl.innerHTML = `
+              <div class="cart__empty">
+                <div class="cart__empty-icon">🛒</div>
+                <h4>购物车空空如也</h4>
+                <p>去 <a href="cats.html">常驻喵</a> 选一只小主子，或到 <a href="coffee.html">豆单</a> 选一杯咖啡吧。</p>
+              </div>
+            `;
+            return;
+          }
+          listEl.innerHTML = items.map(item => `
+            <article class="cart__item" data-id="${item.id}">
+              ${thumbOf(item)}
+              <div class="cart__info">
+                <h4>${item.name}</h4>
+                <span>${item.sub}</span>
+                <em class="cart__kind">${item.kind === 'cat' ? '猫咪预约' : '咖啡甜点'}</em>
+              </div>
+              <div class="cart__price">
+                <strong>¥ ${item.price.toFixed(2)}</strong>
+                <span>单价</span>
+              </div>
+              <div class="cart__qty">
+                <button class="cart__qty-btn" data-act="dec" aria-label="减少">−</button>
+                <span class="cart__qty-num">${item.qty}</span>
+                <button class="cart__qty-btn" data-act="inc" aria-label="增加">+</button>
+              </div>
+              <div class="cart__sub">
+                <strong>¥ ${(item.price * item.qty).toFixed(2)}</strong>
+                <span>小计</span>
+              </div>
+              <button class="cart__remove" data-act="rm" aria-label="移除">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+            </article>
+          `).join('');
+
+          // 绑定
+          listEl.querySelectorAll('.cart__item').forEach(row => {
+            const id = row.dataset.id;
+            row.querySelector('[data-act="inc"]').addEventListener('click', () => updateQty(id, +1));
+            row.querySelector('[data-act="dec"]').addEventListener('click', () => updateQty(id, -1));
+            row.querySelector('[data-act="rm"]').addEventListener('click',  () => removeItem(id));
+          });
+        }
+
+        function renderSummary() {
+          const all = state.items;
+          const items = visibleItems();
+          const totalCount = all.reduce((s, x) => s + x.qty, 0);
+          const catCount   = all.filter(x => x.kind === 'cat').reduce((s, x) => s + x.qty, 0);
+          const coffeeCount= all.filter(x => x.kind === 'coffee').reduce((s, x) => s + x.qty, 0);
+          const subtotal   = items.reduce((s, x) => s + x.price * x.qty, 0);
+          const shipping   = items.length === 0 ? 0 : 6;
+          const total      = subtotal + shipping;
+
+          // 更新分类计数
+          document.getElementById('cartCountAll').textContent    = totalCount;
+          document.getElementById('cartCountCat').textContent    = catCount;
+          document.getElementById('cartCountCoffee').textContent = coffeeCount;
+          if (badgeEl) badgeEl.textContent = totalCount;
+          badgeEl.style.display = totalCount > 0 ? '' : 'none';
+
+          sumEl.innerHTML = `
+            <h4>订单概要</h4>
+            <div class="cart__sum-row">
+              <span>商品件数</span>
+              <strong>${items.reduce((s, x) => s + x.qty, 0)} 件</strong>
+            </div>
+            <div class="cart__sum-row">
+              <span>商品小计</span>
+              <strong>¥ ${subtotal.toFixed(2)}</strong>
+            </div>
+            <div class="cart__sum-row">
+              <span>服务费</span>
+              <strong>¥ ${shipping.toFixed(2)}</strong>
+            </div>
+            <div class="cart__sum-row cart__sum-row--coupon">
+              <span>优惠券</span>
+              <a href="#" class="cart__coupon">领取 →</a>
+            </div>
+            <div class="cart__sum-total">
+              <span>应付总计</span>
+              <strong>¥ ${total.toFixed(2)}</strong>
+            </div>
+            <button class="btn btn--primary cart__checkout" id="cartCheckout" ${items.length === 0 ? 'disabled' : ''}>
+              结算订单
+            </button>
+            <p class="cart__sum-tip">到店出示订单号即可 · 支持随时取消</p>
+          `;
+
+          const checkout = document.getElementById('cartCheckout');
+          if (checkout) {
+            checkout.addEventListener('click', () => {
+              // 创建订单
+              const coffeeItems = state.items.filter(x => x.kind === 'coffee');
+              const catItems = state.items.filter(x => x.kind === 'cat');
+              const orderItems = [...coffeeItems, ...catItems];
+              if (orderItems.length > 0 && typeof window.__addOrder === 'function') {
+                window.__addOrder(orderItems, total);
+              }
+
+              // 从购物车提取猫咪预约的座位信息
+              if (catItems.length > 0) {
+                const seatReservations = catItems.map(cat => {
+                  const subParts = (cat.sub || '待确认').split(' · ');
+                  return {
+                    id: cat.key,
+                    catName: cat.name.split(' · ')[0] || cat.name,
+                    seat: subParts[0] || '待确认',
+                    time: subParts.slice(1).join(' · ') || '待确认',
+                    price: cat.price,
+                    imageUrl: cat.imageUrl || ''
+                  };
+                });
+                localStorage.setItem('meow_seats', JSON.stringify(seatReservations));
+                renderSeatsPanel(seatReservations);
+              }
+
+              // 清空购物车
+              state.items = [];
+              localStorage.removeItem('meow_cart');
+              renderList();
+              renderSummary();
+
+              checkout.textContent = '已为您锁单 ✓';
+              checkout.disabled = true;
+              setTimeout(() => {
+                checkout.textContent = '结算订单';
+                checkout.disabled = true;
+              }, 1800);
+            });
+          }
+        }
+
+        function updateQty(id, delta) {
+          const it = state.items.find(x => x.id === id);
+          if (!it) return;
+          it.qty = Math.max(1, Math.min(9, it.qty + delta));
+          renderList();
+          renderSummary();
+        }
+
+        function removeItem(id) {
+          state.items = state.items.filter(x => x.id !== id);
+          renderList();
+          renderSummary();
+        }
+
+        // 分类过滤
+        document.querySelectorAll('[data-cart-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-cart-filter]').forEach(b => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            state.filter = btn.dataset.cartFilter;
+            renderList();
+            renderSummary();
+          });
+        });
+
+        renderList();
+        renderSummary();
+      })();
+
+      // 座位预约面板渲染
+      function renderSeatsPanel(seats) {
+        const seatsList = document.getElementById('seatsList');
+        if (!seatsList) return;
+        if (!seats || seats.length === 0) {
+          seatsList.innerHTML = `
+            <div class="cart__empty">
+              <div class="cart__empty-icon">📍</div>
+              <h4>暂无座位预约</h4>
+              <p>去 <a href="cats.html">常驻喵</a> 预约猫咪时会自动为您安排座位。</p>
+            </div>
+          `;
+          return;
+        }
+        seatsList.innerHTML = seats.map(seat => `
+          <article class="seat seat--upcoming">
+            <div class="seat__body">
+              <h4>${seat.seat}</h4>
+              <p>预约猫咪：${seat.catName}</p>
+            </div>
+            <div class="seat__action">
+              <span class="order__status order__status--ok">已确认</span>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // 页面加载时读取已保存的座位预约
+      (function initSeats() {
+        try {
+          const saved = JSON.parse(localStorage.getItem('meow_seats') || '[]');
+          if (saved.length > 0) renderSeatsPanel(saved);
+        } catch (_) {}
+      })();
+
+      // 弹窗关闭
+      const closeHandler = () => {
+        const m = document.getElementById('catModal');
+        // 弹窗在 cats 页/首页才存在；这里没有 modal 节点，所以加防御
+      };
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && typeof closeCatModal === 'function') closeCatModal();
+      });
+    })();
+
+    /* 导航 */
+    const nav = $('#nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('is-scrolled', window.scrollY > 30);
+    }, { passive: true });
+
+    const burger = $('#navBurger');
+    const mobileMenu = $('#mobileMenu');
+    burger.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('is-open');
+      burger.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', open);
+      mobileMenu.setAttribute('aria-hidden', !open);
+    });
+    $$('.mobile-menu a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.remove('is-open');
+      burger.classList.remove('is-open');
+    }));
+
+    const navDropdowns = $$('.nav__links [data-dropdown]');
+    navDropdowns.forEach(item => {
+      const btn = $('.nav__link--btn', item);
+      if (!btn) return;
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const isOpen = item.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', isOpen);
+        navDropdowns.forEach(other => {
+          if (other !== item) {
+            other.classList.remove('is-open');
+            const ob = $('.nav__link--btn', other);
+            if (ob) ob.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav__item')) {
+        navDropdowns.forEach(item => {
+          item.classList.remove('is-open');
+          const b = $('.nav__link--btn', item);
+          if (b) b.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+    $$('.mobile-menu [data-dropdown]').forEach(group => {
+      const btn = $('.m-link--btn', group);
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = group.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', isOpen);
+      });
+    });
+
+    /* =========================================================
+       我的订单 · 渲染 / 过滤 / 24h 自动完成
+       ========================================================= */
+    (function initOrders() {
+      const ordersList = document.getElementById('ordersList');
+      const filtersEl = document.getElementById('orderFilters');
+      if (!ordersList) return;
+
+      let filter = 'all';
+      const HOUR_24 = 24 * 60 * 60 * 1000;
+
+      function getOrders() {
+        try {
+          const raw = JSON.parse(localStorage.getItem('meow_orders') || '[]');
+          // 24 小时后自动标记为已完成
+          const now = Date.now();
+          raw.forEach(o => {
+            if (o.status === 'processing' && (now - o.createdAt) >= HOUR_24) {
+              o.status = 'completed';
+            }
+          });
+          localStorage.setItem('meow_orders', JSON.stringify(raw));
+          return raw;
+        } catch (_) { return []; }
+      }
+
+      function saveOrders(orders) {
+        localStorage.setItem('meow_orders', JSON.stringify(orders));
+      }
+
+      function visibleOrders() {
+        const all = getOrders();
+        if (filter === 'all') return all;
+        return all.filter(o => o.status === filter);
+      }
+
+      function statusLabel(status) {
+        if (status === 'processing') return '<span class="order__status order__status--ing">进行中</span>';
+        if (status === 'completed') return '<span class="order__status order__status--ok">已完成</span>';
+        if (status === 'refunded') return '<span class="order__status">已退款</span>';
+        return '';
+      }
+
+      function formatTime(ts) {
+        const d = new Date(ts);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const h = String(d.getHours()).padStart(2, '0');
+        const min = String(d.getMinutes()).padStart(2, '0');
+        return `${y}-${m}-${day} ${h}:${min}`;
+      }
+
+      function renderOrders() {
+        const orders = visibleOrders();
+        const allOrders = getOrders();
+
+        if (orders.length === 0) {
+          ordersList.innerHTML = `
+            <div class="cart__empty">
+              <div class="cart__empty-icon">📋</div>
+              <h4>${filter === 'all' ? '还没有订单哦' : '暂无' + (filter === 'processing' ? '进行中' : filter === 'completed' ? '已完成' : '已退款') + '的订单'}</h4>
+              <p>${filter === 'all' || filter === 'processing' ? '去 <a href="coffee.html">咖啡菜单</a> 选一杯喜欢的咖啡吧～' : '去逛逛其他分类吧～'}</p>
+            </div>
+          `;
+          return;
+        }
+
+        ordersList.innerHTML = orders.map(order => `
+          <article class="order">
+            <div class="order__head">
+              <span class="order__no">${order.no}</span>
+              ${statusLabel(order.status)}
+              <span class="order__time">${formatTime(order.createdAt)}</span>
+            </div>
+            <div class="order__body">
+              <div class="order__items">
+                ${order.items.map(item => `
+                  <div class="order__item">
+                    <div class="order__thumb order__thumb--${item.visual || 'latte'}"></div>
+                    <div>
+                      <strong>${item.name} × ${item.qty}</strong>
+                      <span>${item.sub}</span>
+                    </div>
+                    <em>¥ ${(item.price * item.qty).toFixed(2)}</em>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="order__total">
+                <span>合计</span>
+                <strong>¥ ${order.total.toFixed(2)}</strong>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // 过滤按钮
+      if (filtersEl) {
+        filtersEl.querySelectorAll('[data-order-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            filtersEl.querySelectorAll('[data-order-filter]').forEach(b => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            filter = btn.dataset.orderFilter;
+            renderOrders();
+          });
+        });
+      }
+
+      renderOrders();
+
+      // 暴露给 checkout 使用
+      window.__addOrder = function(items, total) {
+        const orders = getOrders();
+        const now = Date.now();
+        const no = '#' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + String(Math.floor(Math.random() * 900) + 100);
+        orders.unshift({
+          no,
+          status: 'processing',
+          createdAt: now,
+          items: items.map(it => ({
+            name: it.name,
+            sub: it.sub,
+            price: it.price,
+            qty: it.qty,
+            visual: it.visual || 'latte'
+          })),
+          total
+        });
+        saveOrders(orders);
+        renderOrders();
+      };
+
+      /* ----- 账号设置 · 持久化到 localStorage -----
+       * key: meow_settings_v1 = {
+       *   username, nick, phone, email, bio,
+       *   notif: { newCoffee, seat, weekly }
+       * }
+       * 用户名取自登录态（meow_user_name），不可编辑；
+       * 其它字段允许用户修改，保存后写入 localStorage，
+       * 页面打开 / 跨标签页 / 跨页面都会自动恢复。
+       */
+      const SETTINGS_KEY = 'meow_settings_v1';
+      const DEFAULT_SETTINGS = {
+        username: '',
+        nick:     '',
+        phone:    '138 0013 8000',
+        email:    'ayu@meowisle.com',
+        bio:      '焦糖的专属人类。',
+        notif:    { newCoffee: true, seat: true, weekly: false }
+      };
+
+      function readSettings() {
+        let s;
+        try { s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); }
+        catch (_) { s = null; }
+        if (!s || typeof s !== 'object') s = {};
+        // 与默认值合并，避免旧数据缺字段
+        s.notif = Object.assign({}, DEFAULT_SETTINGS.notif, s.notif || {});
+        return Object.assign({}, DEFAULT_SETTINGS, s);
+      }
+      function writeSettings(s) {
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); }
+        catch (_) {}
+      }
+
+      const settingsForm = document.querySelector('[data-profile-form]');
+      if (settingsForm) {
+        const usernameInp = settingsForm.querySelector('[data-profile-username-input]');
+        const nickInp     = settingsForm.querySelector('[data-profile-nick-input]');
+        const phoneInp    = settingsForm.querySelector('[data-profile-phone-input]');
+        const emailInp    = settingsForm.querySelector('[data-profile-email-input]');
+        const bioInp      = settingsForm.querySelector('[data-profile-bio-input]');
+        const notifInps   = settingsForm.querySelectorAll('[data-profile-notif]');
+
+        function fillSettings() {
+          const s = readSettings();
+          // 用户名始终取自登录态（首次登录后才有）
+          const loginName = localStorage.getItem('meow_user_name') || s.username || DEFAULT_SETTINGS.username;
+          if (usernameInp) usernameInp.value = loginName;
+          if (nickInp)     nickInp.value     = s.nick     || loginName || '';
+          if (phoneInp)    phoneInp.value    = s.phone    || DEFAULT_SETTINGS.phone;
+          if (emailInp)    emailInp.value    = s.email    || DEFAULT_SETTINGS.email;
+          if (bioInp)      bioInp.value      = s.bio      || DEFAULT_SETTINGS.bio;
+          notifInps.forEach(inp => {
+            const k = inp.getAttribute('data-profile-notif');
+            inp.checked = !!(s.notif && s.notif[k]);
+          });
+        }
+
+        // 初次填充
+        fillSettings();
+
+        // 保存
+        settingsForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const s = readSettings();
+          s.username = (usernameInp && usernameInp.value.trim()) || (localStorage.getItem('meow_user_name') || '');
+          s.nick     = (nickInp     && nickInp.value.trim())     || s.username;
+          s.phone    = (phoneInp    && phoneInp.value.trim())    || DEFAULT_SETTINGS.phone;
+          s.email    = (emailInp    && emailInp.value.trim())    || DEFAULT_SETTINGS.email;
+          s.bio      = (bioInp      && bioInp.value)             || DEFAULT_SETTINGS.bio;
+          s.notif    = {};
+          notifInps.forEach(inp => {
+            s.notif[inp.getAttribute('data-profile-notif')] = !!inp.checked;
+          });
+          writeSettings(s);
+          // 同步登录名 → 顶部导航胶囊 / 头像首字母 / 留言板昵称都会跟着刷新
+          try { localStorage.setItem('meow_user_name', s.nick || s.username); } catch (_) {}
+          // 反馈
+          const saveBtn = settingsForm.querySelector('[data-profile-save]');
+          if (saveBtn) {
+            const old = saveBtn.textContent;
+            saveBtn.textContent = '已保存 ✓';
+            saveBtn.disabled = true;
+            setTimeout(() => { saveBtn.textContent = old; saveBtn.disabled = false; }, 1200);
+          }
+          // 触发自定义事件 + 同步显示（顶部导航 + 头像首字母 + 留言板昵称）
+          window.dispatchEvent(new CustomEvent('meow:settings-updated', { detail: s }));
+          window.dispatchEvent(new CustomEvent('meow:user-name-changed'));
+          if (typeof window.syncMeowUserDisplay === 'function') window.syncMeowUserDisplay();
+        });
+
+        // 跨标签页：localStorage 改了 → 重新填表单
+        window.addEventListener('storage', e => {
+          if (e.key === SETTINGS_KEY) fillSettings();
+        });
+        // 跨页面：登录态变了 → 重新填用户名/昵称
+        window.addEventListener('storage', e => {
+          if (e.key === 'meow_user_name') fillSettings();
+        });
+        // 同一页面：从其它模块改了昵称 → 同步到输入框
+        window.addEventListener('meow:settings-updated', () => fillSettings());
+        // pageshow 处理 BFCache 返回
+        window.addEventListener('pageshow', () => fillSettings());
+      }
+
+      // 退出登录
+      const logoutBtn = document.querySelector('[data-profile-logout]');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+          if (!window.confirm('确定要退出登录吗？')) return;
+          try {
+            localStorage.removeItem('meow_user_name');
+            localStorage.removeItem('meow_user_role');
+            localStorage.removeItem('meow_token');
+            localStorage.removeItem('meow_user_id');
+            localStorage.removeItem('meow_user_avatar');
+            localStorage.removeItem('meow_user_email');
+          } catch (_) {}
+          window.location.href = 'login.html';
+        });
+      }
+
+      /* ----- 更换头像：本地选图 → 缩放裁切 → 上传图床 → 持久化 -----
+       * 1) 点击「更换头像」触发隐藏的 <input type=file>；
+       * 2) 选完图片后读为 dataURL；
+       * 3) 通过 canvas 居中裁剪并缩放为 200×200 的 JPEG；
+       * 4) 优先调用 imgbb（如果在设置里填了 key），否则调用 sm.ms 匿名上传；
+       * 5) 拿到托管 URL 后写入 localStorage.meow_user_avatar_url，并同时把 dataURL
+       *    备份到 localStorage.meow_user_avatar 作为本地兜底（托管挂了仍能显示）；
+       * 6) 任何环节出错 → 仅写本地 base64，仍能跨刷新显示；若全部失败则保持首字母默认；
+       * 7) 触发 meow:avatar-changed 自定义事件，所有头像位同步刷新。
+       */
+      (function initAvatarUploader() {
+        const AVATAR_KEY = 'meow_user_avatar';           // 本地 base64 兜底
+        const AVATAR_URL_KEY = 'meow_user_avatar_url';   // 图床托管 URL（主）
+        const IMGBB_KEY_STORE = 'meow_imgbb_key';
+        const AVATAR_SIZE = 200;                         // 输出尺寸（正方形）
+        const MAX_INPUT_BYTES = 8 * 1024 * 1024;         // 8MB 上限
+        const HOST_TIMEOUT_MS = 12000;                   // 上传超时
+        const btn = document.getElementById('changeAvatarBtn');
+        const input = document.getElementById('avatarFileInput');
+        if (!btn || !input) return;
+
+        // 跨标签页：别的标签页改了头像 / 切换了图床 key → 同步
+        window.addEventListener('storage', e => {
+          if ((e.key === AVATAR_KEY || e.key === AVATAR_URL_KEY || e.key === IMGBB_KEY_STORE)
+              && typeof window.syncMeowUserDisplay === 'function') {
+            window.syncMeowUserDisplay();
+          }
+        });
+        // BFCache 返回 / 页面显示 → 重画一次
+        window.addEventListener('pageshow', () => {
+          if (typeof window.syncMeowUserDisplay === 'function') window.syncMeowUserDisplay();
+        });
+
+        function setBtnText(text, autoRecover) {
+          btn.textContent = text;
+          btn.classList.add('is-busy');
+          if (autoRecover) {
+            setTimeout(() => {
+              btn.textContent = '更换头像';
+              btn.classList.remove('is-busy');
+            }, 1400);
+          }
+        }
+
+        function dataURLtoBlob(dataUrl) {
+          const arr = dataUrl.split(',');
+          const mime = (arr[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
+          const bin = atob(arr[1] || '');
+          const u8 = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+          return new Blob([u8], { type: mime });
+        }
+
+        function fetchWithTimeout(url, options, timeoutMs) {
+          return new Promise((resolve, reject) => {
+            const ctl = new AbortController();
+            const t = setTimeout(() => { ctl.abort(); reject(new Error('上传超时')); }, timeoutMs);
+            fetch(url, Object.assign({}, options, { signal: ctl.signal }))
+              .then(r => { clearTimeout(t); resolve(r); })
+              .catch(err => { clearTimeout(t); reject(err); });
+          });
+        }
+
+        // sm.ms 匿名上传：multipart/form-data, field=smfile
+        async function uploadToSmms(blob) {
+          const form = new FormData();
+          form.append('smfile', blob, 'avatar.jpg');
+          const res = await fetchWithTimeout('https://sm.ms/api/v2/upload',
+            { method: 'POST', body: form }, HOST_TIMEOUT_MS);
+          const data = await res.json().catch(() => ({}));
+          if (data && (data.code === 'success' || data.code === 'image_repeated')
+              && data.data && data.data.url) {
+            return { url: data.data.url, host: 'sm.ms' };
+          }
+          const msg = (data && (data.message || data.code)) || `HTTP ${res.status}`;
+          throw new Error('sm.ms: ' + msg);
+        }
+
+        // imgbb 上传：form-data, image=base64(无前缀), key=API_KEY
+        async function uploadToImgbb(blob, key) {
+          if (!key) throw new Error('imgbb key 为空');
+          const reader = new FileReader();
+          const dataUrl = await new Promise((resolve, reject) => {
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(new Error('读取失败'));
+            reader.readAsDataURL(blob);
+          });
+          const base64 = (dataUrl.split(',')[1] || '').trim();
+          const form = new FormData();
+          form.append('image', base64);
+          form.append('key', key);
+          const res = await fetchWithTimeout('https://api.imgbb.com/1/upload',
+            { method: 'POST', body: form }, HOST_TIMEOUT_MS);
+          const data = await res.json().catch(() => ({}));
+          if (data && data.success && data.data && data.data.url) {
+            return { url: data.data.url, host: 'imgbb' };
+          }
+          const msg = (data && data.error && data.error.message) || `HTTP ${res.status}`;
+          throw new Error('imgbb: ' + msg);
+        }
+
+        // 优先 imgbb（有 key 时），失败回退 sm.ms；二者都失败返回 null
+        async function uploadAvatar(blob) {
+          const imgbbKey = (localStorage.getItem(IMGBB_KEY_STORE) || '').trim();
+          if (imgbbKey) {
+            try { return await uploadToImgbb(blob, imgbbKey); }
+            catch (e) { console.warn('[avatar] imgbb failed, fallback to sm.ms', e); }
+          }
+          return await uploadToSmms(blob);
+        }
+
+        function processFile(file) {
+          return new Promise((resolve, reject) => {
+            if (!file) return reject(new Error('未选择文件'));
+            if (!/^image\//.test(file.type)) return reject(new Error('请选择图片文件'));
+            if (file.size > MAX_INPUT_BYTES) return reject(new Error('图片不能超过 8MB'));
+
+            const reader = new FileReader();
+            reader.onerror = () => reject(new Error('读取失败'));
+            reader.onload = () => {
+              const img = new Image();
+              img.onerror = () => reject(new Error('图片解析失败'));
+              img.onload = () => {
+                try {
+                  // 居中正方形裁剪 + 缩放
+                  const side = Math.min(img.width, img.height);
+                  const sx = (img.width  - side) / 2;
+                  const sy = (img.height - side) / 2;
+                  const canvas = document.createElement('canvas');
+                  canvas.width = AVATAR_SIZE;
+                  canvas.height = AVATAR_SIZE;
+                  const ctx = canvas.getContext('2d');
+                  if (!ctx) return reject(new Error('浏览器不支持画布'));
+                  ctx.imageSmoothingEnabled = true;
+                  ctx.imageSmoothingQuality = 'high';
+                  ctx.drawImage(img, sx, sy, side, side, 0, 0, AVATAR_SIZE, AVATAR_SIZE);
+                  const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+                  resolve(dataUrl);
+                } catch (e) { reject(e); }
+              };
+              img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        btn.addEventListener('click', e => {
+          e.preventDefault();
+          // 未登录：提示并阻止
+          if (!localStorage.getItem('meow_user_name')) {
+            setBtnText('请先登录', true);
+            return;
+          }
+          input.value = ''; // 允许重复选同一张
+          input.click();
+        });
+
+        input.addEventListener('change', async () => {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          const original = '更换头像';
+          btn.textContent = '处理中…';
+          btn.classList.add('is-busy');
+          let dataUrl = null;
+          try {
+            dataUrl = await processFile(file);
+          } catch (err) {
+            setBtnText((err && err.message) || '处理失败', true);
+            return;
+          }
+          // 1) 写本地 base64 兜底（即使图床失败也能跨刷新显示）
+          try { localStorage.setItem(AVATAR_KEY, dataUrl); }
+          catch (_) {
+            setBtnText('图片过大', true);
+            try { localStorage.removeItem(AVATAR_KEY); } catch (_) {}
+            return;
+          }
+          // 2) 尝试上传图床
+          btn.textContent = '上传图床…';
+          let hosted = null;
+          try {
+            const blob = dataURLtoBlob(dataUrl);
+            hosted = await uploadAvatar(blob);
+          } catch (err) {
+            console.warn('[avatar] host upload failed', err);
+            hosted = null;
+          }
+          if (hosted && hosted.url) {
+            try { localStorage.setItem(AVATAR_URL_KEY, hosted.url); }
+            catch (_) { /* 忽略 localStorage 容量问题，主兜底是 base64 */ }
+            setBtnText(`已上传 ${hosted.host} ✓`, true);
+          } else {
+            // 上传失败：清除 URL，保留 base64 兜底
+            try { localStorage.removeItem(AVATAR_URL_KEY); } catch (_) {}
+            setBtnText('已本地保存 ✓', true);
+          }
+          window.dispatchEvent(new CustomEvent('meow:avatar-changed', { detail: dataUrl }));
+          if (typeof window.syncMeowUserDisplay === 'function') window.syncMeowUserDisplay();
+          setTimeout(() => {
+            if (btn.textContent === original) return;
+            btn.textContent = original;
+            btn.classList.remove('is-busy');
+          }, 1600);
+        });
+      })();
+
+      /* ----- 头像图床设置：imgbb key 持久化 + 一键重置头像 -----
+       * 把 imgbb API key 写进 localStorage；下次上传会优先走 imgbb。
+       * 重置头像：清空 URL 和 base64，回到首字母默认。
+       */
+      (function initAvatarHostingSettings() {
+        const IMGBB_KEY_STORE = 'meow_imgbb_key';
+        const AVATAR_KEY = 'meow_user_avatar';
+        const AVATAR_URL_KEY = 'meow_user_avatar_url';
+        const keyInput = document.querySelector('[data-profile-imgbb-key]');
+        if (keyInput) {
+          keyInput.value = localStorage.getItem(IMGBB_KEY_STORE) || '';
+          keyInput.addEventListener('change', () => {
+            const v = (keyInput.value || '').trim();
+            if (v) localStorage.setItem(IMGBB_KEY_STORE, v);
+            else localStorage.removeItem(IMGBB_KEY_STORE);
+          });
+        }
+        const resetBtn = document.querySelector('[data-profile-reset-avatar]');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            try { localStorage.removeItem(AVATAR_KEY); } catch (_) {}
+            try { localStorage.removeItem(AVATAR_URL_KEY); } catch (_) {}
+            window.dispatchEvent(new CustomEvent('meow:avatar-changed', { detail: null }));
+            if (typeof window.syncMeowUserDisplay === 'function') window.syncMeowUserDisplay();
+            resetBtn.textContent = '已重置 ✓';
+            setTimeout(() => { resetBtn.textContent = '重置为默认头像'; }, 1400);
+          });
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

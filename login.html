@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 · 猫屿咖啡</title>
+  <meta name="description" content="猫屿咖啡 Meow Isle Café · 一杯手冲，一段柔软时光。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <!-- =========================================================
+       背景：暖米渐变 + 极淡的同心圆 + 隐约猫形水印
+       ========================================================= -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__ring bg__ring--1"></div>
+    <div class="bg__ring bg__ring--2"></div>
+    <svg class="bg__mark" viewBox="0 0 200 200">
+      <path d="M40 78 L52 38 L78 70 Q100 60 122 70 L148 38 L160 78 Q170 110 160 138 Q140 168 100 168 Q60 168 40 138 Q30 110 40 78 Z M82 102 a8 8 0 1 0 0.1 0 M118 102 a8 8 0 1 0 0.1 0 M92 130 Q100 138 108 130" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" />
+    </svg>
+  </div>
+
+  <!-- =========================================================
+       顶部导航栏（与首页一致）
+       ========================================================= -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <!-- 品牌 -->
+      <a class="brand" href="index.html" aria-label="猫屿咖啡">
+        <svg class="brand__icon" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M8 14 L12 6 L17 14 Z M23 14 L28 6 L32 14 Z" fill="currentColor"/>
+          <ellipse cx="20" cy="24" rx="13" ry="11" fill="currentColor"/>
+          <circle cx="15" cy="23" r="1.4" fill="#FAF6EE"/>
+          <circle cx="25" cy="23" r="1.4" fill="#FAF6EE"/>
+          <path d="M18 27 Q20 29 22 27" stroke="#FAF6EE" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="brand__text">
+          <span class="brand__name">猫屿咖啡</span>
+          <span class="brand__sub">Meow Isle · Est. 2021</span>
+        </div>
+      </a>
+
+      <!-- 菜单 -->
+      <nav class="menu" aria-label="主菜单">
+        <ul class="menu__list">
+          <li class="menu__item">
+            <a href="index.html" class="menu__link" data-menu="home">
+              <span>首页</span><span class="menu__en">Home</span>
+            </a>
+          </li>
+
+          <li class="menu__item">
+            <a href="index.html#coffee" class="menu__link" data-menu="coffee">
+              <span>咖啡</span><span class="menu__en">Coffee</span>
+            </a>
+          </li>
+
+          <li class="menu__item">
+            <a href="index.html#cats" class="menu__link" data-menu="cats">
+              <span>常驻喵</span><span class="menu__en">Cats</span>
+            </a>
+          </li>
+
+          <li class="menu__item">
+            <a href="index.html#board" class="menu__link" data-menu="wall">
+              <span>留言板</span><span class="menu__en">Wall</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 右上角：当前已是登录页，保留品牌 + 提示文字 -->
+      <div class="account" id="account">
+        <span class="account__hi">欢迎回来</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       上：网站大屏 Hero（占满视口上 45%）
+       ========================================================= -->
+  <section class="hero" aria-label="猫屿咖啡">
+    <!-- 大屏场景插画：暖阳窗台 · 猫 · 手冲咖啡 -->
+    <div class="hero__scene" aria-hidden="true">
+      <svg class="hero__art" viewBox="0 0 1600 620" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <!-- 暖阳渐变 -->
+          <linearGradient id="hg-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"  stop-color="#FFF7E5"/>
+            <stop offset="55%" stop-color="#F7E6BD"/>
+            <stop offset="100%" stop-color="#E8C58A"/>
+          </linearGradient>
+          <linearGradient id="hg-wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"  stop-color="#F0DDB7"/>
+            <stop offset="100%" stop-color="#D8B985"/>
+          </linearGradient>
+          <linearGradient id="hg-floor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"  stop-color="#A87049"/>
+            <stop offset="100%" stop-color="#6B3F22"/>
+          </linearGradient>
+          <linearGradient id="hg-win" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"  stop-color="#FFE9A8"/>
+            <stop offset="100%" stop-color="#F1C26B"/>
+          </linearGradient>
+          <linearGradient id="hg-win2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"  stop-color="#FFF1C5"/>
+            <stop offset="100%" stop-color="#F5C97A"/>
+          </linearGradient>
+          <linearGradient id="hg-ray" x1="0" y1="0" x2="0.4" y2="1">
+            <stop offset="0%"  stop-color="#FFF1B8" stop-opacity=".85"/>
+            <stop offset="100%" stop-color="#FFF1B8" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="hg-sun" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"  stop-color="#FFF4C0" stop-opacity="1"/>
+            <stop offset="55%" stop-color="#FFE08A" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#FFE08A" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="hg-glow" cx="50%" cy="40%" r="60%">
+            <stop offset="0%"  stop-color="#FFEFB0" stop-opacity=".65"/>
+            <stop offset="100%" stop-color="#FFEFB0" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="hg-cup" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"  stop-color="#FFFCF6"/>
+            <stop offset="100%" stop-color="#F0E3CC"/>
+          </linearGradient>
+          <linearGradient id="hg-sofa" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"  stop-color="#B86A3F"/>
+            <stop offset="100%" stop-color="#7A3F1F"/>
+          </linearGradient>
+          <linearGradient id="hg-cushion" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"  stop-color="#D08660"/>
+            <stop offset="100%" stop-color="#A05730"/>
+          </linearGradient>
+          <pattern id="hg-stripes" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#7A3F1F" stroke-width="1" opacity=".18"/>
+          </pattern>
+        </defs>
+
+        <!-- 背景：墙 + 地 -->
+        <rect x="0" y="0" width="1600" height="480" fill="url(#hg-wall)"/>
+        <rect x="0" y="480" width="1600" height="140" fill="url(#hg-floor)"/>
+        <!-- 地面木纹 -->
+        <g opacity=".35">
+          <line x1="0" y1="500" x2="1600" y2="500" stroke="#3A2317" stroke-width="1"/>
+          <line x1="0" y1="528" x2="1600" y2="528" stroke="#3A2317" stroke-width="1"/>
+          <line x1="0" y1="560" x2="1600" y2="560" stroke="#3A2317" stroke-width="1"/>
+          <line x1="0" y1="592" x2="1600" y2="592" stroke="#3A2317" stroke-width="1"/>
+        </g>
+
+        <!-- 地毯 -->
+        <ellipse cx="1180" cy="555" rx="320" ry="28" fill="#2A1A10" opacity=".35"/>
+        <ellipse cx="1180" cy="552" rx="280" ry="18" fill="#8A4E2A" opacity=".85"/>
+        <rect x="900" y="548" width="560" height="6" fill="#5C3A20" opacity=".4"/>
+
+        <!-- 左侧圆窗（装饰） -->
+        <g>
+          <circle cx="160" cy="220" r="120" fill="url(#hg-win2)" stroke="#5C3A20" stroke-width="5"/>
+          <circle cx="160" cy="220" r="120" fill="url(#hg-sun)" opacity=".7"/>
+          <line x1="160" y1="100" x2="160" y2="340" stroke="#5C3A20" stroke-width="3"/>
+          <line x1="40" y1="220" x2="280" y2="220" stroke="#5C3A20" stroke-width="3"/>
+          <!-- 窗外叶片 -->
+          <path d="M40 200 Q70 160 100 200 Q80 220 60 215 Z" fill="#7A9B70" opacity=".7"/>
+          <path d="M220 240 Q250 210 280 240 Q260 260 240 255 Z" fill="#5C7857" opacity=".6"/>
+        </g>
+
+        <!-- 大拱窗（主光源） -->
+        <g>
+          <!-- 窗框 -->
+          <path d="M360 480 L360 200 Q360 80 500 80 L760 80 Q900 80 900 200 L900 480 Z" fill="url(#hg-win)" stroke="#5C3A20" stroke-width="6"/>
+          <!-- 窗格 -->
+          <line x1="630" y1="80"  x2="630" y2="480" stroke="#5C3A20" stroke-width="4"/>
+          <line x1="360" y1="280" x2="900" y2="280" stroke="#5C3A20" stroke-width="4"/>
+          <line x1="450" y1="80"  x2="450" y2="280" stroke="#5C3A20" stroke-width="2" opacity=".6"/>
+          <line x1="540" y1="80"  x2="540" y2="280" stroke="#5C3A20" stroke-width="2" opacity=".6"/>
+          <line x1="720" y1="80"  x2="720" y2="280" stroke="#5C3A20" stroke-width="2" opacity=".6"/>
+          <line x1="810" y1="80"  x2="810" y2="280" stroke="#5C3A20" stroke-width="2" opacity=".6"/>
+
+          <!-- 窗外远景：山 + 树 -->
+          <path d="M360 280 L450 220 L520 250 L600 200 L680 240 L760 210 L840 245 L900 230 L900 280 Z" fill="#9B8458" opacity=".55"/>
+          <path d="M360 280 L420 245 L490 265 L560 235 L630 260 L700 240 L770 265 L840 245 L900 265 L900 280 Z" fill="#7A6541" opacity=".6"/>
+          <!-- 树 -->
+          <g opacity=".7">
+            <rect x="430" y="240" width="6" height="40" fill="#5C3A20"/>
+            <circle cx="433" cy="232" r="22" fill="#5C7857"/>
+            <circle cx="420" cy="240" r="16" fill="#7A9B70"/>
+            <circle cx="446" cy="240" r="16" fill="#7A9B70"/>
+          </g>
+          <g opacity=".7">
+            <rect x="820" y="245" width="6" height="35" fill="#5C3A20"/>
+            <circle cx="823" cy="238" r="20" fill="#5C7857"/>
+            <circle cx="812" cy="245" r="14" fill="#7A9B70"/>
+            <circle cx="836" cy="245" r="14" fill="#7A9B70"/>
+          </g>
+
+          <!-- 阳光束（穿透窗） -->
+          <polygon points="630,200 980,560 480,560" fill="url(#hg-ray)"/>
+          <polygon points="450,280 720,560 360,560" fill="url(#hg-ray)" opacity=".55"/>
+          <polygon points="810,280 1080,560 740,560" fill="url(#hg-ray)" opacity=".55"/>
+
+          <!-- 太阳光晕 -->
+          <ellipse cx="630" cy="240" rx="380" ry="260" fill="url(#hg-glow)"/>
+        </g>
+
+        <!-- 拱形装饰画框（墙上） -->
+        <g>
+          <rect x="970" y="160" width="160" height="110" fill="#FFFCF6" stroke="#5C3A20" stroke-width="3"/>
+          <rect x="978" y="168" width="144" height="94" fill="none" stroke="#5C3A20" stroke-width="1" opacity=".5"/>
+          <!-- 画作：一杯咖啡 -->
+          <ellipse cx="1050" cy="225" rx="26" ry="6" fill="#3A2317"/>
+          <path d="M1030 215 L1032 240 Q1033 244 1037 244 L1063 244 Q1067 244 1068 240 L1070 215 Z" fill="#FFFCF6" stroke="#5C3A20" stroke-width="1.4"/>
+          <ellipse cx="1050" cy="215" rx="20" ry="4" fill="#3A2317"/>
+          <ellipse cx="1050" cy="215" rx="14" ry="2.5" fill="#5C3A20"/>
+          <path d="M1070 220 Q1080 222 1080 230 Q1080 238 1070 240" fill="none" stroke="#5C3A20" stroke-width="1.4"/>
+        </g>
+
+        <!-- 挂钟（墙上 · 实时走动） -->
+        <g transform="translate(1330 200)">
+          <!-- 表盘阴影 -->
+          <circle cx="1" cy="2" r="48" fill="#2A1A10" opacity=".25"/>
+          <!-- 表盘 -->
+          <circle cx="0" cy="0" r="48" fill="#FFFCF6" stroke="#5C3A20" stroke-width="3"/>
+          <circle cx="0" cy="0" r="44" fill="none" stroke="#5C3A20" stroke-width=".8" opacity=".35"/>
+
+          <!-- 12 个时刻度（由 JS 控制：会画出来） -->
+          <g id="clockTicks" stroke="#3A2317" stroke-linecap="round"></g>
+
+          <!-- 数字 12 / 3 / 6 / 9 -->
+          <text x="0"   y="-26" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="#3A2317">12</text>
+          <text x="26"  y="4"   text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="#3A2317">3</text>
+          <text x="0"   y="34"  text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="#3A2317">6</text>
+          <text x="-26" y="4"   text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="#3A2317">9</text>
+
+          <!-- 时针 -->
+          <line id="clockHour"   x1="0" y1="0" x2="0" y2="-22" stroke="#1F1611" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- 分针 -->
+          <line id="clockMinute" x1="0" y1="0" x2="0" y2="-34" stroke="#3A2317" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- 秒针 -->
+          <line id="clockSecond" x1="0" y1="6" x2="0" y2="-38" stroke="#B33A3A" stroke-width="1" stroke-linecap="round"/>
+          <!-- 中心轴 -->
+          <circle cx="0" cy="0" r="3.2" fill="#1F1611"/>
+          <circle cx="0" cy="0" r="1.4" fill="#FFFCF6"/>
+        </g>
+
+        <!-- 吊灯 -->
+        <line x1="1100" y1="0" x2="1100" y2="70" stroke="#3A2317" stroke-width="2.5"/>
+        <path d="M1070 70 L1130 70 L1122 100 L1078 100 Z" fill="#2A1A10"/>
+        <circle cx="1100" cy="120" r="18" fill="#FFD37A"/>
+        <circle cx="1100" cy="120" r="30" fill="#FFD37A" opacity=".25"/>
+        <circle cx="1100" cy="120" r="50" fill="#FFD37A" opacity=".12"/>
+
+        <!-- 窗台 -->
+        <rect x="350" y="476" width="560" height="14" fill="#5C3A20"/>
+        <rect x="350" y="490" width="560" height="6" fill="#3A2317" opacity=".4"/>
+
+        <!-- 窗台上的手冲壶 -->
+        <g transform="translate(420 420)">
+          <!-- 壶身 -->
+          <path d="M-30 0 L-26 50 Q-25 56 -20 56 L20 56 Q25 56 26 50 L30 0 Z" fill="#1F1611"/>
+          <ellipse cx="0" cy="0" rx="30" ry="6" fill="#1F1611"/>
+          <ellipse cx="0" cy="0" rx="24" ry="4" fill="#3A2317"/>
+          <!-- 壶嘴 -->
+          <path d="M-30 -8 Q-50 -10 -56 0 Q-50 6 -30 6" fill="#1F1611"/>
+          <!-- 把手 -->
+          <path d="M30 4 Q46 4 46 22 Q46 40 30 40" fill="none" stroke="#1F1611" stroke-width="5" stroke-linecap="round"/>
+          <!-- 壶盖 -->
+          <ellipse cx="0" cy="-2" rx="8" ry="3" fill="#3A2317"/>
+          <circle cx="0" cy="-6" r="2" fill="#A04E2A"/>
+        </g>
+
+        <!-- 窗台上的咖啡杯（高脚） -->
+        <g transform="translate(540 410)">
+          <!-- 杯身 -->
+          <path d="M-22 0 L-20 36 Q-19 42 -14 42 L14 42 Q19 42 20 36 L22 0 Z" fill="url(#hg-cup)" stroke="#5C3A20" stroke-width="1.4"/>
+          <ellipse cx="0" cy="0" rx="22" ry="4.5" fill="#3A2317"/>
+          <ellipse cx="0" cy="0" rx="17" ry="3" fill="#5C3A20"/>
+          <!-- 杯把 -->
+          <path d="M20 8 Q32 10 32 20 Q32 30 20 32" fill="none" stroke="#5C3A20" stroke-width="1.4"/>
+          <!-- 蒸汽 -->
+          <path d="M-8 -8 Q-12 -18 -6 -24 Q2 -32 -2 -42" stroke="#FFFCF6" stroke-width="1.8" fill="none" opacity=".85" stroke-linecap="round"/>
+          <path d="M6 -8 Q10 -18 4 -24 Q-2 -32 2 -42" stroke="#FFFCF6" stroke-width="1.8" fill="none" opacity=".85" stroke-linecap="round"/>
+          <path d="M-2 -12 Q0 -22 4 -30" stroke="#FFFCF6" stroke-width="1.4" fill="none" opacity=".6" stroke-linecap="round"/>
+        </g>
+
+        <!-- 窗台上的书（堆叠） -->
+        <g transform="translate(640 446)">
+          <rect x="0"  y="0"  width="80" height="10" fill="#B33A3A"/>
+          <rect x="0"  y="10" width="80" height="3" fill="#7A1F1F"/>
+          <rect x="3"  y="13" width="74" height="10" fill="#3A5A7A"/>
+          <rect x="3"  y="23" width="74" height="3" fill="#1F3A5A"/>
+          <rect x="6"  y="26" width="68" height="6" fill="#D9A85A"/>
+        </g>
+
+        <!-- 窗台上的小盆栽 -->
+        <g transform="translate(800 392)">
+          <rect x="-22" y="62" width="44" height="26" fill="#A04E2A"/>
+          <path d="M-22 62 Q-26 74 -18 86 L18 86 Q26 74 22 62 Z" fill="#7A4A28"/>
+          <circle cx="0" cy="32" r="26" fill="#5C7857"/>
+          <circle cx="-18" cy="44" r="18" fill="#7A9B70"/>
+          <circle cx="18"  cy="44" r="18" fill="#7A9B70"/>
+          <circle cx="0"   cy="14" r="18" fill="#7A9B70"/>
+          <circle cx="0"   cy="32" r="8"  fill="#A8C29A"/>
+        </g>
+
+        <!-- 睡猫（窗台上） -->
+        <g transform="translate(710 430)">
+          <!-- 身体 -->
+          <ellipse cx="0" cy="20" rx="60" ry="18" fill="#1F1611"/>
+          <ellipse cx="-20" cy="22" rx="40" ry="10" fill="#2A1A10" opacity=".7"/>
+          <!-- 头 -->
+          <circle cx="-44" cy="6" r="18" fill="#1F1611"/>
+          <!-- 耳朵 -->
+          <path d="M-58 -8 L-54 -22 L-44 -10 Z" fill="#1F1611"/>
+          <path d="M-44 -10 L-38 -22 L-32 -8 Z" fill="#1F1611"/>
+          <path d="M-56 -10 L-54 -18 L-48 -12 Z" fill="#5C3A20"/>
+          <path d="M-42 -10 L-40 -18 L-36 -12 Z" fill="#5C3A20"/>
+          <!-- 眯眼 -->
+          <path d="M-52 6 Q-46 9 -40 6" stroke="#FFFCF6" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M-44 6 Q-38 9 -32 6" stroke="#FFFCF6" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <!-- 鼻子 -->
+          <path d="M-42 12 L-45 14.5 L-39 14.5 Z" fill="#FFB1A0"/>
+          <!-- 胡须 -->
+          <line x1="-52" y1="14" x2="-62" y2="13" stroke="#FFFCF6" stroke-width=".6" opacity=".7"/>
+          <line x1="-52" y1="16" x2="-62" y2="17" stroke="#FFFCF6" stroke-width=".6" opacity=".7"/>
+          <line x1="-32" y1="14" x2="-22" y2="13" stroke="#FFFCF6" stroke-width=".6" opacity=".7"/>
+          <line x1="-32" y1="16" x2="-22" y2="17" stroke="#FFFCF6" stroke-width=".6" opacity=".7"/>
+          <!-- 尾巴 -->
+          <path d="M58 18 Q82 8 88 -6 Q92 -18 84 -26" stroke="#1F1611" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <!-- Z（睡眠） -->
+          <text x="-2" y="-12" font-family="Fraunces, serif" font-size="18" fill="#3A2317" opacity=".55" font-style="italic" font-weight="500">z</text>
+          <text x="10" y="-26" font-family="Fraunces, serif" font-size="14" fill="#3A2317" opacity=".45" font-style="italic" font-weight="500">z</text>
+        </g>
+
+        <!-- 墙边大盆栽 -->
+        <g transform="translate(140 320)">
+          <rect x="-26" y="120" width="52" height="50" fill="#A04E2A"/>
+          <rect x="-26" y="120" width="52" height="6"  fill="#7A4A28"/>
+          <ellipse cx="0" cy="70"  rx="50" ry="80" fill="#5C7857"/>
+          <ellipse cx="-28" cy="100" rx="28" ry="42" fill="#7A9B70"/>
+          <ellipse cx="28"  cy="100" rx="28" ry="42" fill="#7A9B70"/>
+          <ellipse cx="0"   cy="20"  rx="32" ry="44" fill="#7A9B70"/>
+          <ellipse cx="0"   cy="70"  rx="14" ry="22" fill="#A8C29A" opacity=".7"/>
+        </g>
+
+        <!-- 沙发 -->
+        <g transform="translate(960 420)">
+          <!-- 阴影 -->
+          <ellipse cx="150" cy="120" rx="180" ry="12" fill="#2A1A10" opacity=".4"/>
+          <!-- 后背 -->
+          <rect x="0" y="20" width="300" height="50" rx="14" fill="url(#hg-sofa)"/>
+          <!-- 坐垫 -->
+          <rect x="0" y="50" width="300" height="60" rx="12" fill="url(#hg-cushion)"/>
+          <!-- 坐垫条纹 -->
+          <rect x="0" y="50" width="300" height="60" rx="12" fill="url(#hg-stripes)"/>
+          <!-- 扶手 -->
+          <rect x="0"   y="30" width="22" height="80" rx="8" fill="#7A3F1F"/>
+          <rect x="278" y="30" width="22" height="80" rx="8" fill="#7A3F1F"/>
+          <!-- 抱枕 -->
+          <rect x="20"  y="0"  width="60" height="60" rx="8" fill="#C97B5A"/>
+          <rect x="24"  y="4"  width="52" height="52" rx="6" fill="none" stroke="#FFFCF6" stroke-width="1" opacity=".5"/>
+          <rect x="220" y="0"  width="60" height="60" rx="8" fill="#5C7857"/>
+          <rect x="224" y="4"  width="52" height="52" rx="6" fill="none" stroke="#FFFCF6" stroke-width="1" opacity=".5"/>
+          <!-- 腿 -->
+          <rect x="6" y="110" width="12" height="16" fill="#2A1A10"/>
+          <rect x="282" y="110" width="12" height="16" fill="#2A1A10"/>
+        </g>
+
+        <!-- 茶几 -->
+        <g transform="translate(1060 540)">
+          <ellipse cx="0" cy="0" rx="100" ry="14" fill="#2A1A10" opacity=".4"/>
+          <ellipse cx="0" cy="-4" rx="100" ry="12" fill="#7A4A28"/>
+          <ellipse cx="0" cy="-6" rx="100" ry="12" fill="#A87049"/>
+          <!-- 茶几上的杂志 -->
+          <rect x="-30" y="-18" width="60" height="14" rx="2" fill="#FFFCF6" stroke="#5C3A20" stroke-width="1"/>
+          <line x1="-22" y1="-12" x2="14" y2="-12" stroke="#A04E2A" stroke-width="1.4"/>
+          <line x1="-22" y1="-8" x2="6"  y2="-8"  stroke="#5C3A20" stroke-width="0.8" opacity=".6"/>
+          <!-- 茶几上的杯子 -->
+          <circle cx="40" cy="-14" r="9" fill="#FFFCF6" stroke="#5C3A20" stroke-width="1"/>
+          <circle cx="40" cy="-14" r="5" fill="#3A2317"/>
+        </g>
+
+        <!-- 菜单吊牌 -->
+        <g transform="translate(1380 240)">
+          <line x1="0" y1="0" x2="0" y2="60" stroke="#3A2317" stroke-width="1.5"/>
+          <rect x="-55" y="60" width="110" height="80" fill="#2A1A10" rx="4"/>
+          <rect x="-50" y="65" width="100" height="70" fill="none" stroke="#FFE9A8" stroke-width="1" opacity=".4"/>
+          <text x="0" y="86" text-anchor="middle" font-family="Fraunces, serif" font-size="11" fill="#FFE9A8" letter-spacing="2">MENU</text>
+          <line x1="-40" y1="98"  x2="40" y2="98"  stroke="#FFE9A8" stroke-width="1.2"/>
+          <line x1="-40" y1="110" x2="20" y2="110" stroke="#FFE9A8" stroke-width="1" opacity=".7"/>
+          <line x1="-40" y1="122" x2="30" y2="122" stroke="#FFE9A8" stroke-width="1" opacity=".7"/>
+          <line x1="-40" y1="134" x2="10" y2="134" stroke="#FFE9A8" stroke-width="1" opacity=".5"/>
+        </g>
+
+        <!-- 浮动的咖啡豆装饰 -->
+        <g class="hero__float" opacity=".55">
+          <g transform="translate(80 120) rotate(-25)">
+            <ellipse cx="0" cy="0" rx="14" ry="9" fill="#5C3A20"/>
+            <path d="M-8 -3 Q0 3 8 -3" stroke="#FFFCF6" stroke-width="1" fill="none"/>
+          </g>
+          <g transform="translate(1480 110) rotate(35)">
+            <ellipse cx="0" cy="0" rx="12" ry="8" fill="#5C3A20"/>
+            <path d="M-7 -3 Q0 3 7 -3" stroke="#FFFCF6" stroke-width="1" fill="none"/>
+          </g>
+          <g transform="translate(1230 80) rotate(-15)">
+            <ellipse cx="0" cy="0" rx="10" ry="7" fill="#5C3A20"/>
+            <path d="M-6 -2 Q0 2 6 -2" stroke="#FFFCF6" stroke-width="1" fill="none"/>
+          </g>
+        </g>
+
+        <!-- 浮动的爪印 -->
+        <g class="hero__paws" opacity=".5" fill="#7A3F1F">
+          <g transform="translate(40 380) rotate(-20)">
+            <ellipse cx="0" cy="6" rx="9" ry="7"/>
+            <ellipse cx="-9" cy="-4" rx="3" ry="4.5" transform="rotate(-25 -9 -4)"/>
+            <ellipse cx="9"  cy="-4" rx="3" ry="4.5" transform="rotate(25 9 -4)"/>
+            <ellipse cx="-15" cy="4" rx="2.6" ry="3.8" transform="rotate(-50 -15 4)"/>
+            <ellipse cx="15"  cy="4" rx="2.6" ry="3.8" transform="rotate(50 15 4)"/>
+          </g>
+          <g transform="translate(1540 360) rotate(20)">
+            <ellipse cx="0" cy="6" rx="9" ry="7"/>
+            <ellipse cx="-9" cy="-4" rx="3" ry="4.5" transform="rotate(-25 -9 -4)"/>
+            <ellipse cx="9"  cy="-4" rx="3" ry="4.5" transform="rotate(25 9 -4)"/>
+            <ellipse cx="-15" cy="4" rx="2.6" ry="3.8" transform="rotate(-50 -15 4)"/>
+            <ellipse cx="15"  cy="4" rx="2.6" ry="3.8" transform="rotate(50 15 4)"/>
+          </g>
+        </g>
+
+        <!-- 猫眼特写（左上角小元素，呼应主题） -->
+        <g class="hero__eye" transform="translate(220 90)" opacity=".7">
+          <ellipse cx="0" cy="0" rx="22" ry="14" fill="#FFFCF6"/>
+          <ellipse cx="0" cy="0" rx="20" ry="12" fill="#FFD37A"/>
+          <ellipse cx="0" cy="0" rx="6"  ry="11" fill="#1F1611"/>
+          <ellipse cx="0" cy="0" rx="2"  ry="9"  fill="#000"/>
+          <ellipse cx="-2" cy="-3" rx="2" ry="2.5" fill="#FFFCF6"/>
+        </g>
+      </svg>
+
+      <!-- 文字叠加（更醒目） -->
+      <div class="hero__copy">
+        <p class="hero__eyebrow">— EST. 2019 · MEOW ISLE CAFÉ —</p>
+        <h1 class="hero__title">
+          <span class="hero__title-line">把阳光冲进</span>
+          <em class="hero__title-em">一杯咖啡</em>
+        </h1>
+        <p class="hero__sub">南京西路 1788 号 · 12 只驻场猫咪 · 8 款招牌特调</p>
+
+        <!-- 装饰线 -->
+        <div class="hero__rule" aria-hidden="true">
+          <span></span><em>·</em><span></span>
+        </div>
+      </div>
+
+      <!-- 装饰角标 -->
+      <div class="hero__chip hero__chip--tl">
+        <span class="dot"></span><span>OPEN NOW · 08:00 — 23:00</span>
+      </div>
+      <div class="hero__chip hero__chip--tr">
+        <span id="heroDate">— · —</span>
+      </div>
+
+      <!-- 向下滚动提示 -->
+      <div class="hero__scroll" aria-hidden="true">
+        <span>SCROLL</span>
+        <svg viewBox="0 0 24 24" width="12" height="12">
+          <path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       下：登录模块（仅表单，居中卡片）
+       ========================================================= -->
+  <main class="stage">
+    <article class="card card--solo" id="card">
+      <div class="card__form card__form--solo">
+        <header class="card__head">
+          <p class="card__eyebrow">
+            <span class="paw paw--xs paw--ink" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor">
+                <ellipse cx="32" cy="46" rx="12" ry="10"/>
+                <ellipse cx="32" cy="20" rx="4.5" ry="6.5"/>
+                <ellipse cx="18" cy="25" rx="4" ry="5.8" transform="rotate(-18 18 25)"/>
+                <ellipse cx="46" cy="25" rx="4" ry="5.8" transform="rotate(18 46 25)"/>
+                <ellipse cx="9"  cy="35" rx="3.5" ry="5"   transform="rotate(-40 9 35)"/>
+                <ellipse cx="55" cy="35" rx="3.5" ry="5"   transform="rotate(40 55 35)"/>
+              </svg>
+            </span>
+            <em>— Welcome back —</em>
+          </p>
+          <h1 class="card__title">欢迎回来</h1>
+          <p class="card__sub">回到你的猫屿，继续这一段柔软时光。</p>
+        </header>
+
+        <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+        <form class="form" id="loginForm" novalidate>
+          <div class="field">
+            <label for="username">用户名</label>
+            <div class="field__box">
+              <input type="text" id="username" name="username" autocomplete="username" placeholder="输入用户名" />
+              <span class="field__check" id="usernameCheck" hidden aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16">
+                  <path d="M4 12.5 L10 18 L20 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <p class="field__tip" id="usernameTip">6-10 位，包含字母和数字，可含下划线</p>
+            <p class="field__tip field__tip--dev" id="devHint" hidden>
+              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M8 10l-4 4 4 4M16 10l4 4-4 4M14 4l-4 16" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              开发者测试账号：<strong>Zhp123</strong> / <strong>123456Abc</strong>
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="password">
+              <span>密码</span>
+              <a href="reset-password.html" class="field__hint">忘记密码？</a>
+            </label>
+            <div class="field__box">
+              <input type="password" id="password" name="password" autocomplete="current-password" placeholder="输入密码" />
+              <span class="field__check" id="passwordCheck" hidden aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16">
+                  <path d="M4 12.5 L10 18 L20 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <button type="button" class="field__eye" data-toggle aria-label="显示密码">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path class="eye-icon" d="M2 12 C5 6 9 4 12 4 C15 4 19 6 22 12 C19 18 15 20 12 20 C9 20 5 18 2 12 Z" stroke="currentColor" stroke-width="1.4" fill="none" />
+                  <circle class="eye-icon" cx="12" cy="12" r="3" fill="currentColor" />
+                </svg>
+              </button>
+            </div>
+            <p class="field__tip" id="passwordTip">8-20 位，包含字母和数字</p>
+          </div>
+
+          <div class="roles" role="radiogroup" aria-label="选择登录身份">
+            <span class="roles__label">身份</span>
+            <div class="roles__opts">
+              <label class="chip is-on" data-role="user">
+                <input type="radio" name="role" value="user" checked />
+                <span class="chip__dot"></span>
+                <span>普通用户</span>
+              </label>
+              <label class="chip" data-role="admin">
+                <input type="radio" name="role" value="admin" />
+                <span class="chip__dot"></span>
+                <span>管理员</span>
+              </label>
+            </div>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="remember" />
+            <span class="check__mark"></span>
+            <span>记住当前密码（7 天内登录可自动补全）</span>
+          </label>
+
+          <button type="submit" id="loginBtn" class="btn">
+            <span class="btn__label">登 录</span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <p class="alt">
+            <span>还没有账号？</span>
+            <a href="register.html">立即注册 →</a>
+          </p>
+        </form>
+
+        <footer class="card__foot">
+          <span>广东科技学院松山湖校区</span>
+          <span class="dot">·</span>
+          <span>今日营业至 23:00</span>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <script src="login.js"></script>
+  <script>
+    /* —— 登录页导航：二级菜单交互（与首页一致） —— */
+    (function () {
+      var subItems = document.querySelectorAll('.has-sub');
+      function closeAll(except) {
+        subItems.forEach(function (it) { if (it !== except) it.classList.remove('is-open'); });
+      }
+      subItems.forEach(function (item) {
+        var link = item.querySelector('.menu__link');
+        if (!link) return;
+        item.addEventListener('mouseenter', function () {
+          if (window.matchMedia('(min-width: 821px)').matches) {
+            closeAll(item);
+            item.classList.add('is-open');
+          }
+        });
+        item.addEventListener('mouseleave', function () {
+          if (window.matchMedia('(min-width: 821px)').matches) {
+            item.classList.remove('is-open');
+          }
+        });
+        link.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var willOpen = !item.classList.contains('is-open');
+          closeAll(item);
+          if (willOpen) item.classList.add('is-open');
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.has-sub')) closeAll();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeAll();
+      });
+    })();
+  </script>
+
+  <!-- 开发者账号提示弹窗 -->
+  <div class="meow-toast" id="devToast" hidden aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="meow-toast__shade"></div>
+    <div class="meow-toast__card" role="document">
+      <div class="meow-toast__halo" aria-hidden="true"></div>
+      <div class="meow-toast__art" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="84" height="84">
+          <defs>
+            <radialGradient id="toastSun2" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#FFF3DF"/>
+              <stop offset="60%" stop-color="#F3D8B5"/>
+              <stop offset="100%" stop-color="#E8C39E"/>
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="60" r="44" fill="url(#toastSun2)"/>
+          <path d="M30 38 L36 18 L52 34 Z" fill="#2A1A14"/>
+          <path d="M90 38 L84 18 L68 34 Z" fill="#2A1A14"/>
+          <ellipse cx="60" cy="64" rx="32" ry="28" fill="#2A1A14"/>
+          <path d="M44 60 Q50 56 56 60" stroke="#FBF7F0" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M64 60 Q70 56 76 60" stroke="#FBF7F0" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M58 70 L62 70 L60 73 Z" fill="#FBF7F0"/>
+          <path d="M60 73 Q56 77 53 75" stroke="#FBF7F0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M60 73 Q64 77 67 75" stroke="#FBF7F0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M34 68 L48 70 M34 74 L48 73" stroke="#FBF7F0" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+          <path d="M86 68 L72 70 M86 74 L72 73" stroke="#FBF7F0" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="meow-toast__eyebrow">DEV · HINT</div>
+      <h2 class="meow-toast__title">开发者测试账号</h2>
+      <div class="meow-toast__credentials">
+        <div class="meow-toast__cred-row">
+          <span class="meow-toast__cred-label">用户名</span>
+          <code class="meow-toast__cred-value">Zhp123</code>
+        </div>
+        <div class="meow-toast__cred-row">
+          <span class="meow-toast__cred-label">密码</span>
+          <code class="meow-toast__cred-value">123456Abc</code>
+        </div>
+      </div>
+      <div class="meow-toast__divider" aria-hidden="true"><span></span><em>·  仅供测试  ·</em><span></span></div>
+      <button type="button" class="meow-toast__btn" id="devToastBtn">
+        <span>知道了</span>
+      </button>
+      <div class="meow-toast__foot">— Meow Isle Café · Dev Mode —</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('devToast');
+      var btn   = document.getElementById('devToastBtn');
+      if (!toast || !btn) {
+        console.error('[devToast] 找不到弹窗元素');
+        return;
+      }
+
+      var prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+
+      toast.hidden = false;
+      toast.setAttribute('aria-hidden', 'false');
+      
+      // 强制重排以确保动画触发
+      void toast.offsetHeight;
+
+      function close() {
+        if (toast.classList.contains('is-leaving')) return;
+        toast.classList.add('is-leaving');
+        setTimeout(function () {
+          toast.hidden = true;
+          toast.setAttribute('aria-hidden', 'true');
+          toast.classList.remove('is-leaving');
+          document.body.style.overflow = prevOverflow || '';
+        }, 260);
+      }
+
+      btn.addEventListener('click', close);
+      var shade = toast.querySelector('.meow-toast__shade');
+      if (shade) shade.addEventListener('click', close);
+      
+      console.log('[devToast] 弹窗已显示');
+      setTimeout(function () { btn.focus(); }, 60);
+    })();
+  </script>
+</body>
+</html>

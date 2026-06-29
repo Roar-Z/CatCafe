@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>咖啡 · 猫屿咖啡</title>
+  <meta name="description" content="猫屿咖啡的完整豆单：招牌拿铁、手冲单品、无咖啡因饮品与甜点搭档。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="brand" aria-label="猫屿咖啡首页">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M8 14 L12 6 L17 14 Z M23 14 L28 6 L32 14 Z" fill="currentColor"/>
+          <ellipse cx="20" cy="24" rx="13" ry="11" fill="currentColor"/>
+          <circle cx="15" cy="23" r="1.4" fill="#FAF6EE"/>
+          <circle cx="25" cy="23" r="1.4" fill="#FAF6EE"/>
+          <path d="M18 27 Q20 29 22 27" stroke="#FAF6EE" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="brand__text">
+          <span class="brand__name">猫屿咖啡</span>
+          <span class="brand__sub">Meow Isle · Est. 2021</span>
+        </div>
+      </a>
+
+      <nav class="nav__links" aria-label="主导航">
+        <a href="index.html" class="nav__link">
+          <span class="nav__link-cn">首页</span>
+          <span class="nav__link-en">HOME</span>
+        </a>
+        <a href="index.html#coffee" class="nav__link is-active">
+          <span class="nav__link-cn">咖啡</span>
+          <span class="nav__link-en">COFFEE</span>
+        </a>
+        <a href="index.html#cats" class="nav__link">
+          <span class="nav__link-cn">常驻喵</span>
+          <span class="nav__link-en">CATS</span>
+        </a>
+        <a href="index.html#profileCta" class="nav__link" id="navProfile">
+          <span class="nav__link-cn">个人中心</span>
+          <span class="nav__link-en">ME</span>
+        </a>
+        <a href="index.html#board" class="nav__link">
+          <span class="nav__link-cn">留言板</span>
+          <span class="nav__link-en">WALL</span>
+        </a>
+      </nav>
+
+      <a href="login.html" class="btn btn--primary nav__cta">
+        <svg class="nav__cta-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.7" fill="none"/>
+          <path d="M4 21 C4 16 8 14 12 14 C16 14 20 16 20 21" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+        </svg>
+        登录
+      </a>
+
+      <button class="nav__burger" id="navBurger" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 移动菜单 -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="index.html" class="m-link">
+      <span class="m-link-cn">首页</span>
+      <span class="m-link-en">HOME</span>
+    </a>
+    <a href="coffee.html" class="m-link">
+      <span class="m-link-cn">咖啡</span>
+      <span class="m-link-en">COFFEE</span>
+    </a>
+    <a href="cats.html" class="m-link">
+      <span class="m-link-cn">常驻喵</span>
+      <span class="m-link-en">CATS</span>
+    </a>
+    <a href="profile.html" class="m-link">
+      <span class="m-link-cn">个人中心</span>
+      <span class="m-link-en">ME</span>
+    </a>
+    <a href="index.html#board" class="m-link">
+      <span class="m-link-cn">留言板</span>
+      <span class="m-link-en">WALL</span>
+    </a>
+
+    <a href="login.html" class="btn btn--primary m-cta">登录 / 注册</a>
+  </div>
+
+  <!-- 页面 Hero -->
+  <section class="page-hero">
+    <div class="page-hero__bg">
+      <div class="page-hero__bean bean bean--1">☕</div>
+      <div class="page-hero__bean bean bean--2">☕</div>
+      <div class="page-hero__bean bean bean--3">☕</div>
+    </div>
+    <div class="container">
+      <span class="eyebrow eyebrow--center">完整豆单 · The Full Menu</span>
+      <h1 class="page-hero__title">每一杯咖啡<br/>都有自己的故事</h1>
+      <p class="page-hero__lede">从招牌拿铁到稀缺瑰夏，从无咖啡因到甜点搭档。<br/>挑一杯陪你度过这个下午。</p>
+    </div>
+  </section>
+
+  <!-- 咖啡菜单（左侧分类 + 右侧商品列表） -->
+  <section class="section section--tight coffee-menu">
+    <div class="container coffee-menu__inner">
+
+      <!-- 左侧：分类侧边栏 -->
+      <aside class="coffee-menu__side" aria-label="商品分类">
+        <div class="side-card">
+          <h3 class="side-card__title">商品分类</h3>
+          <nav class="side-card__nav" id="coffeeCatNav">
+            <!-- 由 JS 渲染 -->
+          </nav>
+          <div class="side-card__foot">
+            <p class="side-card__hint">到店出示订单号<br/>即可取餐</p>
+            <a href="profile.html" class="side-card__link">
+              查看我的购物车
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3 L11 8 L5 13" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 右侧：商品列表 -->
+      <div class="coffee-menu__main">
+        <!-- 顶部分类条（移动端） -->
+        <div class="cat-bar" id="coffeeCatBar" role="tablist" aria-label="分类">
+          <!-- 由 JS 渲染 -->
+        </div>
+
+        <!-- 当前分类标题 + 简介 -->
+        <div class="cat-head" id="coffeeCatHead">
+          <!-- 由 JS 渲染 -->
+        </div>
+
+        <!-- 商品行 -->
+        <div class="menu-list" id="coffeeMenuList">
+          <!-- 由 JS 渲染 -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 规格选择弹窗 -->
+  <div class="spec-modal" id="specModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="specModalTitle">
+    <div class="spec-modal__backdrop" data-close></div>
+    <div class="spec-modal__panel" role="document">
+      <button class="spec-modal__close" data-close aria-label="关闭">×</button>
+
+      <header class="spec-modal__head">
+        <div class="spec-modal__visual" id="specModalVisual"></div>
+        <div class="spec-modal__info">
+          <h3 id="specModalTitle">—</h3>
+          <p id="specModalDesc">—</p>
+          <div class="spec-modal__price">
+            <span class="spec-modal__price-label">总价</span>
+            <strong id="specModalPrice">¥ 0.00</strong>
+          </div>
+        </div>
+      </header>
+
+      <div class="spec-modal__body" id="specModalBody">
+        <!-- 由 JS 渲染 -->
+      </div>
+
+      <div class="spec-modal__notice" id="specLockNotice" style="display:none"></div>
+
+      <footer class="spec-modal__foot">
+        <div class="spec-modal__qty">
+          <button class="qty-btn" data-qty="dec" aria-label="减少">−</button>
+          <span id="specModalQty">1</span>
+          <button class="qty-btn" data-qty="inc" aria-label="增加">+</button>
+        </div>
+        <button class="btn btn--ghost spec-modal__add" id="specAddCart">加入购物车</button>
+        <button class="btn btn--primary spec-modal__buy" id="specBuyNow">立即购买</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 成功提示 toast -->
+  <div class="toast" id="specToast" aria-live="polite" aria-atomic="true">
+    <span class="toast__icon" id="specToastIcon">✓</span>
+    <span class="toast__text" id="specToastText">已加入购物车</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="brand">
+          <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M8 14 L12 6 L17 14 Z M23 14 L28 6 L32 14 Z" fill="currentColor"/>
+            <ellipse cx="20" cy="24" rx="13" ry="11" fill="currentColor"/>
+            <circle cx="15" cy="23" r="1.4" fill="#FAF6EE"/>
+            <circle cx="25" cy="23" r="1.4" fill="#FAF6EE"/>
+            <path d="M18 27 Q20 29 22 27" stroke="#FAF6EE" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="brand__text">
+            <span class="brand__name">猫屿咖啡</span>
+            <span class="brand__sub">Meow Isle Café</span>
+          </div>
+        </div>
+        <p>一家以猫为名的咖啡馆，以咖啡为家的猫。© 2026 Meow Isle. All cats reserved.</p>
+      </div>
+
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4>逛逛</h4>
+          <a href="coffee.html">豆单</a>
+          <a href="cats.html">喵档案</a>
+          <a href="index.html#board">留言板</a>
+        </div>
+        <div class="footer__col">
+          <h4>关注</h4>
+          <a href="#">小红书 @猫屿咖啡</a>
+          <a href="#">微博 @MeowIsle</a>
+          <a href="#">Instagram @meow.isle</a>
+        </div>
+        <div class="footer__col">
+          <h4>订阅</h4>
+          <p>每月一封，关于咖啡、关于猫的简讯。</p>
+          <form class="footer__form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='已订阅 ✓'; this.querySelector('input').value='';">
+            <input type="email" placeholder="你的邮箱" required />
+            <button type="submit">订阅</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom container">
+      <span>Designed with purrs in Shanghai.</span>
+      <span>本站为示例项目 · 图片来自 Unsplash 与自制插画</span>
+    </div>
+  </footer>
+
+  <script src="data.js?v=2"></script>
+  <script src="render.js?v=2"></script>
+  <script>
+    /* ----- 公共工具：登录校验 + 美化确认弹窗 ----- */
+    function isLoggedIn() {
+      try { return !!localStorage.getItem('meow_user_name'); } catch (_) { return false; }
+    }
+    /* 美化版 confirm：替代 window.confirm，Promise<boolean> */
+    function prettyConfirm(opts) {
+      return new Promise(function (resolve) {
+        var root = document.getElementById('meowConfirm');
+        if (!root) { resolve(window.confirm((opts && opts.message) || '')); return; }
+        var titleEl    = document.getElementById('meowConfirmTitle');
+        var msgEl      = document.getElementById('meowConfirmMsg');
+        var eyebrowEl  = document.getElementById('meowConfirmEyebrow');
+        var okBtn      = document.getElementById('meowConfirmOk');
+        var okLabel    = document.getElementById('meowConfirmOkLabel');
+        var cancelBtn  = document.getElementById('meowConfirmCancel');
+        titleEl.textContent   = (opts && opts.title)   || '确定要这样做吗？';
+        msgEl.textContent     = (opts && opts.message) || '操作后无法撤销，请确认。';
+        eyebrowEl.textContent = (opts && opts.eyebrow) || 'PLEASE · CONFIRM';
+        okLabel.textContent   = (opts && opts.okText)  || '确 定';
+        var cancelSpan = cancelBtn.querySelector('span');
+        if (cancelSpan) cancelSpan.textContent = (opts && opts.cancelText) || '取 消';
+        root.classList.remove('is-leaving');
+        root.hidden = false;
+        root.setAttribute('aria-hidden', 'false');
+        setTimeout(function () { cancelBtn.focus(); }, 0);
+        var done = false;
+        function close(result) {
+          if (done) return;
+          done = true;
+          document.removeEventListener('keydown', onKey);
+          root.classList.add('is-leaving');
+          setTimeout(function () {
+            root.hidden = true;
+            root.setAttribute('aria-hidden', 'true');
+            root.classList.remove('is-leaving');
+            okBtn.removeEventListener('click', onOk);
+            cancelBtn.removeEventListener('click', onCancel);
+            var shade = root.querySelector('.meow-confirm__shade');
+            if (shade) shade.removeEventListener('click', onCancel);
+            resolve(result);
+          }, 220);
+        }
+        function onOk()     { close(true); }
+        function onCancel() { close(false); }
+        function onKey(e) {
+          if (e.key === 'Escape') { e.preventDefault(); onCancel(); }
+          if (e.key === 'Enter')  { e.preventDefault(); onOk(); }
+        }
+        okBtn.addEventListener('click', onOk);
+        cancelBtn.addEventListener('click', onCancel);
+        var shade = root.querySelector('.meow-confirm__shade');
+        if (shade) shade.addEventListener('click', onCancel);
+        document.addEventListener('keydown', onKey);
+      });
+    }
+    /* 登录拦截：未登录 → 弹美化确认；点确定 → 跳登录页（带 returnUrl） */
+    async function ensureLogin(actionHint) {
+      if (isLoggedIn()) return true;
+      var ok = await prettyConfirm({
+        eyebrow: 'PLEASE · LOG IN',
+        title: '请先登录后再操作',
+        message: (actionHint ? actionHint + '需要登录后才能使用～\n' : '') + '登录后会自动回到这个页面，继续刚才的操作。',
+        okText: '立即登录',
+        cancelText: '再逛逛'
+      });
+      if (!ok) return false;
+      var ret = encodeURIComponent(location.pathname.split('/').pop() + location.search + location.hash);
+      window.location.href = 'login.html?return=' + ret;
+      return false;
+    }
+
+    /* =========================================================
+       Coffee 页面 · 主从布局 + 规格弹窗
+       ========================================================= */
+    (function () {
+      const sideNav  = $('#coffeeCatNav');
+      const barNav   = $('#coffeeCatBar');
+      const headEl   = $('#coffeeCatHead');
+      const listEl   = $('#coffeeMenuList');
+      if (!listEl) return;
+
+      /* ----- 分类图标（用 SVG 字符） ----- */
+      const ICON = {
+        fire:     '<svg viewBox="0 0 24 24"><path d="M12 3 C 8 8, 16 9, 12 15 C 9 12, 6 16, 9 19 C 5 18, 4 13, 7 10 C 8 13, 10 8, 12 3 Z" fill="currentColor"/><path d="M13 17 C 13 19, 16 20, 15 22" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".5"/></svg>',
+        cup:      '<svg viewBox="0 0 24 24"><path d="M5 8 H17 V16 a4 4 0 0 1-4 4 H9 a4 4 0 0 1-4-4 Z" fill="currentColor"/><path d="M17 10 H19 a2 2 0 0 1 0 4 H17" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4 Q9 6 8 8 M12 4 Q13 6 12 8 M16 4 Q17 6 16 8" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".6"/></svg>',
+        cake:     '<svg viewBox="0 0 24 24"><path d="M5 14 H19 V20 a1 1 0 0 1-1 1 H6 a1 1 0 0 1-1-1 Z" fill="currentColor"/><rect x="4" y="11" width="16" height="3" fill="currentColor" opacity=".75"/><path d="M5 8 Q12 4 19 8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="12" cy="6" r="1" fill="currentColor"/></svg>',
+        sandwich: '<svg viewBox="0 0 24 24"><path d="M4 9 L20 9 L20 11 L4 11 Z" fill="currentColor" opacity=".55"/><path d="M4 11 L20 11 L20 13 L4 13 Z" fill="currentColor"/><path d="M4 13 L20 13 L20 15 L4 15 Z" fill="currentColor" opacity=".75"/><path d="M4 7 L20 7 Q21 7 21 8 L21 8 Q12 5 3 8 L3 8 Q3 7 4 7 Z" fill="currentColor"/><path d="M4 15 L20 15 Q21 15 21 16 L21 17 Q12 14 3 17 L3 16 Q3 15 4 15 Z" fill="currentColor"/></svg>',
+        glass:    '<svg viewBox="0 0 24 24"><path d="M7 4 H17 L15 20 a2 2 0 0 1-2 2 H11 a2 2 0 0 1-2-2 Z" fill="currentColor" opacity=".7"/><path d="M7 4 H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="11" cy="11" r="1" fill="#FAF6EE" opacity=".8"/><circle cx="14" cy="14" r=".8" fill="#FAF6EE" opacity=".8"/><path d="M9 2 Q10 4 9 6 M15 2 Q16 4 15 6" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round" opacity=".4"/></svg>',
+        flash:    '<svg viewBox="0 0 24 24"><path d="M13 2 L4 14 H11 L10 22 L20 9 H13 L13 2 Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>'
+      };
+
+      /* ----- 当前状态 ----- */
+      let activeCat = 'hot';
+      let activeId  = null;       // 当前打开的 spec modal 对应商品 id
+
+      /* ----- 分类 ID 映射（对应后端 categoryId） ----- */
+      const CAT_ID_MAP = { hot: 1, coffee: 2, sweet: 3, meal: 4, drink: 5, seckill: 6 };
+
+      /* ----- 工具函数 ----- */
+      function escapeHtml(s) {
+        if (s == null) return '';
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      /* ----- API 配置 ----- */
+      const API_BASE = 'http://localhost:8080';
+      const TOKEN_KEY = 'meow_token';
+
+      function getToken() {
+        try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (_) { return ''; }
+      }
+
+      /* ----- 收藏工具函数 -----
+       * 关键：收藏按登录用户隔离（meow_favs_<username>），
+       *       未登录 → 一律当作空（按钮显示"收藏"）。
+       *       旧版全局 meow_favs 会在首次登录时自动迁移到用户自己的桶里。
+       */
+      function favsStorageKey() {
+        try { return localStorage.getItem('meow_user_name') ? 'meow_favs_' + localStorage.getItem('meow_user_name') : ''; }
+        catch (_) { return ''; }
+      }
+      function getFavs() {
+        const key = favsStorageKey();
+        if (!key) return { coffee: [], cat: [] };   // 未登录 → 空
+        try {
+          // 一次性迁移：旧版全局 meow_favs → 当前用户桶
+          if (!localStorage.getItem(key)) {
+            const legacy = localStorage.getItem('meow_favs');
+            if (legacy) {
+              localStorage.setItem(key, legacy);
+              localStorage.removeItem('meow_favs');
+            }
+          }
+          return JSON.parse(localStorage.getItem(key) || '{"coffee":[],"cat":[]}');
+        } catch (_) { return { coffee: [], cat: [] }; }
+      }
+      function saveFavs(f) {
+        const key = favsStorageKey();
+        if (!key) return;   // 未登录 → 不存（点击已被 ensureLogin 拦截）
+        try { localStorage.setItem(key, JSON.stringify(f)); } catch (_) {}
+        // 跨页同步：dispatch 一个事件 + 改一个 user-scoped 的 key
+        try {
+          const me = localStorage.getItem('meow_user_name') || '';
+          if (me) {
+            // 让同源其它标签页（个人中心等）能监听到，key 也按用户隔离
+            window.dispatchEvent(new StorageEvent('storage', { key: 'meow_favs_' + me, newValue: JSON.stringify(f) }));
+            localStorage.setItem('__meow_favs_ping_' + me, String(Date.now()));  // 触发真正的 storage 事件
+            localStorage.removeItem('__meow_favs_ping_' + me);
+          }
+        } catch (_) {}
+      }
+
+      /* ----- 后端商品数据（不再使用本地 COFFEES mock） ----- */
+      let productsByCat  = {};     // 按前端分类ID存储：{ hot: [...], coffee: [...], ... }
+      let productById    = {};     // 按 id 索引的快速查找表
+      let countByCat     = {};     // 按分类ID缓存的商品数量（用于左侧分类数字）
+
+      function buildProductMap(list) {
+        productById = {};
+        if (!list) return;
+        list.forEach(p => { if (p.id != null) productById[p.id] = p; });
+      }
+
+      /* ----- 从后端拉取商品列表（带 800ms 超时） ----- */
+      async function fetchProductList(categoryId, catKey) {
+        try {
+          const token = getToken();
+          const headers = { 'Content-Type': 'application/json' };
+          if (token) headers['Authorization'] = 'Bearer ' + token;
+
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 800);
+          const res = await fetch(`${API_BASE}/api/product/list?categoryId=${categoryId}`, {
+            method: 'GET',
+            headers,
+            signal: controller.signal
+          });
+          clearTimeout(timeoutId);
+
+          if (!res.ok) {
+            showToast('⚠', '服务器异常，请稍后重试');
+            return null;
+          }
+
+          const data = await res.json();
+
+          if (data.code !== 0 && data.code !== 200) {
+            showToast('⚠', data.message || data.msg || '服务器异常，请稍后重试');
+            return null;
+          }
+
+          if (Array.isArray(data.data)) {
+            if (catKey) {
+              productsByCat[catKey] = data.data;
+              countByCat[catKey] = data.data.length;
+            }
+            buildProductMap(data.data);
+            return data.data;
+          }
+        } catch (err) {
+          // 静默失败，不弹 toast（由 initPage 统一判断后兜底）
+        }
+        return null;
+      }
+
+      /* ----- 秒杀来源：从 URL 带入促销价 ----- */
+      const flashMap = {};        // { productId: { price, discount } }
+      (function readFlash() {
+        const sp = new URLSearchParams(location.search);
+        const id = sp.get('id');
+        const fp = parseFloat(sp.get('fp'));
+        const d  = sp.get('d');
+        if (id !== null && !isNaN(fp) && fp > 0) {
+          flashMap[id] = { price: fp, discount: d || null };
+        }
+      })();
+
+      /* ----- 工具：按分类筛选（仅使用后端数据） ----- */
+      function listByCat(cat) {
+        return productsByCat[cat] || [];
+      }
+
+      /* ----- 渲染左侧 / 顶部 分类 ----- */
+      function renderCategoryNav() {
+        // 使用按分类缓存的数量，而不是当前列表的长度
+        const counts = countByCat;
+
+        const makeItem = (c) => `
+          <button class="cat-item ${c.special ? 'cat-item--seckill' : ''} ${c.id === activeCat ? 'is-active' : ''}" data-cat="${c.id}" type="button">
+            <span class="cat-item__icon">${ICON[c.icon] || ''}</span>
+            <span class="cat-item__label">${c.label}</span>
+            <span class="cat-item__count">${counts[c.id] ?? 0}</span>
+            <span class="cat-item__bar"></span>
+          </button>
+        `;
+
+        sideNav.innerHTML = COFFEE_CATEGORIES.map(makeItem).join('');
+        barNav.innerHTML  = COFFEE_CATEGORIES.map(makeItem).join('');
+
+        $$('.cat-item', sideNav).forEach(b => b.addEventListener('click', () => switchCat(b.dataset.cat)));
+        $$('.cat-item', barNav) .forEach(b => b.addEventListener('click', () => switchCat(b.dataset.cat)));
+      }
+
+      /* ----- 切换分类 ----- */
+      async function switchCat(id) {
+        activeCat = id;
+        $$('.cat-item', sideNav).forEach(b => b.classList.toggle('is-active', b.dataset.cat === id));
+        $$('.cat-item', barNav) .forEach(b => b.classList.toggle('is-active', b.dataset.cat === id));
+
+        // 请求后端商品列表
+        const catId = CAT_ID_MAP[id] || 1;
+        await fetchProductList(catId, id);
+
+        renderCategoryNav();
+        renderHead();
+        renderList();
+        // 移动端：滚动到商品区
+        if (window.innerWidth < 960) {
+          listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      /* ----- 渲染分类标题 ----- */
+      let skHeadTimer = null;
+      function renderHead() {
+        const c = COFFEE_CATEGORIES.find(x => x.id === activeCat);
+        const count = listByCat(activeCat).length;
+        if (!c) { headEl.innerHTML = ''; return; }
+        const isSk = c.id === 'seckill';
+        headEl.innerHTML = `
+          <div class="cat-head__row ${isSk ? 'cat-head--seckill' : ''}">
+            <div class="cat-head__main">
+              <span class="cat-head__eyebrow">No. ${String(COFFEE_CATEGORIES.findIndex(x => x.id === activeCat) + 1).padStart(2, '0')}</span>
+              <h2 class="cat-head__title">${c.label}<em>${iconLabel(activeCat)}</em></h2>
+              <p class="cat-head__desc">${c.desc}</p>
+              ${isSk ? `
+                <div class="cat-head__countdown">
+                  <span>距下场</span>
+                  <b id="skHeadH">02</b>:<b id="skHeadM">59</b>:<b id="skHeadS">42</b>
+                </div>
+              ` : ''}
+            </div>
+            <div class="cat-head__meta">
+              <span class="cat-head__count"><strong>${count}</strong> 款</span>
+              <span class="cat-head__sep">·</span>
+              <span class="cat-head__slogan">${isSk ? '爆款直降 · 抢完即止' : '新鲜现做 · 到店取餐'}</span>
+            </div>
+          </div>
+        `;
+        // 启动/清理秒杀头倒计时
+        if (skHeadTimer) { clearInterval(skHeadTimer); skHeadTimer = null; }
+        if (isSk) {
+          const hEl = $('#skHeadH'), mEl = $('#skHeadM'), sEl = $('#skHeadS');
+          if (hEl) {
+            skHeadTimer = setInterval(() => {
+              const ms = Seckill.msLeftInPhase();
+              const t = Math.floor(ms / 1000);
+              hEl.textContent = String(Math.floor(t / 3600)).padStart(2, '0');
+              mEl.textContent = String(Math.floor((t % 3600) / 60)).padStart(2, '0');
+              sEl.textContent = String(t % 60).padStart(2, '0');
+            }, 1000);
+          }
+        }
+      }
+
+      function iconLabel(id) {
+        return {
+          hot:     'Best Seller',
+          coffee:  'Coffee',
+          sweet:   'Dessert',
+          meal:    'Light Meal',
+          drink:   'Non-Coffee',
+          seckill: 'Flash Sale'
+        }[id] || '';
+      }
+
+      /* ----- 渲染商品列表 ----- */
+      function renderList() {
+        const list = listByCat(activeCat);
+        if (list.length === 0) {
+          listEl.innerHTML = `
+            <div class="menu-empty">
+              <div class="menu-empty__icon">🐾</div>
+              <h4>这个分类还在筹备中</h4>
+              <p>欢迎先看看其他分类</p>
+            </div>`;
+          return;
+        }
+
+        listEl.innerHTML = list.map((c, i) => {
+          const itemId = c.id || i;
+          // 秒杀标记：当前在"限时秒杀"分类下，所有项都按秒杀渲染（不显示收藏按钮）
+          // 数据源（mock / 后端）字段不一定一致，分类 cat 是最可靠的依据
+          const isFlash = activeCat === 'seckill';
+          const visual = c.imageUrl
+            ? `<img src="${escapeHtml(c.imageUrl)}" alt="${escapeHtml(c.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:8px" />`
+            : (c.visual
+              ? coffeeVisual(c.visual)
+              : (c.image ? `<img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:8px" />`
+                : '<div class="gallery__stage" style="background:var(--bg-soft);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--ink-mute);font-size:12px">图片</div>'));
+          return `
+          <article class="menu-item ${isFlash ? 'is-flash' : ''}" data-id="${itemId}" style="--i:${i}">
+            <div class="gallery" data-gallery>
+              <div class="gallery__main" data-gallery-main>
+                <div class="gallery__stage">${visual}</div>
+              </div>
+              <div class="gallery__zoom" data-gallery-zoom>
+                <div class="gallery__zoom-stage" data-gallery-zoom-stage>${visual}</div>
+              </div>
+            </div>
+            <div class="menu-item__body">
+              <div class="menu-item__head">
+                <h3 class="menu-item__name">${c.name} <em>${c.en || ''}</em></h3>
+                ${isFlash ? `<span class="menu-item__flash">⚡ ${c.discount || ''}折 秒杀</span>` : (c.hot ? '<span class="menu-item__hot">🔥 热销</span>' : '')}
+              </div>
+              <p class="menu-item__desc">${c.desc}</p>
+              <div class="menu-item__meta">
+                <span><svg viewBox="0 0 16 16" width="12" height="12"><path d="M2 6 Q8 1 14 6 V13 a1 1 0 0 1-1 1 H3 a1 1 0 0 1-1-1 Z" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linejoin="round"/><circle cx="6" cy="9" r="1" fill="currentColor"/><circle cx="10" cy="9" r="1" fill="currentColor"/></svg> 月售 ${c.sales || 0}</span>
+                <span><svg viewBox="0 0 16 16" width="12" height="12"><path d="M8 13 C 1 9 4 4 8 7 C 12 4 15 9 8 13 Z" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linejoin="round"/></svg> 赞 ${c.likes || 0}</span>
+                <span class="menu-item__tag">${c.tagLabel || ''}</span>
+              </div>
+              <div class="menu-item__notes">${c.notes || ''}</div>
+            </div>
+            <div class="menu-item__foot">
+              <div class="menu-item__price">
+                ${isFlash ? `
+                  <span class="menu-item__price-flash">
+                    <span class="menu-item__price-currency">¥</span>
+                    <strong>${c.flashPrice || c.price}</strong>
+                  </span>
+                  <s class="menu-item__price-origin">¥${c.originalPrice || c.price}</s>
+                  <span class="menu-item__flag menu-item__flag--flash">⚡ ${c.discount || ''}折</span>
+                ` : `
+                  <span class="menu-item__price-currency">¥</span>
+                  <strong>${c.price}</strong>
+                  ${(c.sales > 500) ? '<span class="menu-item__flag">招牌推荐</span>' : ''}
+                `}
+              </div>
+              <button class="menu-item__cta" data-spec="${itemId}" type="button">
+                选规格
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              ${!isFlash ? `
+              <button class="menu-item__fav" data-fav-coffee="${itemId}" type="button" aria-label="收藏">
+                <svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13 C 1 9 4 4 8 7 C 12 4 15 9 8 13 Z" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linejoin="round"/></svg>
+                <span class="menu-item__fav-label">收藏</span>
+              </button>
+              ` : ''}
+            </div>
+          </article>
+        `;}).join('');
+
+        $$('.menu-item__cta', listEl).forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (!await ensureLogin('点单')) return;
+            openSpecModal(+btn.dataset.spec);
+          });
+        });
+
+        // 收藏按钮
+        $$('.menu-item__fav', listEl).forEach(btn => {
+          const coffeeId = +btn.dataset.favCoffee;
+          const favs = getFavs();
+          const isFav = favs.coffee.includes(coffeeId);
+          const label = btn.querySelector('.menu-item__fav-label');
+          if (isFav) {
+            btn.classList.add('is-active');
+            if (label) label.textContent = '已收藏';
+          }
+          btn.addEventListener('click', async () => {
+            if (!await ensureLogin('收藏咖啡')) return;
+            const f = getFavs();
+            const idx = f.coffee.indexOf(coffeeId);
+            if (idx >= 0) {
+              f.coffee.splice(idx, 1);
+              btn.classList.remove('is-active');
+              if (label) label.textContent = '收藏';
+              showToast('ℹ', '已取消收藏');
+            } else {
+              f.coffee.push(coffeeId);
+              btn.classList.add('is-active');
+              if (label) label.textContent = '已收藏';
+              showToast('♥', '收藏成功！前往<a href="profile.html#favCoffee" class="toast__link">个人中心</a>查看', 5000, true);
+            }
+            saveFavs(f);
+          });
+        });
+
+        bindGalleries();
+      }
+
+      /* =========================================================
+         商品图集交互：鼠标移动右侧放大预览 + 缩略图切换
+         ========================================================= */
+      function bindGalleries() {
+        $$('[data-gallery]', listEl).forEach(gallery => {
+          const main = gallery.querySelector('[data-gallery-main]');
+          if (!main) return;
+
+          function onEnter() { main.classList.add('is-hover'); }
+          function onLeave() { main.classList.remove('is-hover'); }
+
+          main.addEventListener('mouseenter', onEnter);
+          main.addEventListener('mouseleave', onLeave);
+          // 触摸设备
+          main.addEventListener('touchstart', onEnter, { passive: true });
+          main.addEventListener('touchend',   onLeave);
+
+          // 检测右侧空间 → 翻转到左边
+          const checkFlip = () => {
+            const r = gallery.getBoundingClientRect();
+            const space = window.innerWidth - r.right;
+            gallery.classList.toggle('gallery-flip', space < 260);
+          };
+          checkFlip();
+          window.addEventListener('resize', checkFlip, { passive: true });
+        });
+      }
+
+      /* =========================================================
+         规格选择弹窗
+         ========================================================= */
+      const modal  = $('#specModal');
+      const mVisual= $('#specModalVisual');
+      const mTitle = $('#specModalTitle');
+      const mDesc  = $('#specModalDesc');
+      let mPrice = $('#specModalPrice');
+      const mBody  = $('#specModalBody');
+      const mQty   = $('#specModalQty');
+      const toast  = $('#specToast');
+      const toastI = $('#specToastIcon');
+      const toastT = $('#specToastText');
+
+      // 当前规格状态
+      const spec = {
+        size: 0, temp: 0, sugar: 0, extra: -1, qty: 1
+      };
+
+      function openSpecModal(id) {
+        activeId = id;
+        // 优先用后端数据，后端失败时兜底到本地 COFFEES_BY_ID
+        let c = productById[id] || COFFEES_BY_ID[id] || COFFEES_BY_ID[+id];
+        if (!c) return;
+        // 后端数据可能没有 specs 或 specs 为空对象，用本地 mock 补全
+        const hasValidSpecs = c.specs && Object.keys(c.specs).length > 0 &&
+          (c.specs.size || c.specs.temp || c.specs.sugar || c.specs.extra);
+        if (!hasValidSpecs) {
+          // 尝试按 ID 匹配本地 mock
+          const localMock = COFFEES_BY_ID[id] || COFFEES_BY_ID[+id];
+          if (localMock) {
+            c = { ...c, specs: localMock.specs };
+          }
+        }
+        // 最终兜底：确保 specs 结构完整
+        if (!c.specs || Object.keys(c.specs).length === 0) {
+          c.specs = { size: [], temp: [], sugar: [], extra: [] };
+        }
+        // 重置默认选择
+        spec.size = 0; spec.temp = 0; spec.sugar = 0; spec.extra = -1; spec.qty = 1;
+
+        mVisual.innerHTML = c.imageUrl
+          ? `<img src="${escapeHtml(c.imageUrl)}" alt="${escapeHtml(c.name)}" style="width:100%;height:auto;border-radius:8px" />`
+          : (c.visual ? coffeeVisual(c.visual)
+            : (c.image ? `<img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.name)}" style="width:100%;height:auto;border-radius:8px" />`
+              : '<div style="background:var(--bg-soft);border-radius:8px;height:120px;display:flex;align-items:center;justify-content:center;color:var(--ink-mute);font-size:12px">图片</div>'));
+        mTitle.textContent = c.name;
+        mDesc.textContent  = c.desc;
+
+        // 秒杀判断：只在"限时秒杀"分类下才启用秒杀逻辑
+        const inSeckillCat = activeCat === 'seckill';
+        const isSeckillItem = inSeckillCat && !!(c.isSeckill || c.flashPrice || SECKILL_MAP[+id]);
+        const isPhaseLocked = isSeckillItem && Seckill.hasBoughtThisPhase(id);
+        // 秒杀限购 1 份：禁用数量加减按钮
+        const qtyBtns = $$('.qty-btn', modal);
+        if (isSeckillItem) {
+          qtyBtns.forEach(btn => {
+            btn.disabled = true;
+            btn.setAttribute('aria-disabled', 'true');
+            btn.title = '秒杀商品限购 1 份';
+          });
+        } else {
+          qtyBtns.forEach(btn => {
+            btn.disabled = false;
+            btn.removeAttribute('aria-disabled');
+            btn.removeAttribute('title');
+          });
+        }
+        const buyBtn  = document.getElementById('specBuyNow');
+        const cartBtn = document.getElementById('specAddCart');
+        if (isPhaseLocked) {
+          modal.classList.add('is-locked');
+          buyBtn.textContent  = '本场已抢';
+          cartBtn.textContent = '本场已抢 · 仅可查看';
+          buyBtn.disabled  = true;
+          cartBtn.disabled = true;
+        } else {
+          modal.classList.remove('is-locked');
+          buyBtn.textContent  = '立即购买';
+          cartBtn.textContent = '加入购物车';
+          buyBtn.disabled  = false;
+          cartBtn.disabled = false;
+        }
+
+        // 秒杀价展示（只在秒杀分类下才显示）
+        const flash = inSeckillCat ? (flashMap[id] || (c.flashPrice ? { price: c.flashPrice, discount: c.discount } : null)) : null;
+        const priceEl = document.querySelector('.spec-modal__price');
+        if (priceEl) {
+          if (flash) {
+            priceEl.classList.add('is-flash');
+            priceEl.innerHTML = `
+              <span class="spec-modal__price-label">
+                <span class="spec-modal__flash-tag"> 秒杀价</span>
+              </span>
+              <strong id="specModalPrice">¥ ${(flash.price * spec.qty).toFixed(2)}</strong>
+              <s class="spec-modal__price-origin">¥${c.originalPrice || c.price}</s>
+            `;
+          } else {
+            priceEl.classList.remove('is-flash');
+            priceEl.innerHTML = `
+              <span class="spec-modal__price-label">总价</span>
+              <strong id="specModalPrice">¥ 0.00</strong>
+            `;
+          }
+        }
+
+        mBody.innerHTML = renderSpecGroups(c);
+        bindSpecChips();
+        // 重新查询价格节点（秒杀场景下 innerHTML 被整体替换）
+        const freshPrice = document.getElementById('specModalPrice');
+        if (freshPrice) mPrice = freshPrice;
+        updatePrice();
+
+        // 顶栏限购提示条（启动每秒刷新的倒计时）
+        const notice = document.getElementById('specLockNotice');
+        const isCounting = isPhaseLocked || isSeckillItem;
+        if (notice) {
+          if (isCounting) {
+            notice.style.display = 'flex';
+          } else {
+            notice.style.display = 'none';
+          }
+        }
+        // 启动/复用倒计时定时器
+        if (specNoticeTimer) { clearInterval(specNoticeTimer); specNoticeTimer = null; }
+        if (isCounting) {
+          const tick = () => {
+            const ms = Seckill.msLeftInPhase();
+            const h  = Math.floor(ms / 3600000);
+            const m  = Math.floor((ms % 3600000) / 60000);
+            const s  = Math.floor((ms % 60000) / 1000);
+            const time = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+            if (!notice) return;
+            if (isPhaseLocked) {
+              notice.innerHTML = `⏳ 本商品本阶段已抢购过，<b>${time}</b> 后开放下一阶段`;
+            } else {
+              notice.innerHTML = `⚡ 秒杀进行中 · 本阶段限购 1 份 · 距下场 <b>${time}</b>`;
+            }
+          };
+          tick();
+          specNoticeTimer = setInterval(tick, 1000);
+        }
+
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+      let specNoticeTimer = null;
+
+      function closeSpecModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (specNoticeTimer) { clearInterval(specNoticeTimer); specNoticeTimer = null; }
+      }
+
+      function renderSpecGroups(c) {
+        const specs = (c && c.specs) || { size: [], temp: [], sugar: [], extra: [] };
+        const groups = [
+          { key: 'size',  title: '容量', data: (specs.size  || []) },
+          { key: 'temp',  title: '温度', data: (specs.temp  || []) },
+          { key: 'sugar', title: '甜度', data: (specs.sugar || []) },
+          { key: 'extra', title: '加料', data: (specs.extra || []), multi: false }
+        ];
+
+        return groups.map(g => {
+          if (!g.data || g.data.length === 0) {
+            return `
+              <div class="spec-group">
+                <h4 class="spec-group__title">${g.title}</h4>
+                <p class="spec-group__none">— 无需选择 —</p>
+              </div>
+            `;
+          }
+          return `
+            <div class="spec-group">
+              <h4 class="spec-group__title">
+                ${g.title}
+                ${g.key === 'extra'
+                  ? '<span class="spec-group__hint">可选 · 单选</span>'
+                  : '<span class="spec-group__hint">必选</span>'}
+              </h4>
+              <div class="spec-chips">
+                ${g.data.map((s, i) => `
+                  <button class="spec-chip ${isActive(g.key, i) ? 'is-active' : ''}"
+                          data-key="${g.key}" data-i="${i}" type="button">
+                    ${s.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function isActive(key, i) {
+        if (key === 'extra') return spec.extra === i;
+        return spec[key] === i;
+      }
+
+      function bindSpecChips() {
+        $$('.spec-chip', mBody).forEach(chip => {
+          chip.addEventListener('click', () => {
+            const key = chip.dataset.key;
+            const i   = +chip.dataset.i;
+            if (key === 'extra') {
+              spec.extra = (spec.extra === i) ? -1 : i;
+            } else {
+              spec[key] = i;
+            }
+            $$('.spec-chip', mBody).forEach(c => {
+              const k = c.dataset.key, idx = +c.dataset.i;
+              c.classList.toggle('is-active', isActive(k, idx));
+            });
+            updatePrice();
+          });
+        });
+      }
+
+      function currentUnitPrice() {
+        const c = productById[activeId];   // 从后端数据取（不再用 COFFEES）
+        if (!c) return 0;
+        const flash = flashMap[activeId];
+        let p = flash ? flash.price : c.price;
+        ['size', 'temp', 'sugar'].forEach(k => {
+          const i = spec[k];
+          if (c.specs && c.specs[k] && c.specs[k][i]) p += (c.specs[k][i].price || 0);
+        });
+        if (spec.extra >= 0 && c.specs && c.specs.extra && c.specs.extra[spec.extra]) {
+          p += (c.specs.extra[spec.extra].price || 0);
+        }
+        return p;
+      }
+
+      function updatePrice() {
+        const total = currentUnitPrice() * spec.qty;
+        mPrice.textContent = `¥ ${total.toFixed(2)}`;
+        mQty.textContent   = spec.qty;
+      }
+
+      // 数量
+      $$('.qty-btn', modal).forEach(btn => {
+        btn.addEventListener('click', () => {
+          // 秒杀限购 1 份，禁止调整数量
+          if (btn.disabled) return;
+          if (btn.dataset.qty === 'inc') spec.qty = Math.min(9, spec.qty + 1);
+          else                            spec.qty = Math.max(1, spec.qty - 1);
+          updatePrice();
+        });
+      });
+
+      // 关闭
+      $$('[data-close]', modal).forEach(el => el.addEventListener('click', closeSpecModal));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeSpecModal();
+      });
+
+      // 加入购物车 / 立即购买
+      function buildSpecSummary() {
+        const c = productById[activeId];   // 从后端数据取（不再用 COFFEES）
+        if (!c || !c.specs) return '标准';
+        const parts = [];
+        ['size','temp','sugar'].forEach(k => {
+          if (c.specs[k] && c.specs[k][spec[k]]) parts.push(c.specs[k][spec[k]].label);
+        });
+        if (spec.extra >= 0 && c.specs.extra && c.specs.extra[spec.extra]) {
+          parts.push(c.specs.extra[spec.extra].label);
+        }
+        return parts.join(' · ');
+      }
+
+      $('#specAddCart').addEventListener('click', async () => {
+        if (!await ensureLogin('加入购物车')) return;
+        const c = productById[activeId];   // 从后端数据取（不再用 COFFEES）
+        if (!c) return;
+        // 秒杀限购：每阶段每人只能购买该商品一次
+        if (SECKILL_MAP[activeId] && Seckill.hasBoughtThisPhase(activeId)) {
+          showToast('⏳', '本商品本场已抢购过，请等待下一场再试');
+          return;
+        }
+        const cart = JSON.parse(localStorage.getItem('meow_cart') || '[]');
+        const summary = buildSpecSummary();
+        // 查找同商品+同规格（同为秒杀或同为常规）
+        const tag = flashMap[activeId] ? 'flash' : 'std';
+        const key = `coffee-${activeId}-${summary}-${tag}`;
+        const exist = cart.find(x => x.key === key);
+        if (exist) exist.qty += spec.qty;
+        else cart.push({
+          key, kind: 'coffee', productId: activeId,
+          name: c.name, sub: summary || '标准',
+          price: currentUnitPrice(), qty: spec.qty
+        });
+        localStorage.setItem('meow_cart', JSON.stringify(cart));
+        // 若为秒杀商品，记录本阶段已购（保留）
+        if (SECKILL_MAP[activeId]) Seckill.record(activeId);
+        showToast('✓', `已加入购物车 · ${spec.qty} 份`);
+        closeSpecModal();
+      });
+
+      $('#specBuyNow').addEventListener('click', async () => {
+        if (!await ensureLogin('立即购买')) return;
+        const c = productById[activeId];   // 从后端数据取（不再用 COFFEES）
+        if (!c) return;
+        // 秒杀限购：每阶段每人只能购买该商品一次
+        if (SECKILL_MAP[activeId] && Seckill.hasBoughtThisPhase(activeId)) {
+          showToast('⏳', '本商品本场已抢购过，请等待下一场再试');
+          return;
+        }
+        if (SECKILL_MAP[activeId]) Seckill.record(activeId);
+        showToast('☕', `订单已生成 · ¥ ${(currentUnitPrice() * spec.qty).toFixed(2)}`);
+        closeSpecModal();
+      });
+
+      /* ----- Toast ----- */
+      let toastTimer = null;
+      function showToast(icon, text, duration, isHtml) {
+        toastI.textContent = icon;
+        if (isHtml) {
+          toastT.innerHTML = text;
+        } else {
+          toastT.textContent = text;
+        }
+        toast.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-show'), duration || 2200);
+      }
+
+      /* ----- 初始化 ----- */
+      renderCategoryNav();
+
+      // 读取 URL 参数 ?cat=seckill，自动切换到秒杀分类
+      const urlCat = new URLSearchParams(location.search).get('cat');
+      const initCat = (urlCat && COFFEE_CATEGORIES.find(c => c.id === urlCat)) ? urlCat : 'hot';
+
+      // 立即用本地 mock 数据渲染（零延迟，不等后端）
+      fallbackToMock({ silent: true });
+      activeCat = initCat;
+      renderCategoryNav();
+      renderHead();
+      renderList();
+
+      // 后台用单次轻量探针检测后端是否可用
+      // 注意：不阻塞页面，最多等 500ms，无论结果如何都不影响首屏
+      (async function probeBackend() {
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 500);
+          const res = await fetch(`${API_BASE}/api/product/list?categoryId=1`, {
+            method: 'GET',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal
+          });
+          clearTimeout(timeoutId);
+          if (res.ok) {
+            // 后端可用，逐个刷新各分类数据
+            const catIds = Object.keys(CAT_ID_MAP);
+            await Promise.all(catIds.map(async (catKey) => {
+              const catId = CAT_ID_MAP[catKey];
+              await fetchProductList(catId, catKey);
+            }));
+            renderCategoryNav();
+            renderHead();
+            renderList();
+          } else {
+            showToast('⚠', '后端未启动，已加载本地示例数据');
+          }
+        } catch (e) {
+          showToast('⚠', '后端未启动，已加载本地示例数据');
+        }
+      })();
+
+      /* ----- 后端不可用时使用本地 mock 兜底（模拟后端 JSON 格式） ----- */
+      function fallbackToMock(opts) {
+        // 模拟后端返回的 { code, msg, data: [{ id, name, category, ... }] }
+        // 转换 COFFEES 为后端字段命名，确保走相同的渲染路径
+        const groups = {
+          hot:     COFFEES.filter(c => c.hot),
+          coffee:  COFFEES.filter(c => c.category === 'coffee'),
+          sweet:   COFFEES.filter(c => c.category === 'sweet'),
+          meal:    COFFEES.filter(c => c.category === 'meal'),
+          drink:   COFFEES.filter(c => c.category === 'drink')
+        };
+        // 1) 正常分类：按后端格式映射
+        const mockData = {};
+        Object.keys(groups).forEach(k => {
+          mockData[k] = groups[k].map(c => ({
+            id: COFFEES.indexOf(c),
+            name: c.name,
+            category: c.category,
+            price: c.price,
+            imageUrl: c.imageUrl || '',
+            desc: c.desc || '',
+            hot: !!c.hot,
+            tags: c.tags || []
+          }));
+        });
+        // 2) 秒杀：使用 SECKILL_ITEMS 的促销价
+        mockData.seckill = SECKILL_ITEMS.map(it => ({
+          id: it.productId,
+          name: it.coffee.name,
+          category: 'seckill',
+          price: it.flashPrice,        // 秒杀价（对应后端 flashPrice 字段）
+          originalPrice: it.originalPrice,
+          discount: it.discount,
+          imageUrl: it.coffee.imageUrl || '',
+          desc: it.coffee.desc || '',
+          stock: it.stock,
+          soldPct: it.soldPct,
+          tags: it.coffee.tags || []
+        }));
+
+        Object.keys(mockData).forEach(k => {
+          productsByCat[k] = mockData[k];
+          countByCat[k]    = mockData[k].length;
+        });
+        // 合并索引（含普通 + 秒杀，秒杀用原价商品的 id 索引）
+        buildProductMap(Object.values(mockData).flat());
+
+        if (!opts || !opts.silent) {
+          showToast('⚠', '后端未启动，已加载本地示例数据');
+        }
+      }
+    })();
+
+    /* 导航：滚动 + 移动菜单 + 下拉（与首页一致） */
+    const nav = $('#nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('is-scrolled', window.scrollY > 30);
+    }, { passive: true });
+
+    const burger = $('#navBurger');
+    const mobileMenu = $('#mobileMenu');
+    burger.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('is-open');
+      burger.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', open);
+      mobileMenu.setAttribute('aria-hidden', !open);
+    });
+    $$('.mobile-menu a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.remove('is-open');
+      burger.classList.remove('is-open');
+    }));
+
+    const navDropdowns = $$('.nav__links [data-dropdown]');
+    navDropdowns.forEach(item => {
+      const btn = $('.nav__link--btn', item);
+      if (!btn) return;
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const isOpen = item.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', isOpen);
+        navDropdowns.forEach(other => {
+          if (other !== item) {
+            other.classList.remove('is-open');
+            const ob = $('.nav__link--btn', other);
+            if (ob) ob.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav__item')) {
+        navDropdowns.forEach(item => {
+          item.classList.remove('is-open');
+          const b = $('.nav__link--btn', item);
+          if (b) b.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+    $$('.mobile-menu [data-dropdown]').forEach(group => {
+      const btn = $('.m-link--btn', group);
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = group.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', isOpen);
+      });
+    });
+  </script>
+
+  <!-- 美化版确认弹窗（替代原生 confirm）· 与 index.html 共用同一套设计语言 -->
+  <div class="meow-confirm" id="meowConfirm" hidden aria-hidden="true" role="alertdialog" aria-modal="true" aria-labelledby="meowConfirmTitle" aria-describedby="meowConfirmMsg">
+    <div class="meow-confirm__shade"></div>
+    <div class="meow-confirm__card" role="document">
+      <div class="meow-confirm__halo" aria-hidden="true"></div>
+      <div class="meow-confirm__icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="46" height="46">
+          <defs>
+            <radialGradient id="confirmGlowCoffee" cx="50%" cy="40%" r="60%">
+              <stop offset="0%"  stop-color="#FFE3CF"/>
+              <stop offset="60%" stop-color="#F3C8A8"/>
+              <stop offset="100%" stop-color="#E8B089"/>
+            </radialGradient>
+          </defs>
+          <circle cx="32" cy="32" r="26" fill="url(#confirmGlowCoffee)"/>
+          <g class="meow-confirm__icon-mark meow-confirm__icon-mark--question">
+            <path d="M26 27 a6 6 0 0 1 12 0 c0 4 -6 4 -6 8" stroke="#7A4A2A" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <circle cx="32" cy="43" r="2.2" fill="#7A4A2A"/>
+          </g>
+        </svg>
+      </div>
+      <div class="meow-confirm__eyebrow" id="meowConfirmEyebrow">PLEASE · LOG IN</div>
+      <h3 class="meow-confirm__title" id="meowConfirmTitle">请先登录后再操作</h3>
+      <p class="meow-confirm__msg" id="meowConfirmMsg">登录后即可继续当前操作～</p>
+      <div class="meow-confirm__actions">
+        <button type="button" class="meow-confirm__btn meow-confirm__btn--cancel" id="meowConfirmCancel">
+          <span>再逛逛</span>
+        </button>
+        <button type="button" class="meow-confirm__btn meow-confirm__btn--ok" id="meowConfirmOk">
+          <span id="meowConfirmOkLabel">立即登录</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="meow-confirm__foot">— 新用户也可以直接注册一个账号 —</div>
+    </div>
+  </div>
+</body>
+</html>

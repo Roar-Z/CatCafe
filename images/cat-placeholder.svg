@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFF6E5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FBE6D0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <!-- 猫头轮廓 -->
+  <ellipse cx="200" cy="160" rx="80" ry="70" fill="#E89B5C" opacity="0.3"/>
+  <!-- 左耳 -->
+  <path d="M 140 110 L 150 70 L 170 100 Z" fill="#E89B5C" opacity="0.3"/>
+  <!-- 右耳 -->
+  <path d="M 260 110 L 250 70 L 230 100 Z" fill="#E89B5C" opacity="0.3"/>
+  <!-- 眼睛 -->
+  <circle cx="175" cy="150" r="8" fill="#5D3A2E" opacity="0.4"/>
+  <circle cx="225" cy="150" r="8" fill="#5D3A2E" opacity="0.4"/>
+  <!-- 鼻子 -->
+  <ellipse cx="200" cy="175" rx="6" ry="4" fill="#C97B5A" opacity="0.4"/>
+  <!-- 文字 -->
+  <text x="200" y="260" font-family="Arial, sans-serif" font-size="18" fill="#999" text-anchor="middle">猫咪图片</text>
+</svg>
